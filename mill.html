@@ -64,6 +64,42 @@
     </div>
   </section>
 
+  <!-- Gate 1.5: Mill Passcode Gate (Matches User Screenshot, Coffee Adapted) -->
+  <section id="gate-passcode" class="hidden flex-1 flex items-center justify-center p-6">
+    <form id="passcode-form" class="bg-white border border-stone-200 rounded-3xl p-8 sm:p-10 max-w-md w-full text-center space-y-6 shadow-sm" novalidate>
+      <div class="space-y-2">
+        <p class="text-xs font-bold text-[#8f5c3e]">منطقة محمية — إدارة المطحنة</p>
+        <h1 id="passcode-title" class="font-display text-2xl sm:text-3xl font-bold text-[#1c120c]">تسجيل الدخول لبوابة المطحنة</h1>
+        <p id="passcode-desc" class="text-sm text-stone-500 leading-relaxed">
+          أدخل كلمة مرور المطحنة للاطلاع على طلبات العملاء وإدارة مراحل التحميص والتشغيل.
+        </p>
+      </div>
+
+      <div class="space-y-3 text-right">
+        <div>
+          <label for="passcode-input" id="passcode-label" class="block text-xs font-bold text-stone-700 mb-1.5">كلمة مرور المطحنة</label>
+          <div class="relative">
+            <input id="passcode-input" type="password" autocomplete="current-password" required placeholder="أدخل كلمة المرور..." class="w-full h-12 pl-12 pr-4 text-sm bg-[#faf7f2] border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]" />
+            <button id="toggle-passcode-vis" type="button" aria-label="إظهار أو إخفاء كلمة المرور" class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 text-xs font-bold">
+              إظهار
+            </button>
+          </div>
+        </div>
+
+        <div id="passcode-confirm-wrap" class="hidden">
+          <label for="passcode-confirm-input" class="block text-xs font-bold text-stone-700 mb-1.5">تأكيد كلمة المرور</label>
+          <input id="passcode-confirm-input" type="password" autocomplete="new-password" placeholder="أعد إدخال كلمة المرور..." class="w-full h-12 px-4 text-sm bg-[#faf7f2] border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]" />
+        </div>
+      </div>
+
+      <p id="passcode-error" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5 leading-relaxed"></p>
+
+      <button id="passcode-submit-btn" type="submit" class="w-full h-12 bg-[#1c120c] hover:bg-[#3d2417] text-[#f6ede3] font-bold text-sm rounded-xl transition-colors shadow-md">
+        دخول إلى لوحة المطحنة
+      </button>
+    </form>
+  </section>
+
   <!-- Gate 2: Sign-In Screen (Unauthenticated) -->
   <section id="auth-login" class="hidden flex-1 flex items-center justify-center p-6">
     <div class="bg-white border border-stone-200 rounded-3xl p-8 sm:p-10 max-w-md w-full text-center space-y-6 shadow-sm">
@@ -314,13 +350,42 @@
       return 'bg-orange-50 text-orange-800 border-orange-200';
     }
 
+    let millPasscodeToken = null;
+    let passcodeMode = 'verify'; // 'verify' | 'setup'
+    let latestAuthUser = null;
+
     function showGate(gateId) {
-      ['auth-loading', 'auth-login', 'auth-denied', 'dashboard-main'].forEach((id) => {
+      ['auth-loading', 'gate-passcode', 'auth-login', 'auth-denied', 'dashboard-main'].forEach((id) => {
         document.getElementById(id).classList.toggle('hidden', id !== gateId);
       });
       const isAuth = gateId === 'dashboard-main';
       document.getElementById('lock-page-btn').classList.toggle('hidden', !isAuth);
       document.getElementById('header-user-pill').classList.toggle('hidden', !isAuth);
+    }
+
+    function applyAuthView() {
+      if (!millPasscodeToken) {
+        stopOrdersListener();
+        showGate('gate-passcode');
+        return;
+      }
+      const user = latestAuthUser;
+      if (!user) {
+        stopOrdersListener();
+        showGate('auth-login');
+        return;
+      }
+      if (!AbuKayanFirebase.isOwnerUser(user)) {
+        stopOrdersListener();
+        document.getElementById('denied-email').textContent = user.email || 'حساب غير معروف';
+        showGate('auth-denied');
+        return;
+      }
+      const pill = document.getElementById('header-user-pill');
+      pill.textContent = 'حساب المالك المعتمد';
+      pill.setAttribute('dir', 'rtl');
+      showGate('dashboard-main');
+      startOrdersListener();
     }
 
     function updateKPIs() {
@@ -604,10 +669,6 @@
     });
 
     document.getElementById('denied-logout-btn').addEventListener('click', () => AbuKayanFirebase.signOutOwner());
-    document.getElementById('lock-page-btn').addEventListener('click', () => {
-      stopOrdersListener();
-      AbuKayanFirebase.signOutOwner();
-    });
 
     document.getElementById('dismiss-new-order-btn').addEventListener('click', () => {
       document.getElementById('new-order-banner').classList.add('hidden');
@@ -704,30 +765,114 @@
       }
     });
 
-    // --- Boot Auth Gate ---
-    AbuKayanFirebase.subscribeAuth((user) => {
-      if (!user) {
-        stopOrdersListener();
-        showGate('auth-login');
-        return;
-      }
-      if (!AbuKayanFirebase.isOwnerUser(user)) {
-        stopOrdersListener();
-        document.getElementById('denied-email').textContent = user.email || 'حساب غير معروف';
-        showGate('auth-denied');
-        return;
-      }
-      const pill = document.getElementById('header-user-pill');
-      pill.textContent = 'حساب المالك المعتمد';
-      pill.setAttribute('dir', 'rtl');
-      showGate('dashboard-main');
-      startOrdersListener();
-    }).catch((err) => {
-      showGate('auth-login');
-      const errBox = document.getElementById('auth-error-msg');
-      errBox.textContent = err.message || 'تعذر تهيئة Firebase.';
-      errBox.classList.remove('hidden');
+    document.getElementById('lock-page-btn').addEventListener('click', () => {
+      millPasscodeToken = null;
+      stopOrdersListener();
+      fetch('/api/mill/logout', { method: 'POST' }).catch(() => {});
+      AbuKayanFirebase.signOutOwner().catch(() => {});
+      document.getElementById('passcode-input').value = '';
+      document.getElementById('passcode-confirm-input').value = '';
+      document.getElementById('passcode-error').classList.add('hidden');
+      showGate('gate-passcode');
     });
+
+    document.getElementById('toggle-passcode-vis').addEventListener('click', () => {
+      const inp = document.getElementById('passcode-input');
+      const btn = document.getElementById('toggle-passcode-vis');
+      const isPwd = inp.type === 'password';
+      inp.type = isPwd ? 'text' : 'password';
+      document.getElementById('passcode-confirm-input').type = isPwd ? 'text' : 'password';
+      btn.textContent = isPwd ? 'إخفاء' : 'إظهار';
+    });
+
+    document.getElementById('passcode-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('passcode-error');
+      const btn = document.getElementById('passcode-submit-btn');
+      const passcode = document.getElementById('passcode-input').value.trim();
+      const confirmVal = document.getElementById('passcode-confirm-input').value.trim();
+      errBox.classList.add('hidden');
+
+      if (!passcode) {
+        errBox.textContent = 'يرجى إدخال كلمة مرور المطحنة.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (passcodeMode === 'setup') {
+        if (passcode.length < 6) {
+          errBox.textContent = 'يجب أن تتكون كلمة المرور من 6 أحرف أو أرقام على الأقل.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (passcode !== confirmVal) {
+          errBox.textContent = 'كلمتا المرور غير متطابقتين.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+      }
+
+      btn.disabled = true;
+      const origLabel = btn.textContent;
+      btn.textContent = 'جاري التحقق...';
+      try {
+        const endpoint = passcodeMode === 'setup' ? '/api/mill/setup-passcode' : '/api/mill/verify-passcode';
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ passcode }),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.token) {
+          errBox.textContent = data.error || 'كلمة المرور غير صحيحة.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        millPasscodeToken = data.token;
+        passcodeMode = 'verify';
+        document.getElementById('passcode-input').value = '';
+        document.getElementById('passcode-confirm-input').value = '';
+        applyAuthView();
+      } catch {
+        errBox.textContent = 'تعذر الاتصال بخدمة التحقق من كلمة المرور.';
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origLabel;
+      }
+    });
+
+    // --- Boot Auth Gate (Layer 1: Server-Verified Passcode, Layer 2: Firebase Owner Auth) ---
+    async function bootMillPortal() {
+      try {
+        const res = await fetch('/api/mill/auth-status', { cache: 'no-store' });
+        const status = await res.json().catch(() => ({ configured: true }));
+        if (!status.configured) {
+          passcodeMode = 'setup';
+          document.getElementById('passcode-title').textContent = 'إعداد كلمة مرور بوابة المطحنة';
+          document.getElementById('passcode-desc').textContent = 'أول تشغيل: اختر كلمة مرور خاصة بك لحماية بوابة المطحنة قبل ربط حساب Google.';
+          document.getElementById('passcode-label').textContent = 'كلمة المرور الجديدة';
+          document.getElementById('passcode-confirm-wrap').classList.remove('hidden');
+          document.getElementById('passcode-submit-btn').textContent = 'حفظ كلمة المرور والدخول';
+        } else {
+          passcodeMode = 'verify';
+          document.getElementById('passcode-confirm-wrap').classList.add('hidden');
+        }
+      } catch {
+        passcodeMode = 'verify';
+      }
+
+      AbuKayanFirebase.subscribeAuth((user) => {
+        latestAuthUser = user;
+        applyAuthView();
+      }).catch(() => {
+        applyAuthView();
+      });
+
+      showGate('gate-passcode');
+    }
+
+    bootMillPortal();
   </script>
 </body>
 </html>

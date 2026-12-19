@@ -1,4 +1,5 @@
 import express from 'express';
+import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -21,6 +22,103 @@ app.use((_req, res, next) => {
 // Persistent JSON store (survives server restarts during container lifetime)
 const DATA_DIR = path.join(__dirname, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'orders.json');
+const MILL_AUTH_FILE = path.join(DATA_DIR, 'mill-auth.json');
+const SESSION_SECRET = process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
+const SESSION_TTL_MS = 8 * 60 * 60 * 1000;
+const loginAttempts = new Map();
+
+function readClaimedPasscodeHash() {
+  try {
+    if (fs.existsSync(MILL_AUTH_FILE)) {
+      const parsed = JSON.parse(fs.readFileSync(MILL_AUTH_FILE, 'utf-8'));
+      if (parsed && typeof parsed.salt === 'string' && typeof parsed.hash === 'string') {
+        return parsed;
+      }
+    }
+  } catch (err) {
+    console.warn('Could not read mill auth file:', err.message);
+  }
+  return null;
+}
+
+function getEnvPasscode() {
+  const val = typeof process.env.MILL_PASSCODE === 'string' ? process.env.MILL_PASSCODE.trim() : '';
+  return val.length >= 4 ? val : '';
+}
+
+function getPasscodeStatus() {
+  if (getEnvPasscode()) return { configured: true, source: 'env' };
+  if (readClaimedPasscodeHash()) return { configured: true, source: 'claimed' };
+  return { configured: false, source: 'none' };
+}
+
+function hashPasscodeScrypt(passcode, salt) {
+  return crypto.scryptSync(String(passcode), salt, 64).toString('hex');
+}
+
+function verifyPasscodeMatch(provided) {
+  const candidate = String(provided ?? '');
+  if (!candidate || candidate.length > 128) return false;
+  const envPass = getEnvPasscode();
+  if (envPass) {
+    const a = crypto.createHash('sha256').update(candidate).digest();
+    const b = crypto.createHash('sha256').update(envPass).digest();
+    return crypto.timingSafeEqual(a, b);
+  }
+  const stored = readClaimedPasscodeHash();
+  if (!stored) return false;
+  const computed = Buffer.from(hashPasscodeScrypt(candidate, stored.salt), 'hex');
+  const expected = Buffer.from(stored.hash, 'hex');
+  if (computed.length !== expected.length) return false;
+  return crypto.timingSafeEqual(computed, expected);
+}
+
+function issueMillToken() {
+  const exp = Date.now() + SESSION_TTL_MS;
+  const payload = Buffer.from(JSON.stringify({ role: 'mill', exp })).toString('base64url');
+  const sig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
+  return { token: `${payload}.${sig}`, expiresAt: exp };
+}
+
+function verifyMillToken(token) {
+  if (typeof token !== 'string' || !token.includes('.')) return false;
+  const parts = token.split('.');
+  if (parts.length !== 2) return false;
+  const [payload, sig] = parts;
+  const expectedSig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
+  const a = Buffer.from(sig);
+  const b = Buffer.from(expectedSig);
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return false;
+  try {
+    const parsed = JSON.parse(Buffer.from(payload, 'base64url').toString('utf-8'));
+    return parsed && parsed.role === 'mill' && Number(parsed.exp) > Date.now();
+  } catch {
+    return false;
+  }
+}
+
+function requireMillAuth(req, res, next) {
+  const authHeader = String(req.headers.authorization || '');
+  const token = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  if (!verifyMillToken(token)) {
+    return res.status(401).json({ error: 'يلزم إدخال كلمة مرور المطحنة أولاً.' });
+  }
+  next();
+}
+
+function checkRateLimit(ip) {
+  const now = Date.now();
+  const windowMs = 60 * 1000;
+  const rec = loginAttempts.get(ip) || { count: 0, resetAt: now + windowMs };
+  if (now > rec.resetAt) {
+    rec.count = 0;
+    rec.resetAt = now + windowMs;
+  }
+  if (rec.count >= 6) return false;
+  rec.count += 1;
+  loginAttempts.set(ip, rec);
+  return true;
+}
 
 const ALLOWED_STATUSES = [
   'جديد في الانتظار',
@@ -133,9 +231,62 @@ function generateOrderId() {
   return id;
 }
 
+// --- Mill Passcode Auth Routes ---
+
+app.get('/api/mill/auth-status', (_req, res) => {
+  res.json(getPasscodeStatus());
+});
+
+app.post('/api/mill/setup-passcode', (req, res) => {
+  const status = getPasscodeStatus();
+  if (status.configured) {
+    return res.status(409).json({ error: 'تم تعيين كلمة مرور المطحنة مسبقاً.' });
+  }
+  const passcode = String(req.body?.passcode ?? '').trim();
+  if (passcode.length < 6 || passcode.length > 64) {
+    return res.status(400).json({ error: 'يجب أن تتكون كلمة المرور من 6 أحرف أو أرقام على الأقل.' });
+  }
+  ensureDataDir();
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = hashPasscodeScrypt(passcode, salt);
+  fs.writeFileSync(
+    MILL_AUTH_FILE,
+    JSON.stringify({ salt, hash, createdAt: new Date().toISOString() }, null, 2),
+    'utf-8'
+  );
+  const session = issueMillToken();
+  res.status(201).json({ ok: true, ...session });
+});
+
+app.post('/api/mill/verify-passcode', (req, res) => {
+  const status = getPasscodeStatus();
+  if (!status.configured) {
+    return res.status(409).json({ error: 'لم يتم تعيين كلمة مرور المطحنة بعد.' });
+  }
+  const ip = String(req.ip || req.socket?.remoteAddress || 'unknown');
+  if (!checkRateLimit(ip)) {
+    return res.status(429).json({ error: 'تم تجاوز عدد المحاولات المسموح بها. انتظر دقيقة ثم حاول مجدداً.' });
+  }
+  const passcode = String(req.body?.passcode ?? '').trim();
+  if (!verifyPasscodeMatch(passcode)) {
+    return res.status(401).json({ error: 'كلمة مرور المطحنة غير صحيحة.' });
+  }
+  loginAttempts.delete(ip);
+  const session = issueMillToken();
+  res.json({ ok: true, ...session });
+});
+
+app.get('/api/mill/session', requireMillAuth, (_req, res) => {
+  res.json({ ok: true });
+});
+
+app.post('/api/mill/logout', (_req, res) => {
+  res.json({ ok: true });
+});
+
 // --- API Routes ---
 
-app.get('/api/orders', (_req, res) => {
+app.get('/api/orders', requireMillAuth, (_req, res) => {
   res.json({ orders });
 });
 
@@ -250,7 +401,7 @@ app.put('/api/orders/:id/customer-update', (req, res) => {
   res.json({ order: updated });
 });
 
-app.patch('/api/orders/:id', (req, res) => {
+app.patch('/api/orders/:id', requireMillAuth, (req, res) => {
   const orderId = cleanText(req.params.id, 40).toUpperCase();
   const idx = orders.findIndex((o) => o.id.toUpperCase() === orderId);
   if (idx === -1) {
@@ -295,7 +446,7 @@ app.patch('/api/orders/:id', (req, res) => {
   res.json({ order: next });
 });
 
-app.delete('/api/orders/:id', (req, res) => {
+app.delete('/api/orders/:id', requireMillAuth, (req, res) => {
   const orderId = cleanText(req.params.id, 40).toUpperCase();
   const before = orders.length;
   orders = orders.filter((o) => o.id.toUpperCase() !== orderId);
@@ -306,13 +457,13 @@ app.delete('/api/orders/:id', (req, res) => {
   res.json({ ok: true });
 });
 
-app.delete('/api/orders', (_req, res) => {
+app.delete('/api/orders', requireMillAuth, (_req, res) => {
   orders = [];
   persistOrders();
   res.json({ ok: true });
 });
 
-app.post('/api/orders/seed', (_req, res) => {
+app.post('/api/orders/seed', requireMillAuth, (_req, res) => {
   const now = Date.now();
   const sample = [
     {
