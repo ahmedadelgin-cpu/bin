@@ -12,6 +12,12 @@ const HOST = '0.0.0.0';
 
 app.use(express.json({ limit: '1mb' }));
 
+// Allow Firebase Auth Google sign-in popups to communicate with the opener window
+app.use((_req, res, next) => {
+  res.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+  next();
+});
+
 // Persistent JSON store (survives server restarts during container lifetime)
 const DATA_DIR = path.join(__dirname, 'data');
 const DATA_FILE = path.join(DATA_DIR, 'orders.json');

@@ -74,10 +74,7 @@
         <p class="text-xs font-bold text-[#8f5c3e]">بوابة خاصة بإدارة مطحنة أبو كيان</p>
         <h1 class="font-display text-2xl font-bold text-[#1c120c]">تسجيل دخول المالك فقط</h1>
         <p class="text-sm text-stone-600 leading-relaxed">
-          هذه الصفحة مستقلة تماماً عن المتجر ومربوطة بقاعدة بيانات <strong class="text-stone-900">Firebase</strong>. الدخول وعرض الطلبات متاح فقط عبر البريد الإلكتروني المعتمد للمالك:
-        </p>
-        <p class="font-mono text-xs font-bold text-[#593624] bg-[#f6ede3] border border-[#d8b590] rounded-xl px-3 py-2 inline-block" dir="ltr">
-          Ahmed.adelgin@gmail.com
+          هذه الصفحة مستقلة تماماً عن المتجر ومربوطة بقاعدة بيانات <strong class="text-stone-900">Firebase</strong>. الدخول وعرض الطلبات متاح فقط عبر حساب Google المعتمد لإدارة المطحنة.
         </p>
       </div>
 
@@ -88,7 +85,15 @@
         <span>تسجيل الدخول بحساب Google</span>
       </button>
 
-      <p id="auth-error-msg" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2"></p>
+      <p id="auth-error-msg" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3.5 py-2.5 leading-relaxed"></p>
+
+      <div class="pt-1 border-t border-stone-100">
+        <a href="/mill.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 text-xs font-bold text-[#8f5c3e] hover:text-[#28170f] hover:underline underline-offset-4">
+          <span>فتح بوابة المطحنة في نافذة جديدة مستقلة</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <p class="text-[11px] text-stone-400 mt-1">مفيد إذا كان المتصفح يحظر النوافذ المنبثقة داخل إطار المعاينة</p>
+      </div>
     </div>
   </section>
 
@@ -105,7 +110,7 @@
         </p>
         <p id="denied-email" class="font-mono text-xs font-bold text-rose-800 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2 inline-block" dir="ltr"></p>
         <p class="text-xs text-stone-500 pt-1">
-          يُسمح فقط بالحساب: <span class="font-mono font-bold text-stone-800" dir="ltr">Ahmed.adelgin@gmail.com</span>
+          يرجى تسجيل الدخول باستخدام حساب Google المعتمد لإدارة المطحنة.
         </p>
       </div>
       <div class="flex flex-col sm:flex-row gap-2.5 justify-center pt-1">
@@ -553,32 +558,49 @@
       showToast('تم تصدير سجل الطلبات (CSV)');
     }
 
+    function formatAuthError(err) {
+      const code = err && err.code ? String(err.code) : '';
+      const host = window.location.hostname || '';
+      const map = {
+        'auth/popup-blocked': 'قام المتصفح بحظر نافذة تسجيل الدخول المنبثقة. اسمح بالنوافذ المنبثقة لهذا الموقع أو افتح البوابة في نافذة جديدة مستقلة من الرابط أدناه.',
+        'auth/popup-closed-by-user': 'تم إغلاق نافذة تسجيل الدخول قبل إتمام الاختيار. اضغط الزر مرة أخرى لإكمال الدخول.',
+        'auth/cancelled-popup-request': 'تم إلغاء المحاولة السابقة لأن هناك نافذة أخرى قيد الفتح. حاول مرة أخرى.',
+        'auth/unauthorized-domain': `النطاق الحالي (${host}) غير مُضاف في Authorized Domains داخل Firebase Console.`,
+        'auth/operation-not-allowed': 'تسجيل الدخول عبر Google غير مفعّل في مشروع Firebase (Sign-in method).',
+        'auth/network-request-failed': 'تعذر الاتصال بخدمات Google. تأكد من اتصالك بالإنترنت وأعد المحاولة.',
+        'auth/web-storage-unsupported': 'المتصفح يحظر التخزين أو ملفات الارتباط داخل إطار المعاينة. افتح الصفحة في نافذة جديدة مستقلة من الرابط أدناه.',
+        'auth/internal-error': 'حدث خطأ داخلي في نافذة تسجيل الدخول داخل إطار المعاينة. جرّب فتح البوابة في نافذة جديدة مستقلة من الرابط أدناه.',
+      };
+      const text = map[code] || (err && err.message ? err.message : 'تعذر إتمام تسجيل الدخول بحساب Google.');
+      return code ? `${text} (${code})` : text;
+    }
+
+    function runGoogleSignIn(targetErrBox) {
+      if (targetErrBox) targetErrBox.classList.add('hidden');
+      const p = AbuKayanFirebase.signInOwnerWithGoogle();
+      p.catch((err) => {
+        console.error('Google Sign-In Error:', err);
+        const msg = formatAuthError(err);
+        if (targetErrBox) {
+          targetErrBox.textContent = msg;
+          targetErrBox.classList.remove('hidden');
+        } else {
+          showToast(msg, true);
+        }
+      });
+    }
+
     // --- Event Bindings ---
-    document.getElementById('google-login-btn').addEventListener('click', async () => {
-      const errBox = document.getElementById('auth-error-msg');
-      errBox.classList.add('hidden');
-      try {
-        await AbuKayanFirebase.signInOwnerWithGoogle();
-      } catch (err) {
-        errBox.textContent = 'تعذر إتمام تسجيل الدخول بحساب Google. حاول مرة أخرى.';
-        errBox.classList.remove('hidden');
-      }
+    document.getElementById('google-login-btn').addEventListener('click', () => {
+      runGoogleSignIn(document.getElementById('auth-error-msg'));
     });
 
-    document.getElementById('switch-account-btn').addEventListener('click', async () => {
-      try {
-        await AbuKayanFirebase.signInOwnerWithGoogle();
-      } catch {
-        // user cancelled popup
-      }
+    document.getElementById('switch-account-btn').addEventListener('click', () => {
+      runGoogleSignIn(null);
     });
 
-    document.getElementById('denied-switch-btn').addEventListener('click', async () => {
-      try {
-        await AbuKayanFirebase.signInOwnerWithGoogle();
-      } catch {
-        // cancelled
-      }
+    document.getElementById('denied-switch-btn').addEventListener('click', () => {
+      runGoogleSignIn(null);
     });
 
     document.getElementById('denied-logout-btn').addEventListener('click', () => AbuKayanFirebase.signOutOwner());
@@ -695,7 +717,9 @@
         showGate('auth-denied');
         return;
       }
-      document.getElementById('header-user-pill').textContent = user.email;
+      const pill = document.getElementById('header-user-pill');
+      pill.textContent = 'حساب المالك المعتمد';
+      pill.setAttribute('dir', 'rtl');
       showGate('dashboard-main');
       startOrdersListener();
     }).catch((err) => {

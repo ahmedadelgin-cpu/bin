@@ -5,6 +5,8 @@ import {
   onAuthStateChanged,
   signInWithPopup,
   signOut,
+  setPersistence,
+  browserLocalPersistence,
 } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
 import {
   getFirestore,
@@ -61,6 +63,12 @@ export async function ensureFirebase() {
     configRef = cfg;
     appRef = getApps().length ? getApp() : initializeApp(cfg);
     authRef = getAuth(appRef);
+    authRef.languageCode = 'ar';
+    try {
+      await setPersistence(authRef, browserLocalPersistence);
+    } catch (persistErr) {
+      console.warn('Auth persistence fallback:', persistErr);
+    }
     // CRITICAL: Explicitly pass firestoreDatabaseId from firebase-applet-config.json
     dbRef = getFirestore(appRef, cfg.firestoreDatabaseId);
     // Startup connection check (non-blocking)
@@ -323,9 +331,13 @@ export async function getOrderStatusFromFirestore(orderId) {
   }
 }
 
-export async function signInOwnerWithGoogle() {
-  const { auth } = await ensureFirebase();
-  return signInWithPopup(auth, buildProvider());
+export function signInOwnerWithGoogle() {
+  // CRITICAL: Call signInWithPopup synchronously if authRef is already ready
+  // so browsers do not lose the user-gesture token and block the Google popup.
+  if (authRef) {
+    return signInWithPopup(authRef, buildProvider());
+  }
+  return ensureFirebase().then(({ auth }) => signInWithPopup(auth, buildProvider()));
 }
 
 export async function signOutOwner() {
