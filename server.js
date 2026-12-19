@@ -8,6 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = Number(process.env.PORT) || 3000;
 const HOST = '0.0.0.0';
 
@@ -56,10 +57,16 @@ function hashPasscodeScrypt(passcode, salt) {
   return crypto.scryptSync(String(passcode), salt, 64).toString('hex');
 }
 
+function normalizePasscode(val) {
+  return toAsciiDigits(val)
+    .replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g, '')
+    .trim();
+}
+
 function verifyPasscodeMatch(provided) {
-  const candidate = String(provided ?? '');
+  const candidate = normalizePasscode(provided);
   if (!candidate || candidate.length > 128) return false;
-  const envPass = getEnvPasscode();
+  const envPass = normalizePasscode(getEnvPasscode());
   if (envPass) {
     const a = crypto.createHash('sha256').update(candidate).digest();
     const b = crypto.createHash('sha256').update(envPass).digest();
@@ -106,7 +113,18 @@ function requireMillAuth(req, res, next) {
   next();
 }
 
-function checkRateLimit(ip) {
+function isRateLimited(ip) {
+  const now = Date.now();
+  const rec = loginAttempts.get(ip);
+  if (!rec) return false;
+  if (now > rec.resetAt) {
+    loginAttempts.delete(ip);
+    return false;
+  }
+  return rec.count >= 8;
+}
+
+function recordFailedAttempt(ip) {
   const now = Date.now();
   const windowMs = 60 * 1000;
   const rec = loginAttempts.get(ip) || { count: 0, resetAt: now + windowMs };
@@ -114,10 +132,8 @@ function checkRateLimit(ip) {
     rec.count = 0;
     rec.resetAt = now + windowMs;
   }
-  if (rec.count >= 6) return false;
   rec.count += 1;
   loginAttempts.set(ip, rec);
-  return true;
 }
 
 const ALLOWED_STATUSES = [
@@ -242,7 +258,7 @@ app.post('/api/mill/setup-passcode', (req, res) => {
   if (status.configured) {
     return res.status(409).json({ error: 'تم تعيين كلمة مرور المطحنة مسبقاً.' });
   }
-  const passcode = String(req.body?.passcode ?? '').trim();
+  const passcode = normalizePasscode(req.body?.passcode);
   if (passcode.length < 6 || passcode.length > 64) {
     return res.status(400).json({ error: 'يجب أن تتكون كلمة المرور من 6 أحرف أو أرقام على الأقل.' });
   }
@@ -264,11 +280,12 @@ app.post('/api/mill/verify-passcode', (req, res) => {
     return res.status(409).json({ error: 'لم يتم تعيين كلمة مرور المطحنة بعد.' });
   }
   const ip = String(req.ip || req.socket?.remoteAddress || 'unknown');
-  if (!checkRateLimit(ip)) {
+  if (isRateLimited(ip)) {
     return res.status(429).json({ error: 'تم تجاوز عدد المحاولات المسموح بها. انتظر دقيقة ثم حاول مجدداً.' });
   }
-  const passcode = String(req.body?.passcode ?? '').trim();
+  const passcode = normalizePasscode(req.body?.passcode);
   if (!verifyPasscodeMatch(passcode)) {
+    recordFailedAttempt(ip);
     return res.status(401).json({ error: 'كلمة مرور المطحنة غير صحيحة.' });
   }
   loginAttempts.delete(ip);
