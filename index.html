@@ -3,645 +3,407 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بن أبو كيان 2027 | الصفحة الرئيسية لبيع جميع أنواع البن</title>
+  <title>بن أبو كيان | متجر ومطحنة القهوة المختصة</title>
+  <meta name="description" content="متجر بن أبو كيان لبيع جميع أنواع البن التركي والمحوج والعالمي والمختص والإسبريسو والفرنساوي والعربي مع متابعة وتعديل الطلبات مباشرة." />
+  <meta property="og:title" content="بن أبو كيان | متجر ومطحنة القهوة المختصة" />
+  <meta property="og:description" content="84 صنف بن طازج تُحمّص وتُطحن حسب طلبك مع خدمة متابعة وتعديل الطلب." />
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --brown-950: #180e09; --brown-900: #28170f; --brown-800: #3d2417; --brown-700: #593624;
-      --brown-500: #8f5c3e; --brown-400: #bd8b5e; --brown-300: #d8b590; --brown-200: #ead8c3;
-      --brown-100: #f6ede3; --brown-50: #fbf7f2; --white: #ffffff; --danger: #a83232;
-      --radius-xl: 24px; --radius-lg: 18px; --radius-md: 12px;
-      --shadow-soft: 0 12px 35px rgba(40, 23, 15, 0.08);
-      --shadow-glow: 0 18px 40px rgba(40, 23, 15, 0.18);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
-    body { background: linear-gradient(160deg, var(--brown-50) 0%, var(--brown-100) 50%, var(--brown-200) 100%); color: var(--brown-900); min-height: 100vh; line-height: 1.6; }
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: var(--brown-100); }
-    ::-webkit-scrollbar-thumb { background: var(--brown-400); border-radius: 99px; }
-
-    .navbar { position: sticky; top: 0; z-index: 100; background: rgba(24, 14, 9, 0.94); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(216, 181, 144, 0.22); padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 12px; color: var(--brown-100); text-decoration: none; }
-    .brand-icon { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, var(--brown-300), var(--brown-500)); color: var(--brown-950); display: grid; place-items: center; box-shadow: 0 6px 18px rgba(189, 139, 94, 0.35); }
-    .brand-text h1 { font-size: 1.25rem; font-weight: 900; line-height: 1.2; color: var(--brown-100); }
-    .brand-text span { font-size: 0.78rem; color: var(--brown-300); display: block; }
-    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .nav-link { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; border: 1px solid rgba(216, 181, 144, 0.3); background: rgba(255, 255, 255, 0.06); color: var(--brown-200); padding: 9px 18px; border-radius: 99px; font-size: 0.89rem; font-weight: 700; transition: all 0.22s ease; cursor: pointer; }
-    .nav-link:hover { background: rgba(216, 181, 144, 0.2); color: #fff; }
-    .nav-link.active { background: linear-gradient(135deg, var(--brown-300), var(--brown-400)); color: var(--brown-950); border-color: var(--brown-200); font-weight: 900; box-shadow: 0 4px 14px rgba(189, 139, 94, 0.3); }
-    .badge-count { background: var(--brown-400); color: var(--brown-950); padding: 1px 8px; border-radius: 99px; font-size: 0.76rem; font-weight: 800; }
-
-    .container { max-width: 1440px; margin: 0 auto; padding: 24px 24px 60px; }
-
-    .hero-about { position: relative; overflow: hidden; background: radial-gradient(circle at 15% 20%, var(--brown-700) 0%, var(--brown-900) 58%, var(--brown-950) 100%); border-radius: var(--radius-xl); padding: 36px 40px; color: var(--brown-50); margin-bottom: 28px; box-shadow: var(--shadow-glow); border: 1px solid rgba(216, 181, 144, 0.25); }
-    .hero-about::before { content: ""; position: absolute; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(circle, rgba(189, 139, 94, 0.22), transparent 70%); top: -120px; left: -80px; pointer-events: none; }
-    .hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(216, 181, 144, 0.16); border: 1px solid rgba(216, 181, 144, 0.35); color: var(--brown-300); padding: 5px 14px; border-radius: 99px; font-size: 0.84rem; font-weight: 800; margin-bottom: 14px; }
-    .hero-about h2 { font-size: clamp(1.55rem, 2.8vw, 2.25rem); font-weight: 900; line-height: 1.35; margin-bottom: 14px; }
-    .hero-about h2 span { color: var(--brown-300); }
-    .about-coffee-box { background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(10px); border: 1px solid rgba(216, 181, 144, 0.22); border-radius: var(--radius-lg); padding: 20px 24px; margin-top: 12px; }
-    .about-coffee-box h3 { color: var(--brown-300); font-size: 1.08rem; font-weight: 800; margin-bottom: 8px; }
-    .about-coffee-box p { color: var(--brown-100); font-size: 0.96rem; line-height: 1.85; opacity: 0.95; }
-
-    .shop-layout { display: grid; grid-template-columns: 1fr 400px; gap: 26px; align-items: start; }
-    .toolbar { background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(14px); border: 1px solid var(--brown-200); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 22px; display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; box-shadow: var(--shadow-soft); }
-    .search-box { position: relative; flex: 1 1 240px; }
-    .search-box input { width: 100%; padding: 11px 42px 11px 16px; border-radius: var(--radius-md); border: 1.5px solid var(--brown-200); background: var(--brown-50); color: var(--brown-900); font-size: 0.93rem; outline: none; }
-    .search-box input:focus { border-color: var(--brown-500); }
-    .search-box svg { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--brown-500); pointer-events: none; }
-    .categories { display: flex; flex-wrap: wrap; gap: 8px; }
-    .cat-btn { border: 1px solid var(--brown-300); background: var(--brown-50); color: var(--brown-800); padding: 8px 14px; border-radius: 99px; font-size: 0.84rem; font-weight: 700; cursor: pointer; transition: all 0.2s ease; }
-    .cat-btn:hover { background: var(--brown-200); }
-    .cat-btn.active { background: linear-gradient(135deg, var(--brown-800), var(--brown-950)); color: var(--brown-100); border-color: var(--brown-900); box-shadow: 0 4px 12px rgba(40, 23, 15, 0.25); }
-
-    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 20px; }
-    .product-card { background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(12px); border: 1px solid var(--brown-200); border-radius: var(--radius-xl); overflow: hidden; display: flex; flex-direction: column; transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease; box-shadow: var(--shadow-soft); }
-    .product-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-glow); border-color: var(--brown-400); }
-    .product-visual { position: relative; height: 128px; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; background: linear-gradient(135deg, var(--brown-800), var(--brown-950)); color: var(--brown-100); }
-    .product-visual.tone-light { background: linear-gradient(135deg, var(--brown-400), var(--brown-700)); }
-    .product-visual.tone-medium { background: linear-gradient(135deg, var(--brown-700), var(--brown-900)); }
-    .product-visual-top { display: flex; justify-content: space-between; align-items: center; z-index: 2; }
-    .origin-badge { background: rgba(255, 255, 255, 0.15); backdrop-filter: blur(6px); border: 1px solid rgba(255, 255, 255, 0.22); padding: 3px 10px; border-radius: 99px; font-size: 0.74rem; font-weight: 700; color: var(--brown-100); }
-    .price-tag-kg { background: var(--brown-200); color: var(--brown-950); padding: 3px 10px; border-radius: 99px; font-size: 0.76rem; font-weight: 800; }
-    .visual-bg-icon { position: absolute; left: 12px; bottom: -8px; opacity: 0.16; pointer-events: none; }
-    .product-title-visual { z-index: 2; font-size: 1.06rem; font-weight: 800; color: var(--brown-50); }
-    .product-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 12px; flex: 1; }
-    .product-desc { font-size: 0.85rem; color: var(--brown-700); min-height: 40px; }
-    .option-group label { display: block; font-size: 0.77rem; font-weight: 800; color: var(--brown-800); margin-bottom: 6px; }
-    .pills-row { display: flex; flex-wrap: wrap; gap: 6px; }
-    .pill { border: 1px solid var(--brown-200); background: var(--brown-50); color: var(--brown-800); padding: 4px 10px; border-radius: 9px; font-size: 0.78rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; transition: all 0.18s; }
-    .pill:hover { border-color: var(--brown-400); }
-    .pill.selected { background: var(--brown-800); color: var(--brown-50); border-color: var(--brown-900); }
-    .roast-dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
-    .grind-select { width: 100%; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--brown-200); background: var(--brown-50); color: var(--brown-900); font-size: 0.84rem; font-weight: 600; outline: none; }
-    .product-footer { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--brown-200); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .live-price { display: flex; flex-direction: column; }
-    .live-price small { font-size: 0.72rem; color: var(--brown-500); font-weight: 700; }
-    .live-price strong { font-size: 1.2rem; font-weight: 900; color: var(--brown-900); }
-    .btn-add { background: linear-gradient(135deg, var(--brown-400), var(--brown-700)); color: var(--white); border: none; padding: 10px 16px; border-radius: 12px; font-size: 0.88rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease; box-shadow: 0 6px 14px rgba(89, 54, 36, 0.25); }
-    .btn-add:hover { background: linear-gradient(135deg, var(--brown-700), var(--brown-950)); transform: scale(1.03); }
-
-    .order-panel { position: sticky; top: 90px; background: linear-gradient(180deg, var(--brown-900) 0%, var(--brown-950) 100%); color: var(--brown-100); border-radius: var(--radius-xl); padding: 22px; box-shadow: var(--shadow-glow); border: 1px solid rgba(216, 181, 144, 0.25); }
-    .panel-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 14px; border-bottom: 1px solid rgba(216, 181, 144, 0.2); margin-bottom: 14px; }
-    .panel-header h3 { font-size: 1.08rem; font-weight: 800; display: flex; align-items: center; gap: 8px; color: var(--brown-200); }
-    .btn-clear-cart { background: transparent; border: 1px solid rgba(216, 181, 144, 0.3); color: var(--brown-300); padding: 4px 10px; border-radius: 8px; font-size: 0.76rem; cursor: pointer; transition: 0.2s; }
-    .btn-clear-cart:hover { background: rgba(168, 50, 50, 0.35); border-color: #e06c6c; color: #fff; }
-    .cart-items { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; padding-left: 4px; }
-    .cart-empty { text-align: center; padding: 28px 10px; color: var(--brown-300); font-size: 0.88rem; border: 1px dashed rgba(216, 181, 144, 0.25); border-radius: var(--radius-md); }
-    .cart-item { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(216, 181, 144, 0.16); border-radius: var(--radius-md); padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
-    .cart-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-    .cart-item-title { font-size: 0.88rem; font-weight: 800; color: var(--brown-100); }
-    .cart-item-meta { font-size: 0.75rem; color: var(--brown-300); }
-    .cart-item-bottom { display: flex; justify-content: space-between; align-items: center; }
-    .qty-control { display: inline-flex; align-items: center; gap: 8px; background: rgba(0, 0, 0, 0.3); padding: 2px 6px; border-radius: 8px; }
-    .qty-btn { background: var(--brown-700); color: #fff; border: none; width: 22px; height: 22px; border-radius: 6px; cursor: pointer; font-weight: 800; display: grid; place-items: center; }
-    .qty-btn:hover { background: var(--brown-400); color: var(--brown-950); }
-    .cart-item-price { font-weight: 800; color: var(--brown-300); font-size: 0.9rem; }
-    .remove-item-btn { background: none; border: none; color: #e5989b; cursor: pointer; font-size: 0.85rem; }
-
-    .checkout-form { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(216, 181, 144, 0.2); }
-    .form-field label { display: block; font-size: 0.78rem; color: var(--brown-300); margin-bottom: 4px; font-weight: 700; }
-    .form-field input, .form-field select, .form-field textarea { width: 100%; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(216, 181, 144, 0.25); border-radius: 10px; padding: 9px 12px; color: var(--brown-50); font-size: 0.86rem; outline: none; }
-    .form-field select option { background: var(--brown-900); color: var(--brown-50); }
-    .summary-total { display: flex; justify-content: space-between; align-items: center; background: rgba(216, 181, 144, 0.12); padding: 12px 14px; border-radius: var(--radius-md); margin: 6px 0; }
-    .summary-total span { font-size: 0.9rem; color: var(--brown-200); }
-    .summary-total strong { font-size: 1.25rem; color: var(--brown-300); font-weight: 900; }
-    .btn-submit-order { width: 100%; padding: 13px 18px; border-radius: 14px; border: none; background: linear-gradient(135deg, var(--brown-300), var(--brown-400)); color: var(--brown-950); font-size: 0.96rem; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.25s ease; box-shadow: 0 8px 20px rgba(189, 139, 94, 0.3); }
-    .btn-submit-order:hover { background: linear-gradient(135deg, var(--brown-200), var(--brown-300)); transform: translateY(-2px); }
-
-    .thank-modal-backdrop { position: fixed; inset: 0; background: rgba(24, 14, 9, 0.86); backdrop-filter: blur(12px); z-index: 999; display: none; align-items: center; justify-content: center; padding: 20px; }
-    .thank-modal-backdrop.open { display: flex; }
-    .thank-modal-card { background: linear-gradient(160deg, var(--brown-50) 0%, var(--brown-100) 100%); color: var(--brown-900); width: 100%; max-width: 480px; border-radius: 28px; border: 2px solid var(--brown-400); padding: 32px 28px; text-align: center; box-shadow: 0 25px 60px rgba(0, 0, 0, 0.45); animation: popUp 0.28s ease; }
-    @keyframes popUp { from { opacity: 0; transform: scale(0.92) translateY(14px); } to { opacity: 1; transform: scale(1) translateY(0); } }
-    .thank-icon-ring { width: 78px; height: 78px; margin: 0 auto 18px; border-radius: 50%; background: linear-gradient(135deg, var(--brown-400), var(--brown-800)); color: var(--brown-50); display: grid; place-items: center; box-shadow: 0 10px 25px rgba(89, 54, 36, 0.35); }
-    .thank-modal-card h2 { font-size: 1.5rem; font-weight: 900; color: var(--brown-950); margin-bottom: 8px; }
-    .thank-subtitle { font-size: 0.95rem; color: var(--brown-700); margin-bottom: 20px; line-height: 1.7; }
-    .thank-order-summary { background: rgba(255, 255, 255, 0.85); border: 1.5px dashed var(--brown-400); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 22px; display: flex; flex-direction: column; gap: 8px; text-align: right; }
-    .thank-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.9rem; color: var(--brown-800); }
-    .thank-row strong { color: var(--brown-950); font-weight: 900; }
-    .thank-order-id { background: var(--brown-900); color: var(--brown-200); padding: 2px 10px; border-radius: 8px; direction: ltr; font-weight: 800; }
-    .thank-actions { display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn-thank-track { flex: 1 1 180px; text-decoration: none; background: linear-gradient(135deg, var(--brown-800), var(--brown-950)); color: var(--brown-100); padding: 12px 16px; border-radius: 14px; font-weight: 800; font-size: 0.92rem; text-align: center; transition: 0.2s; }
-    .btn-thank-track:hover { filter: brightness(1.15); }
-    .btn-thank-close { flex: 1 1 140px; background: var(--brown-200); color: var(--brown-950); border: 1px solid var(--brown-400); padding: 12px 16px; border-radius: 14px; font-weight: 800; font-size: 0.92rem; cursor: pointer; transition: 0.2s; }
-    .btn-thank-close:hover { background: var(--brown-300); }
-
-    .toast-container { position: fixed; bottom: 24px; left: 24px; z-index: 1000; display: flex; flex-direction: column; gap: 10px; }
-    .toast { background: var(--brown-900); color: var(--brown-50); border: 1px solid var(--brown-400); padding: 12px 18px; border-radius: 12px; font-size: 0.88rem; font-weight: 700; box-shadow: var(--shadow-glow); }
-    .toast.error { background: #4f1818; border-color: #e57373; }
-
-    @media (max-width: 1080px) { .shop-layout { grid-template-columns: 1fr; } .order-panel { position: static; } }
-    @media (max-width: 640px) { .hero-about { padding: 24px; } .navbar { padding: 12px 16px; } .container { padding: 16px 14px 40px; } }
-  </style>
-</head>
-<body>
-
-  <nav class="navbar">
-    <a href="index.html" class="brand">
-      <div class="brand-icon">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
-          <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
-          <line x1="6" x2="6" y1="2" y2="4"/>
-          <line x1="10" x2="10" y1="2" y2="4"/>
-          <line x1="14" x2="14" y1="2" y2="4"/>
-        </svg>
-      </div>
-      <div class="brand-text">
-        <h1>بن أبو كيان</h1>
-        <span>الصفحة الرئيسية • محمصة ومتجر 2027</span>
-      </div>
-    </a>
-
-    <div class="nav-actions">
-      <a href="index.html" class="nav-link active" onclick="return goHomeHere(event)">الصفحة الرئيسية (بيع البن)</a>
-      <a href="tracking.html" class="nav-link">
-        صفحة المتابعة
-        <span class="badge-count" id="navTrackingBadge">0</span>
-      </a>
-    </div>
-  </nav>
-
-  <div class="container">
-    <section class="hero-about">
-      <div class="hero-tag">✦ محامص ومطاحن بن أبو كيان • 2027</div>
-      <h2>أهلاً بك في عالم <span>بن أبو كيان</span> الأصيل</h2>
-
-      <div class="about-coffee-box">
-        <h3>☕ نبذة عن البن وأسرار المذاق الأصيل</h3>
-        <p>
-          البن ليس مجرد مشروب يومي، بل هو فن يبدأ من اختيار حبات البن الخضراء من أعرق المزارع العالمية في البرازيل وكولومبيا وإثيوبيا واليمن، ويمر بمرحلة التحميص المتوازن التي تبرز الزيوت العطرية والنكهة العميقة لكل حبة. في <strong>بن أبو كيان</strong>، نجمع بين أصالة القهوة الشرقية المحوجة بأجود أنواع الحبهان والقرنفل وجوزة الطيب، وبين دقة التحضير للبن الإسبريسو والمختص والفرنساوي؛ لنمنحك فنجان قهوة يجمع بين الرائحة الذكية والوش الغني والطعم الذي يضبط مزاجك من أول رشفة.
-        </p>
-      </div>
-    </section>
-
-    <div class="shop-layout">
-      <main>
-        <div class="toolbar">
-          <div class="search-box">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-            </svg>
-            <input type="text" id="searchInput" placeholder="ابحث بين 84 صنف بن (ملكي، محوج، مختص، إسبريسو، فرنساوي، عربي...)" />
-          </div>
-          <div class="categories" id="categoryButtons">
-            <button class="cat-btn active" data-cat="all">جميع الأصناف (<span id="cnt-all">0</span>)</button>
-            <button class="cat-btn" data-cat="turkish">بن تركي ومحوج (<span id="cnt-turkish">0</span>)</button>
-            <button class="cat-btn" data-cat="specialty">عالمي ومختص (<span id="cnt-specialty">0</span>)</button>
-            <button class="cat-btn" data-cat="espresso">إسبريسو (<span id="cnt-espresso">0</span>)</button>
-            <button class="cat-btn" data-cat="flavored">فرنساوي وعربي (<span id="cnt-flavored">0</span>)</button>
-          </div>
-        </div>
-
-        <div class="products-grid" id="productsGrid"></div>
-      </main>
-
-      <aside class="order-panel">
-        <div class="panel-header">
-          <h3>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-              <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
-              <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
-            </svg>
-            طلب شراء — أبو كيان (<span id="cartCount">0</span>)
-          </h3>
-          <button type="button" class="btn-clear-cart" id="clearCartBtn">إفراغ السلة</button>
-        </div>
-
-        <div class="cart-items" id="cartItemsContainer"></div>
-
-        <form class="checkout-form" id="checkoutForm">
-          <div class="form-field">
-            <label for="customerName">اسم العميل / المستلم *</label>
-            <input type="text" id="customerName" required placeholder="مثال: أحمد محمود" />
-          </div>
-          <div class="form-field">
-            <label for="customerPhone">رقم الهاتف *</label>
-            <input type="tel" id="customerPhone" required placeholder="مثال: 01012345678" />
-          </div>
-          <div class="form-field">
-            <label for="deliveryType">طريقة الاستلام</label>
-            <select id="deliveryType">
-              <option value="استلام من مطحنة أبو كيان">استلام من مطحنة أبو كيان</option>
-              <option value="توصيل للمنزل">توصيل للمنزل (دليفري)</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label for="orderNotes">ملاحظات إضافية للمطحنة</label>
-            <textarea id="orderNotes" rows="2" placeholder="العنوان أو تعليمات خاصة للطحن والتغليف..."></textarea>
-          </div>
-
-          <div class="summary-total">
-            <span>إجمالي الفاتورة:</span>
-            <strong id="cartTotalDisplay">0 ج.م</strong>
-          </div>
-
-          <button type="submit" class="btn-submit-order">
-            <span>تأكيد وإتمام الشراء</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-              <path d="M20 6 9 17l-5-5"/>
-            </svg>
-          </button>
-        </form>
-      </aside>
-    </div>
-  </div>
-
-  <div class="thank-modal-backdrop" id="thankYouModal">
-    <div class="thank-modal-card">
-      <div class="thank-icon-ring">
-        <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M20 6 9 17l-5-5"/>
-        </svg>
-      </div>
-      <h2>شكراً لشرائك من بن أبو كيان!</h2>
-      <p class="thank-subtitle">
-        أهلاً بك يا <strong id="tyCustomerName"></strong>، تم استلام طلبك بنجاح وإرساله إلى المطحنة لتجهيزه بأعلى جودة وطعم أصيل.
-      </p>
-
-      <div class="thank-order-summary">
-        <div class="thank-row"><span>رقم الطلب:</span><span class="thank-order-id" id="tyOrderId"></span></div>
-        <div class="thank-row"><span>طريقة الاستلام:</span><strong id="tyDeliveryType"></strong></div>
-        <div class="thank-row"><span>إجمالي الفاتورة:</span><strong id="tyOrderTotal" style="color:var(--brown-700); font-size:1.05rem;"></strong></div>
-      </div>
-
-      <div class="thank-actions">
-        <a href="tracking.html" class="btn-thank-track">متابعة حالة الطلب</a>
-        <button type="button" class="btn-thank-close" onclick="closeThankYouModal()">إغلاق ومتابعة التسوق</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="toast-container" id="toastContainer"></div>
-
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Readex+Pro:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <script>
-    const STORAGE_KEY = 'abukayan_coffee_orders_v2';
-    const META_KEY = 'abukayan_coffee_meta_v2';
-
-    // 21 صنف في كل قسم (إجمالي 84 صنف)
-    const RAW_PRODUCTS = [
-      // === 1. بن تركي ومحوج (21 صنف) ===
-      ['p1', 'خلطة أبو كيان الملكية (إسبشيال)', 'turkish', 'توليفة أبو كيان', 760, 'tone-dark', 'تحويجة حبهان ملكي ومستكة وقوام غني أصيل.', 'ناعم (تركي)'],
-      ['p2', 'بن تركي سادة فاخر', 'turkish', 'برازيلي هندي', 520, 'tone-medium', 'قوام متوازن ووش كثيف بطعم القهوة الشرقية الأصيلة.', 'ناعم (تركي)'],
-      ['p3', 'بن تركي محوج سوبر', 'turkish', 'تحويجة المطحنة', 640, 'tone-medium', 'مخلوط بالحبهان والقرنفل وجوزة الطيب بنسب موزونة.', 'ناعم (تركي)'],
-      ['p4', 'بن تركي محوج إكسترا حبهان', 'turkish', 'تحويجة مركزة', 720, 'tone-dark', 'تركيز عالٍ من الهيل الأخضر الطازج والرائحة العطرية.', 'ناعم (تركي)'],
-      ['p5', 'بن تركي سادة كلاسيك مصري', 'turkish', 'توليفة تقليدية', 480, 'tone-medium', 'المذاق المصري اليومي المعتدل بسعر اقتصادي ممتاز.', 'ناعم (تركي)'],
-      ['p6', 'بن تركي محوج بالمستكة اليوناني', 'turkish', 'تحويجة مستكة', 780, 'tone-light', 'نكهة المستكة الفاخرة مع الهيل المطحون طازجاً.', 'ناعم (تركي)'],
-      ['p7', 'بن تركي محوج بالقرنفل وجوزة الطيب', 'turkish', 'بهارات شرقية', 660, 'tone-dark', 'توليفة دافئة غنية بالتوابل الشرقية المنشطة.', 'ناعم (تركي)'],
-      ['p8', 'بن تركي أرابيكا صافي سادة', 'turkish', '100% أرابيكا', 690, 'tone-light', 'نعومة فائقة ومرارة منخفضة لعشاق القهوة الهادئة.', 'ناعم (تركي)'],
-      ['p9', 'بن تركي محوج بالهيل الأخضر الفاخر', 'turkish', 'هيل هندي فاخر', 740, 'tone-medium', 'هيل أخضر درجه أولى مطحون لحظياً مع البن.', 'ناعم (تركي)'],
-      ['p10', 'بن تركي إسطنبولي أصلي', 'turkish', 'تحميص تركي', 650, 'tone-medium', 'طحنة فائقة النعومة تعطي وشاً سميكاً على الطريقة التركية.', 'ناعم (تركي)'],
-      ['p11', 'بن تركي دبل تحويجة أبو كيان', 'turkish', 'تحويجة مضاعفة', 790, 'tone-dark', 'جرعة مضاعفة من التوابل الملكية والمذاق الثقيل.', 'ناعم (تركي)'],
-      ['p12', 'بن تركي محوج بالزعفران والهيل', 'turkish', 'زعفران فاخر', 850, 'tone-light', 'خلطة مناسبات راقية بالزعفران الحر والهيل الفاخر.', 'ناعم (تركي)'],
-      ['p13', 'بن تركي بالقرفة والزنجبيل', 'turkish', 'خلطة دافئة', 630, 'tone-medium', 'مذاق شتوي دافئ يجمع بين القرفة السيلاني والبن.', 'ناعم (تركي)'],
-      ['p14', 'بن تركي سادة برازيلي خفيف', 'turkish', 'سانتوس صافي', 560, 'tone-light', 'تحميص فاتح ناعم مثالي لفنجان الصباح الخفيف.', 'ناعم (تركي)'],
-      ['p15', 'بن تركي محوج بالجنسنج', 'turkish', 'خلطة الطاقة', 750, 'tone-dark', 'مدعّم بجذور الجنسنج لزيادة التركيز والنشاط.', 'ناعم (تركي)'],
-      ['p16', 'بن تركي ثقيل (مزاج عالي)', 'turkish', 'روبوستا وأرابيكا', 590, 'tone-dark', 'نسبة روبوستا مرتفعة لقوام ثقيل وكافيين عالٍ.', 'ناعم (تركي)'],
-      ['p17', 'بن تركي شامي على الأصول', 'turkish', 'توليفة شامية', 700, 'tone-medium', 'مزيج متوازن من البن الأشقر والداكن مع الهيل.', 'ناعم (تركي)'],
-      ['p18', 'بن تركي لبناني بالهيل', 'turkish', 'تحويجة لبنانية', 710, 'tone-medium', 'نكهة لبنانية عريقة بقوام ناعم وعطر قوي.', 'ناعم (تركي)'],
-      ['p19', 'بن تركي بالورد المحمدي والهيل', 'turkish', 'خلطة عطرية', 730, 'tone-light', 'لمسة عطرية رقيقة من بتلات الورد مع الهيل.', 'ناعم (تركي)'],
-      ['p20', 'بن تركي سادة إندونيسي قوي', 'turkish', 'سومطرة وجاوة', 540, 'tone-dark', 'طعم غني وقوي يناسب محبي القهوة السادة الداكنة.', 'ناعم (تركي)'],
-      ['p21', 'بن تركي محوج باللوز المحمص', 'turkish', 'تحويجة مكسرات', 690, 'tone-light', 'نكهة مكسرات دافئة ممزوجة بالتحويجة الشرقية.', 'ناعم (تركي)'],
-
-      // === 2. عالمي ومختص (21 صنف) ===
-      ['p22', 'بن برازيلي سانتوس أرابيكا', 'specialty', 'البرازيل • أرابيكا', 680, 'tone-light', 'إيحاءات الشوكولاتة الداكنة والمكسرات المحمصة.', 'وسط (فلتر / موكا)'],
-      ['p23', 'بن كولومبي سوبريمو', 'specialty', 'كولومبيا • الأنديز', 780, 'tone-medium', 'حموضة فاكهية متزنة وقوام مخملي للقهوة المقطرة.', 'وسط (فلتر / موكا)'],
-      ['p24', 'بن إثيوبي ييرجاشيف مختص', 'specialty', 'إثيوبيا • مختص', 860, 'tone-light', 'نكهات زهرية ولمسات التوت والحمضيات لـ V60.', 'وسط (فلتر / موكا)'],
-      ['p25', 'بن منزوع الكافيين (ديكاف)', 'specialty', 'كولومبيا • مائي', 750, 'tone-medium', 'استمتع بمذاق القهوة الحقيقي ليلاً بدون كافيين.', 'وسط (فلتر / موكا)'],
-      ['p26', 'بن أخضر صحي (غير محمص)', 'specialty', 'برازيلي طبيعي', 580, 'tone-light', 'حبوب خضراء غنية بمضادات الأكسدة والتخسيس.', 'خشن (فرنش بريس / عربية)'],
-      ['p27', 'بن إثيوبي سيدامو جاشا', 'specialty', 'إثيوبيا • سيدامو', 880, 'tone-light', 'إيحاءات الخوخ والياسمين وحلاوة طبيعية ناعمة.', 'وسط (فلتر / موكا)'],
-      ['p28', 'بن إثيوبي هرار بري فاخر', 'specialty', 'إثيوبيا • مجفف', 900, 'tone-medium', 'معالجة مجففة بإيحاء التوت البري والكاكاو.', 'وسط (فلتر / موكا)'],
-      ['p29', 'بن كيني AA فاخر', 'specialty', 'كينيا • مرتفعات', 940, 'tone-light', 'حمضية مشرقة بنكهة الكشمش الأسود والجريب فروت.', 'وسط (فلتر / موكا)'],
-      ['p30', 'بن كوستاريكا تارازو مختص', 'specialty', 'كوستاريكا • عسلي', 890, 'tone-light', 'معالجة عسلية تمنحك حلاوة الكراميل والتفاح.', 'وسط (فلتر / موكا)'],
-      ['p31', 'بن غواتيمالا أنتيجوا', 'specialty', 'غواتيمالا • بركاني', 840, 'tone-medium', 'تربة بركانية غنية بطعم الكاكاو والتوابل الخفيفة.', 'وسط (فلتر / موكا)'],
-      ['p32', 'بن سلفادور باكاس مختص', 'specialty', 'السلفادور', 820, 'tone-light', 'قوام ناعم متوازن بإيحاء اللوز والشوكولاتة.', 'وسط (فلتر / موكا)'],
-      ['p33', 'بن هندوراس ماركالا عضوي', 'specialty', 'هندوراس • عضوي', 790, 'tone-medium', 'زراعة عضوية خالية من المبيدات بطعم الكراميل.', 'وسط (فلتر / موكا)'],
-      ['p34', 'بن بنما جيشا (محصول نادر)', 'specialty', 'بنما • جيشا', 1450, 'tone-light', 'أفخر سلالات القهوة المختصة بإيحاء البرغموت والزهور.', 'وسط (فلتر / موكا)'],
-      ['p35', 'بن بيرو أرابيكا أورجانيك', 'specialty', 'بيرو • مرتفعات', 800, 'tone-light', 'نكهة لطيفة ومتزنة مثالية للترشيح والكيمكس.', 'وسط (فلتر / موكا)'],
-      ['p36', 'بن رواندا كيبوي مختص', 'specialty', 'رواندا • مغسول', 870, 'tone-medium', 'نظافة في الكوب مع لمسات البرتقال والشاي الأسود.', 'وسط (فلتر / موكا)'],
-      ['p37', 'بن هندي مونسوند مالابار', 'specialty', 'الهند • موسمي', 760, 'tone-dark', 'قوام ممتلئ قليل الحموضة بنكهة خشبية وتوابل.', 'خشن (فرنش بريس / عربية)'],
-      ['p38', 'بن سومطرة ماندهيلينغ', 'specialty', 'إندونيسيا', 830, 'tone-dark', 'مذاق عميق وترابي غني يناسب الفرنش بريس.', 'خشن (فرنش بريس / عربية)'],
-      ['p39', 'توليفة جامايكا بلو ماونتن', 'specialty', 'جامايكا • فاخر', 1350, 'tone-light', 'سلاسة مذهلة بدون مرارة مع عبق الفواكه والشوكولاتة.', 'وسط (فلتر / موكا)'],
-      ['p40', 'بن أوغندا بوقيسو مختص', 'specialty', 'أوغندا • إيلجون', 810, 'tone-medium', 'طعم فاكهي ممتلئ بإيحاءات الفواكه المجففة.', 'وسط (فلتر / موكا)'],
-      ['p41', 'بن برازيلي موجيانا كراميل', 'specialty', 'البرازيل • موجيانا', 740, 'tone-light', 'حلاوة السكر البني والبندق لمحبي الفلتر الكلاسيكي.', 'وسط (فلتر / موكا)'],
-      ['p42', 'بن كولومبي هويلا V60', 'specialty', 'كولومبيا • هويلا', 850, 'tone-light', 'محصول مختص متوازن للأدوات المقطرة والأيروبريس.', 'وسط (فلتر / موكا)'],
-
-      // === 3. إسبريسو (21 صنف) ===
-      ['p43', 'إسبريسو إيطالي كلاسيك', 'espresso', '80% أرابيكا • 20% روبوستا', 700, 'tone-dark', 'كريمة ذهبية كثيفة وطعم غني في اللاتيه والكابتشينو.', 'ناعم جداً (إسبريسو)'],
-      ['p44', 'إسبريسو روبوستا دبل شوت', 'espresso', 'فيتنام والهند', 620, 'tone-dark', 'جرعة كافيين مركزة وقوام ثقيل للقهوة القوية.', 'ناعم جداً (إسبريسو)'],
-      ['p45', 'إسبريسو أبو كيان جولد (100% أرابيكا)', 'espresso', 'توليفة مختصة', 820, 'tone-medium', 'استخلاص ناعم وحلاوة طبيعية عالية مع الحليب.', 'ناعم جداً (إسبريسو)'],
-      ['p46', 'إسبريسو ميلانو كريمة كثيفة', 'espresso', 'توليفة شمال إيطاليا', 730, 'tone-medium', 'متوازن بعناية لإعطاء طبقة كريمة سميكة وثابتة.', 'ناعم جداً (إسبريسو)'],
-      ['p47', 'إسبريسو نابولي غامق قوي', 'espresso', 'توليفة جنوب إيطاليا', 710, 'tone-dark', 'تحميص داكن بحدة ممتعة ونكهة شوكولاتة محمصة.', 'ناعم جداً (إسبريسو)'],
-      ['p48', 'إسبريسو روما متوازن (60/40)', 'espresso', 'مزيج إيطالي', 680, 'tone-dark', 'مناسب لماكينات الإسبريسو المنزلية والمقاهي.', 'ناعم جداً (إسبريسو)'],
-      ['p49', 'إسبريسو فينيسيا ناعم للاتيه', 'espresso', '90% أرابيكا', 750, 'tone-medium', 'يمتزج بسلاسة مع الحليب المبخر بدون مرارة زائدة.', 'ناعم جداً (إسبريسو)'],
-      ['p50', 'إسبريسو ريستريتو مركز', 'espresso', 'توليفة مركزة', 770, 'tone-dark', 'مخصص لاستخلاص الشوت القصير المركز الغني بالزيوت.', 'ناعم جداً (إسبريسو)'],
-      ['p51', 'إسبريسو كابتشينو بليند', 'espresso', 'برازيلي كولومبي', 740, 'tone-medium', 'يبرز طعم القهوة بوضوح وسط رغوة الكابتشينو الكثيفة.', 'ناعم جداً (إسبريسو)'],
-      ['p52', 'إسبريسو برازيلي أحادي المصدر', 'espresso', 'البرازيل • سيرادو', 790, 'tone-medium', 'إيحاءات الشوكولاتة بالحليب والكراميل في كل شوت.', 'ناعم جداً (إسبريسو)'],
-      ['p53', 'إسبريسو كولومبي متوازن', 'espresso', 'كولومبيا • سوبريمو', 830, 'tone-light', 'لمسة فاكهية راقية لعشاق الإسبريسو الحديث.', 'ناعم جداً (إسبريسو)'],
-      ['p54', 'إسبريسو فيتنامي كافيين عالٍ', 'espresso', 'فيتنام • روبوستا', 600, 'tone-dark', 'أعلى تركيز كافيين وطعم قوي صريح.', 'ناعم جداً (إسبريسو)'],
-      ['p55', 'إسبريسو هندي شيري روبوستا', 'espresso', 'الهند • مختار', 640, 'tone-dark', 'روبوستا هندية فاخرة تزيد كثافة الكريمة والقوام.', 'ناعم جداً (إسبريسو)'],
-      ['p56', 'إسبريسو باريسيان فرنسي غامق', 'espresso', 'تحميص فرنسي', 720, 'tone-dark', 'تحميص داكن لامع بنكهة مدخنة محببة.', 'ناعم جداً (إسبريسو)'],
-      ['p57', 'إسبريسو لاتيه ماكياتو بليند', 'espresso', 'توليفة أرابيكا', 760, 'tone-medium', 'طعم كريمي يليق بمشروبات الماكياتو والسبانش لاتيه.', 'ناعم جداً (إسبريسو)'],
-      ['p58', 'إسبريسو موكا شوكولاتة داكنة', 'espresso', 'إثيوبيا والبرازيل', 780, 'tone-dark', 'إيحاء كاكاو طبيعي يتناغم مع صوص الشوكولاتة.', 'ناعم جداً (إسبريسو)'],
-      ['p59', 'إسبريسو فلات وايت مختص', 'espresso', 'محاصيل مختصة', 840, 'tone-medium', 'مصمم خصيصاً لعشاق الفلات وايت والكورتادو.', 'ناعم جداً (إسبريسو)'],
-      ['p60', 'إسبريسو أيسد كوفي بليند', 'espresso', 'تحميص متوسط', 750, 'tone-medium', 'يحافظ على نكهته القوية حتى مع الثلج والمشروبات الباردة.', 'ناعم جداً (إسبريسو)'],
-      ['p61', 'إسبريسو تورينو سوبر كريمة', 'espresso', 'مزيج احترافي', 740, 'tone-dark', 'كريمة غزيرة وطعم طويل الأمد في الفم.', 'ناعم جداً (إسبريسو)'],
-      ['p62', 'إسبريسو منزوع الكافيين (ديكاف)', 'espresso', 'كولومبي ديكاف', 790, 'tone-medium', 'شوت إسبريسو متكامل بدون كافيين في أي وقت.', 'ناعم جداً (إسبريسو)'],
-      ['p63', 'إسبريسو إكسترا كافيين (تربل شوت)', 'espresso', 'توليفة قوية', 690, 'tone-dark', 'مصمم للعمل الشاق والسهر بتركيز فائق.', 'ناعم جداً (إسبريسو)'],
-
-      // === 4. فرنساوي وعربي (21 صنف) ===
-      ['p64', 'بن فرنساوي بالبندق المحمص', 'flavored', 'نكهة بندق طبيعي', 600, 'tone-light', 'قهوة ناعمة ممزوجة بنكهة البندق الغنية مع الحليب.', 'ناعم (تركي)'],
-      ['p65', 'بن فرنساوي شوكولاتة وفانيليا', 'flavored', 'نكهة دافئة', 610, 'tone-light', 'تجربة مخملية تجمع الكاكاو الفاخر والفانيليا والبن.', 'ناعم (تركي)'],
-      ['p66', 'قهوة عربية يمنية مطرية', 'flavored', 'اليمن • هيل وزعفران', 920, 'tone-light', 'أصالة الضيافة العربية بالبن اليمني الفاخر والهيل.', 'خشن (فرنش بريس / عربية)'],
-      ['p67', 'بن فرنساوي بالكراميل المملح', 'flavored', 'كراميل فرنسي', 630, 'tone-light', 'مذاق حلو مملح متوازن رائع مع الحليب الدافئ.', 'ناعم (تركي)'],
-      ['p68', 'بن فرنساوي بالنوتيلا والشوكولاتة', 'flavored', 'بندق وشوكولاتة', 650, 'tone-medium', 'نكهة الشوكولاتة بالبندق المحبوبة في كل كوب.', 'ناعم (تركي)'],
-      ['p69', 'بن فرنساوي بالفانيليا الفرنسية', 'flavored', 'فانيليا مدغشقر', 610, 'tone-light', 'عطر الفانيليا الهادئ مع تحميص أشقر خفيف.', 'ناعم (تركي)'],
-      ['p70', 'بن فرنساوي بالبندق والكراميل', 'flavored', 'مكس نكهات', 640, 'tone-light', 'مزيج فاخر يجمع حلاوة الكراميل مع تحميص البندق.', 'ناعم (تركي)'],
-      ['p71', 'بن فرنساوي بالتوفي والكابتشينو', 'flavored', 'توفي كريمي', 620, 'tone-light', 'قوام كريمي وطعم التوفي الغني لمحبي الحلويات.', 'ناعم (تركي)'],
-      ['p72', 'بن فرنساوي بجوز الهند الكريمي', 'flavored', 'جوز هند استوائي', 630, 'tone-light', 'لمسة جوز هند ناعمة ومميزة لعشاق التغيير.', 'ناعم (تركي)'],
-      ['p73', 'بن فرنساوي باللوز المحمص', 'flavored', 'لوز ومكسرات', 640, 'tone-light', 'رائحة اللوز المحمص الممتزجة بالبن العربي الناعم.', 'ناعم (تركي)'],
-      ['p74', 'بن فرنساوي بالمارشميلو والموكا', 'flavored', 'موكا مارشميلو', 650, 'tone-light', 'مذاق شتوي محبب غني بالشوكولاتة والفانيليا.', 'ناعم (تركي)'],
-      ['p75', 'بن فرنساوي كلاسيك سادة بالحليب', 'flavored', 'فرنساوي ناعم', 580, 'tone-light', 'معدّ خصيصاً للغلي مع الحليب بدون أي نكهات إضافية.', 'ناعم (تركي)'],
-      ['p76', 'قهوة عربية سعودية بالهيل والقرنفل', 'flavored', 'خلطة نجدية', 840, 'tone-light', 'تحميص أشقر أصيل مع الهيل والقرنفل والمسمار.', 'خشن (فرنش بريس / عربية)'],
-      ['p77', 'قهوة عربية إماراتية بالزعفران الملكي', 'flavored', 'خلطة خليجية', 890, 'tone-light', 'توليفة فاخرة بالزعفران الحر والهيل الفاخر.', 'خشن (فرنش بريس / عربية)'],
-      ['p78', 'قهوة عربية خولاني يمني أصيل', 'flavored', 'جبال خولان', 950, 'tone-light', 'أجود أنواع البن الخولاني بالهيل لدلة الضيافة.', 'خشن (فرنش بريس / عربية)'],
-      ['p79', 'قهوة عربية بالهيل والمستكة والزنجبيل', 'flavored', 'خلطة أبو كيان', 860, 'tone-light', 'نكهة عربية دافئة وعطرية فواحة في المجلس.', 'خشن (فرنش بريس / عربية)'],
-      ['p80', 'قهوة عربية شقراء تحميص خفيف', 'flavored', 'أشقر صافي', 820, 'tone-light', 'لون ذهبي فاتح وطعم تقليدي جاهز للإضافات.', 'خشن (فرنش بريس / عربية)'],
-      ['p81', 'قهوة عربية بالشمّر واليانسون', 'flavored', 'أعشاب عربية', 800, 'tone-light', 'وصفة تراثية مريحة للمعدة بنكهة الهيل واليانسون.', 'خشن (فرنش بريس / عربية)'],
-      ['p82', 'بن فرنساوي بالكراميل والفستق', 'flavored', 'بستاشيو كريمي', 680, 'tone-light', 'نكهة الفستق الحلبي العصرية مع القهوة الناعمة.', 'ناعم (تركي)'],
-      ['p83', 'بن فرنساوي بالسينابون والقرفة', 'flavored', 'قرفة وسكر بني', 620, 'tone-light', 'عبق القرفة الدافئ مع نكهة السينابون اللذيذة.', 'ناعم (تركي)'],
-      ['p84', 'قهوة عربية أبو كيان الذهبية', 'flavored', 'توليفة ملكية', 910, 'tone-light', 'أفخر خلطات الدلة العربية بالهيل والزعفران.', 'خشن (فرنش بريس / عربية)']
-    ];
-
-    const PRODUCTS = RAW_PRODUCTS.map(([id, name, category, origin, pricePerKg, tone, desc, defaultGrind]) => ({
-      id, name, category, origin, pricePerKg, tone, desc, defaultGrind
-    }));
-
-    const ROAST_LEVELS = [{ label: 'فاتح', color: '#c4925e' }, { label: 'وسط', color: '#7a4b2a' }, { label: 'غامق', color: '#2b160d' }];
-    const WEIGHTS = [100, 250, 500, 1000];
-    const GRIND_TYPES = ['ناعم (تركي)', 'ناعم جداً (إسبريسو)', 'وسط (فلتر / موكا)', 'خشن (فرنش بريس / عربية)', 'حبوب كاملة (بدون طحن)'];
-
-    let activeCategory = 'all', searchQuery = '', cart = [], orders = [];
-    const selections = {};
-    PRODUCTS.forEach(p => { selections[p.id] = { roast: 'وسط', weight: 250, grind: p.defaultGrind }; });
-
-    function updateCategoryCounts() {
-      document.getElementById('cnt-all').textContent = PRODUCTS.length;
-      document.getElementById('cnt-turkish').textContent = PRODUCTS.filter(p => p.category === 'turkish').length;
-      document.getElementById('cnt-specialty').textContent = PRODUCTS.filter(p => p.category === 'specialty').length;
-      document.getElementById('cnt-espresso').textContent = PRODUCTS.filter(p => p.category === 'espresso').length;
-      document.getElementById('cnt-flavored').textContent = PRODUCTS.filter(p => p.category === 'flavored').length;
-    }
-
-    window.goHomeHere = function(e) {
-      e.preventDefault();
-      activeCategory = 'all';
-      searchQuery = '';
-      document.getElementById('searchInput').value = '';
-      document.querySelectorAll('.cat-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === 'all'));
-      renderProducts();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return false;
-    };
-
-    function updateNavBadges() {
-      const trackBadge = document.getElementById('navTrackingBadge');
-      if (trackBadge) trackBadge.textContent = orders.length;
-    }
-
-    function loadSyncedState() {
-      let lsOrders = null, lsUpdated = 0;
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw !== null) {
-          lsOrders = JSON.parse(raw);
-          lsUpdated = Number((JSON.parse(localStorage.getItem(META_KEY) || '{}')).updatedAt) || 0;
-        }
-      } catch {}
-
-      let wnOrders = null, wnUpdated = 0;
-      try {
-        if (window.name && window.name.startsWith('ABUKAYAN:')) {
-          const parsed = JSON.parse(window.name.slice(9));
-          if (Array.isArray(parsed.orders)) {
-            wnOrders = parsed.orders;
-            wnUpdated = Number(parsed.updatedAt) || 0;
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Readex Pro', 'Tajawal', 'sans-serif'],
+            sans: ['Tajawal', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
           }
         }
-      } catch {}
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Tajawal', sans-serif; background-color: #faf7f2; color: #1c120c; }
+    h1, h2, h3, .font-display { font-family: 'Readex Pro', 'Tajawal', sans-serif; text-wrap: balance; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
 
-      if (wnOrders !== null && (lsOrders === null || wnUpdated >= lsUpdated)) {
-        orders = wnOrders;
+  <!-- 3-Zone Top Bar -->
+  <header class="bg-[#1c120c] text-[#f6ede3] sticky top-0 z-50 border-b border-[#3d2417]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
+      <a href="index.html" class="font-display text-xl font-bold tracking-tight text-[#f6ede3] whitespace-nowrap shrink-0">
+        بن أبو كيان
+      </a>
+
+      <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-6 text-sm font-medium text-[#d8b590]">
+        <a href="index.html" aria-current="page" class="text-white font-bold underline underline-offset-8 decoration-2 decoration-[#b67d46] whitespace-nowrap shrink-0">الرئيسية</a>
+        <a href="shopping.html" class="hover:text-white transition-colors whitespace-nowrap shrink-0">قائمة الشراء</a>
+        <a href="tracking.html" class="hover:text-white transition-colors whitespace-nowrap shrink-0">متابعة الطلب</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" data-open-cart="true" aria-label="فتح السلة" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#b67d46] hover:bg-[#9c6737] text-[#1c120c] font-bold text-sm rounded-lg transition-colors whitespace-nowrap shrink-0">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span>السلة</span>
+          <span data-cart-badge class="font-mono text-xs font-bold bg-[#1c120c] text-[#f6ede3] min-w-[20px] h-5 px-1.5 rounded-md inline-flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Storefront Hero -->
+  <section class="bg-[#1c120c] text-[#f6ede3] pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-[#3d2417]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-10">
+      <div class="max-w-3xl mx-auto text-center space-y-5">
+        <p class="text-xs font-medium text-[#d8b590] tracking-wide">
+          محامص ومطاحن بن أبو كيان · تحميص وطحن طازج يومياً
+        </p>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold leading-tight text-white">
+          قهوة أصيلة تُحمّص وتُطحن على مزاجك
+        </h1>
+        <p class="text-sm sm:text-base text-[#ead8c3] leading-relaxed max-w-2xl mx-auto">
+          اختر من بين 84 صنف بن تركي ومحوج، ومختص عالمي، وإسبريسو إيطالي، وفرنساوي وعربي فاخر. حدّد درجة التحميص والوزن ونعومة الطحن وتابع طلبك لحظة بلحظة.
+        </p>
+        <div class="flex flex-wrap justify-center items-center gap-3 pt-2">
+          <a href="shopping.html" class="min-h-[44px] px-7 py-2.5 inline-flex items-center justify-center bg-[#f6ede3] hover:bg-white text-[#1c120c] font-bold text-sm rounded-xl transition-colors whitespace-nowrap">
+            تصفح قائمة الشراء (84 صنف)
+          </a>
+          <a href="#track-order" class="min-h-[44px] px-6 py-2.5 inline-flex items-center justify-center border border-[#8f5c3e] hover:border-[#d8b590] text-[#f6ede3] font-bold text-sm rounded-xl transition-colors whitespace-nowrap">
+            متابعة أو تعديل طلبك
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Coffee Showcase Images -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
+        <a href="turkish.html" class="group block overflow-hidden rounded-2xl border border-white/10 bg-[#28170f]">
+          <div class="aspect-square overflow-hidden">
+            <img src="/src/assets/images/coffee_turkish_blend_1797691373560.jpg" alt="بن تركي ومحوج أبو كيان" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-3 text-center">
+            <p class="text-xs sm:text-sm font-bold text-[#f6ede3]">بن تركي ومحوج</p>
+            <p class="text-[11px] text-[#d8b590] mt-0.5">21 صنفاً</p>
+          </div>
+        </a>
+        <a href="specialty.html" class="group block overflow-hidden rounded-2xl border border-white/10 bg-[#28170f]">
+          <div class="aspect-square overflow-hidden">
+            <img src="/src/assets/images/coffee_specialty_pourover_1797691376824.jpg" alt="بن عالمي ومختص" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-3 text-center">
+            <p class="text-xs sm:text-sm font-bold text-[#f6ede3]">عالمي ومختص</p>
+            <p class="text-[11px] text-[#d8b590] mt-0.5">21 صنفاً</p>
+          </div>
+        </a>
+        <a href="espresso.html" class="group block overflow-hidden rounded-2xl border border-white/10 bg-[#28170f]">
+          <div class="aspect-square overflow-hidden">
+            <img src="/src/assets/images/coffee_espresso_crema_1797691376974.jpg" alt="بن إسبريسو إيطالي" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-3 text-center">
+            <p class="text-xs sm:text-sm font-bold text-[#f6ede3]">إسبريسو</p>
+            <p class="text-[11px] text-[#d8b590] mt-0.5">21 صنفاً</p>
+          </div>
+        </a>
+        <a href="flavored.html" class="group block overflow-hidden rounded-2xl border border-white/10 bg-[#28170f]">
+          <div class="aspect-square overflow-hidden">
+            <img src="/src/assets/images/coffee_arabic_dallah_1797691378227.jpg" alt="بن فرنساوي وقهوة عربية" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+          </div>
+          <div class="p-3 text-center">
+            <p class="text-xs sm:text-sm font-bold text-[#f6ede3]">فرنساوي وعربي</p>
+            <p class="text-[11px] text-[#d8b590] mt-0.5">21 صنفاً</p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick Category Strip -->
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 -mt-6 relative z-30">
+    <div class="bg-white rounded-2xl shadow-md border border-stone-200 p-2 flex flex-wrap gap-2 items-center">
+      <a href="turkish.html" class="flex-1 min-w-[130px] text-center px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-800 hover:bg-[#f6ede3] transition-colors whitespace-nowrap">التركي والمحوج (21)</a>
+      <a href="specialty.html" class="flex-1 min-w-[130px] text-center px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-800 hover:bg-[#f6ede3] transition-colors whitespace-nowrap">عالمي ومختص (21)</a>
+      <a href="espresso.html" class="flex-1 min-w-[130px] text-center px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-800 hover:bg-[#f6ede3] transition-colors whitespace-nowrap">إسبريسو (21)</a>
+      <a href="flavored.html" class="flex-1 min-w-[130px] text-center px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-800 hover:bg-[#f6ede3] transition-colors whitespace-nowrap">فرنساوي وعربي (21)</a>
+      <a href="#best-sellers" class="flex-1 min-w-[130px] text-center px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#28170f] text-[#f6ede3] transition-colors whitespace-nowrap">الأكثر مبيعاً</a>
+      <a href="#track-order" class="flex-1 min-w-[130px] text-center px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-[#593624] hover:bg-[#f6ede3] transition-colors whitespace-nowrap">متابعة طلبك</a>
+    </div>
+  </div>
+
+  <!-- Best Sellers Grid -->
+  <section id="best-sellers" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-14">
+    <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+      <div>
+        <p class="text-xs font-medium text-[#8f5c3e] mb-1">اختيارات عملاء بن أبو كيان</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-stone-900">الأكثر مبيعاً من المطحنة</h2>
+      </div>
+      <a href="shopping.html" class="text-sm font-bold text-[#593624] hover:underline underline-offset-4 whitespace-nowrap">
+        عرض جميع الأصناف (84) &larr;
+      </a>
+    </div>
+
+    <div id="best-sellers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <!-- Inline Order Tracking Section (Connected Live to Mill Backend) -->
+  <section id="track-order" class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-16">
+    <div class="bg-white rounded-3xl p-6 sm:p-10 border border-stone-200 shadow-sm space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-stone-200 pb-6">
+        <div class="space-y-1">
+          <p class="text-xs font-bold text-[#8f5c3e]">متابعة مباشرة لحالة تحميص وتجهيز طلبك</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-stone-900">تابع حالة طلبك أو عدّل عليه الآن</h2>
+          <p class="text-sm text-stone-600">أدخل رقم الطلب (مثال: AK-202701) أو رقم الهاتف لمعرفة مرحلة التحميص والطحن أو إضافة أصناف بن جديدة على نفس الرقم.</p>
+        </div>
+        <a href="tracking.html" class="inline-flex items-center justify-center min-h-[40px] px-5 py-2 text-xs font-bold bg-[#f6ede3] hover:bg-[#ead8c3] text-[#28170f] rounded-xl border border-[#d8b590] whitespace-nowrap shrink-0 transition-colors">
+          صفحة التتبع والتعديل الكاملة &larr;
+        </a>
+      </div>
+
+      <form id="home-track-form" class="flex flex-col sm:flex-row gap-3">
+        <label for="home-track-input" class="sr-only">رقم الطلب أو رقم الهاتف</label>
+        <input id="home-track-input" type="text" placeholder="أدخل رقم الطلب (مثال: AK-202701) أو رقم الهاتف..." class="flex-1 h-12 px-4 text-sm font-mono bg-[#faf7f2] border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]" />
+        <button type="submit" class="h-12 px-8 bg-[#28170f] hover:bg-[#3d2417] text-[#f6ede3] font-bold text-sm rounded-xl transition-colors whitespace-nowrap shrink-0">
+          متابعة الطلب
+        </button>
+      </form>
+
+      <div id="home-track-empty" class="hidden bg-[#faf7f2] border border-stone-200 rounded-2xl p-6 text-center text-sm text-stone-600">
+        لم يتم العثور على طلب مطابق. تأكد من رقم الطلب أو رقم الهاتف المسجل.
+      </div>
+
+      <div id="home-track-result" class="hidden border border-[#d8b590] bg-[#faf7f2] rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 pb-4">
+          <div>
+            <p class="text-xs text-stone-500">رقم الطلب: <span id="ht-id" class="font-mono font-bold text-stone-900"></span></p>
+            <p id="ht-customer" class="text-base font-bold text-stone-900 mt-0.5"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <span id="ht-status" class="text-xs font-bold text-[#593624]"></span>
+            <a id="ht-edit-link" href="tracking.html" class="px-4 py-2 text-xs font-bold bg-[#28170f] hover:bg-[#3d2417] text-white rounded-lg transition-colors whitespace-nowrap">تعديل الطلب / إضافة بن</a>
+            <a id="ht-full-link" href="tracking.html" class="text-xs font-bold text-[#593624] hover:underline whitespace-nowrap">التفاصيل الكاملة</a>
+          </div>
+        </div>
+
+        <div id="ht-stages" class="grid grid-cols-1 sm:grid-cols-5 gap-2.5"></div>
+
+        <div id="ht-mill-note-box" class="hidden bg-white border border-stone-200 rounded-xl p-3.5 text-xs text-stone-800">
+          <span class="font-bold text-[#593624]">ملاحظة المطحنة: </span>
+          <span id="ht-mill-note"></span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-stone-600 pt-1">
+          <span id="ht-items-summary"></span>
+          <span id="ht-total" class="font-mono text-sm font-bold text-stone-900 tabular-nums"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Coffee Heritage -->
+  <section class="max-w-7xl w-full mx-auto px-4 sm:px-6 pb-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch bg-[#28170f] text-[#f6ede3] rounded-3xl overflow-hidden border border-[#3d2417]">
+      <div class="p-8 sm:p-12 flex flex-col justify-center space-y-4">
+        <p class="text-xs font-medium text-[#d8b590]">أسرار المذاق في مطحنة أبو كيان</p>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold leading-snug">
+          من حبات البن الخضراء إلى فنجان يضبط مزاجك
+        </h2>
+        <p class="text-sm text-[#ead8c3] leading-loose">
+          ننتقي محاصيل البن من أعرق المزارع في البرازيل وكولومبيا وإثيوبيا واليمن، ونحمّصها على دفعات صغيرة للحفاظ على الزيوت العطرية الطبيعية. في بن أبو كيان نجمع بين أصالة القهوة الشرقية المحوجة بالحبهان والقرنفل والمستكة، وبين دقة طحن الإسبريسو والمختص والفرنساوي.
+        </p>
+        <div class="pt-2">
+          <a href="shopping.html" class="inline-flex items-center justify-center min-h-[42px] px-6 py-2 bg-[#b67d46] hover:bg-[#c98f57] text-[#1c120c] font-bold text-sm rounded-xl transition-colors">
+            استكشف جميع الخلطات
+          </a>
+        </div>
+      </div>
+      <div class="min-h-[260px]">
+        <img src="/src/assets/images/coffee_hero_royal_1797691373974.jpg" alt="كنكة نحاسية وحبوب بن محمصة طازجة في بن أبو كيان" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-[#1c120c] text-[#d8b590] py-12 mt-auto border-t border-[#3d2417]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-right">
+      <div>
+        <h4 class="font-display font-bold text-white text-lg mb-2">بن أبو كيان</h4>
+        <p class="text-xs leading-relaxed text-[#d8b590]/85">
+          محامص ومطاحن متخصصة في البن التركي والمحوج والمختص والإسبريسو والفرنساوي والعربي — تحميص وطعم أصيل يصل إلى باب منزلك.
+        </p>
+      </div>
+      <div>
+        <h4 class="font-bold text-white text-sm mb-3">أقسام المتجر</h4>
+        <ul class="space-y-2 text-xs font-medium">
+          <li><a href="turkish.html" class="hover:text-white transition-colors">بن تركي ومحوج</a></li>
+          <li><a href="specialty.html" class="hover:text-white transition-colors">عالمي ومختص</a></li>
+          <li><a href="espresso.html" class="hover:text-white transition-colors">إسبريسو</a></li>
+          <li><a href="flavored.html" class="hover:text-white transition-colors">فرنساوي وعربي</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-bold text-white text-sm mb-3">روابط سريعة</h4>
+        <ul class="space-y-2 text-xs font-medium">
+          <li><a href="shopping.html" class="hover:text-white transition-colors">قائمة الشراء الموحدة (84 صنف)</a></li>
+          <li><a href="tracking.html" class="hover:text-white transition-colors">متابعة وتعديل الطلب</a></li>
+        </ul>
+        <p class="text-[11px] text-[#8f5c3e] mt-4">جميع الحقوق محفوظة © 2027 بن أبو كيان</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="catalog-data.js"></script>
+  <script src="orders-api.js"></script>
+  <script src="cart-store.js"></script>
+  <script>
+    (function () {
+      const catalog = window.ABUKAYAN_CATALOG || [];
+      const bestSellers = catalog.filter((p) => p.featured).slice(0, 9);
+      const esc = window.abukayanEscape;
+      const fmtMoney = window.abukayanFormatMoney;
+      const grid = document.getElementById('best-sellers-grid');
+
+      const selections = {};
+      bestSellers.forEach((p) => {
+        selections[p.id] = { weight: 250, roast: 'وسط', grind: p.defaultGrind };
+      });
+
+      function renderCard(p) {
+        const sel = selections[p.id];
+        const price = window.abukayanCalcPrice(p.pricePerKg, sel.weight);
+        return `
+          <article data-pid="${p.id}" class="bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+            <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+              <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-5 flex-1 flex flex-col gap-3">
+              <div class="space-y-1">
+                <p class="text-[11px] text-[#8f5c3e] font-medium">${esc(p.origin)} · ${p.pricePerKg} ج.م/كجم</p>
+                <h3 class="font-display text-base font-bold text-stone-900">${esc(p.name)}</h3>
+                <p class="text-xs text-stone-600 leading-relaxed">${esc(p.desc)}</p>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <select aria-label="درجة التحميص" data-sel-roast="${p.id}" class="h-9 px-2.5 text-xs font-bold bg-[#faf7f2] border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]">
+                  ${window.ABUKAYAN_ROASTS.map((r) => `<option value="${r.label}" ${sel.roast === r.label ? 'selected' : ''}>تحميص ${r.label}</option>`).join('')}
+                </select>
+                <select aria-label="الوزن" data-sel-weight="${p.id}" class="h-9 px-2.5 text-xs font-bold bg-[#faf7f2] border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]">
+                  ${window.ABUKAYAN_WEIGHTS.map((w) => `<option value="${w}" ${sel.weight === w ? 'selected' : ''}>${window.abukayanFormatWeight(w)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="mt-auto pt-3 border-t border-stone-100 flex items-center justify-between gap-3">
+                <div>
+                  <span class="block text-[10px] text-stone-500">${window.abukayanFormatWeight(sel.weight)}</span>
+                  <strong class="font-mono text-lg font-bold text-[#28170f] tabular-nums" data-price-for="${p.id}">${fmtMoney(price)}</strong>
+                </div>
+                <button type="button" data-add-best="${p.id}" class="min-h-[40px] px-5 py-2 bg-[#28170f] hover:bg-[#593624] text-[#f6ede3] text-xs font-bold rounded-xl transition-colors whitespace-nowrap">
+                  أضف للسلة
+                </button>
+              </div>
+            </div>
+          </article>`;
+      }
+
+      grid.innerHTML = bestSellers.map(renderCard).join('');
+
+      grid.addEventListener('change', (e) => {
+        const roastEl = e.target.closest('[data-sel-roast]');
+        if (roastEl) {
+          selections[roastEl.dataset.selRoast].roast = roastEl.value;
+          return;
+        }
+        const weightEl = e.target.closest('[data-sel-weight]');
+        if (weightEl) {
+          const id = weightEl.dataset.selWeight;
+          const w = Number(weightEl.value);
+          selections[id].weight = w;
+          const p = bestSellers.find((x) => x.id === id);
+          if (p) {
+            const card = weightEl.closest('article');
+            card.querySelector(`[data-price-for="${id}"]`).textContent = fmtMoney(window.abukayanCalcPrice(p.pricePerKg, w));
+            card.querySelector('div > span.block').textContent = window.abukayanFormatWeight(w);
+          }
+        }
+      });
+
+      grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-add-best]');
+        if (!btn) return;
+        const p = bestSellers.find((x) => x.id === btn.dataset.addBest);
+        if (!p) return;
+        window.AbuKayanCart.addItem(p, selections[p.id]);
+      });
+
+      // Inline Home Tracking Search
+      const form = document.getElementById('home-track-form');
+      const input = document.getElementById('home-track-input');
+      const emptyEl = document.getElementById('home-track-empty');
+      const resultEl = document.getElementById('home-track-result');
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const q = input.value.trim();
+        emptyEl.classList.add('hidden');
+        resultEl.classList.add('hidden');
+        if (!q) {
+          emptyEl.textContent = 'أدخل رقم الطلب أو رقم الهاتف أولاً.';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
-          localStorage.setItem(META_KEY, JSON.stringify({ updatedAt: wnUpdated }));
-        } catch {}
-      } else if (lsOrders !== null) {
-        orders = lsOrders;
-        try { window.name = 'ABUKAYAN:' + JSON.stringify({ orders, updatedAt: lsUpdated }); } catch {}
-      } else {
-        orders = [];
-      }
-      updateNavBadges();
-    }
+          const matches = await window.AbuKayanOrdersAPI.lookupOrders(q);
+          if (!matches.length) {
+            emptyEl.textContent = `لم يتم العثور على طلب مطابق لـ «${q}».`;
+            emptyEl.classList.remove('hidden');
+            return;
+          }
+          const order = matches[0];
+          const stages = window.AbuKayanOrdersAPI.STAGES;
+          const currentIdx = Math.max(0, stages.findIndex((s) => s.key === order.status));
 
-    function saveSyncedOrders(newOrders) {
-      orders = newOrders;
-      const now = Date.now();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
-        localStorage.setItem(META_KEY, JSON.stringify({ updatedAt: now }));
-      } catch {}
-      try { window.name = 'ABUKAYAN:' + JSON.stringify({ orders, updatedAt: now }); } catch {}
-      updateNavBadges();
-    }
+          document.getElementById('ht-id').textContent = order.id;
+          document.getElementById('ht-customer').textContent = order.customerName;
+          document.getElementById('ht-status').textContent = order.status;
+          document.getElementById('ht-edit-link').href = `tracking.html?order=${encodeURIComponent(order.id)}&edit=1`;
+          document.getElementById('ht-edit-link').classList.toggle('hidden', !window.AbuKayanOrdersAPI.isCustomerEditable(order.status));
+          document.getElementById('ht-full-link').href = `tracking.html?order=${encodeURIComponent(order.id)}`;
 
-    function escapeHTML(str) {
-      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-    function calcPrice(pricePerKg, weight) { return Math.round((pricePerKg * weight) / 1000); }
-    function formatWeight(weight) { return weight === 1000 ? '1 كيلو' : weight + ' جم'; }
+          document.getElementById('ht-stages').innerHTML = stages.map((st, idx) => {
+            const done = idx < currentIdx || (idx === currentIdx && order.status === 'تم التسليم');
+            const curr = idx === currentIdx && order.status !== 'تم التسليم';
+            const cls = done
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+              : curr
+              ? 'border-[#b67d46] bg-[#f6ede3] text-[#28170f] ring-1 ring-[#b67d46]'
+              : 'border-stone-200 bg-white text-stone-400';
+            return `
+              <div class="border rounded-xl p-3 space-y-0.5 ${cls}">
+                <div class="flex justify-between text-[10px] font-bold">
+                  <span class="font-mono">0${idx + 1}</span>
+                  <span>${done ? 'مكتمل ✓' : curr ? 'الحالية' : 'قادم'}</span>
+                </div>
+                <p class="text-xs font-bold">${st.title}</p>
+              </div>`;
+          }).join('');
 
-    function showToast(message, isError = false) {
-      const container = document.getElementById('toastContainer');
-      const toast = document.createElement('div');
-      toast.className = 'toast' + (isError ? ' error' : '');
-      toast.textContent = message;
-      container.appendChild(toast);
-      setTimeout(() => toast.remove(), 3200);
-    }
+          const noteBox = document.getElementById('ht-mill-note-box');
+          if (order.millNotes) {
+            document.getElementById('ht-mill-note').textContent = order.millNotes;
+            noteBox.classList.remove('hidden');
+          } else {
+            noteBox.classList.add('hidden');
+          }
 
-    function buildProductCardHTML(p) {
-      const sel = selections[p.id];
-      const currentPrice = calcPrice(p.pricePerKg, sel.weight);
-      return `
-        <article class="product-card" data-id="${p.id}">
-          <div class="product-visual ${p.tone}">
-            <div class="product-visual-top">
-              <span class="origin-badge">${escapeHTML(p.origin)}</span>
-              <span class="price-tag-kg">${p.pricePerKg} ج.م / كجم</span>
-            </div>
-            <div class="product-title-visual">${escapeHTML(p.name)}</div>
-            <svg class="visual-bg-icon" width="90" height="90" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C7.58 2 4 5.58 4 10c0 5.25 6.4 10.67 7.11 11.24a1.4 1.4 0 0 0 1.78 0C13.6 20.67 20 15.25 20 10c0-4.42-3.58-8-8-8zm0 14c-1.8-2.2-2-4.8-1-6.5.9-1.5 1-3.2 1-4.5 1.8 1.4 2.8 3.6 2.5 5.8-.3 2-.9 3.6-2.5 5.2z"/></svg>
-          </div>
-          <div class="product-body">
-            <p class="product-desc">${escapeHTML(p.desc)}</p>
-            <div class="option-group">
-              <label>درجة التحميص:</label>
-              <div class="pills-row">
-                ${ROAST_LEVELS.map(r => `<button type="button" class="pill ${sel.roast === r.label ? 'selected' : ''}" onclick="updateSelection('${p.id}', 'roast', '${r.label}')"><span class="roast-dot" style="background:${r.color};"></span>${r.label}</button>`).join('')}
-              </div>
-            </div>
-            <div class="option-group">
-              <label>الوزن المطلوب:</label>
-              <div class="pills-row">
-                ${WEIGHTS.map(w => `<button type="button" class="pill ${sel.weight === w ? 'selected' : ''}" onclick="updateSelection('${p.id}', 'weight', ${w})">${formatWeight(w)}</button>`).join('')}
-              </div>
-            </div>
-            <div class="option-group">
-              <label>درجة الطحن:</label>
-              <select class="grind-select" onchange="updateSelection('${p.id}', 'grind', this.value)">
-                ${GRIND_TYPES.map(g => `<option value="${escapeHTML(g)}" ${sel.grind === g ? 'selected' : ''}>${escapeHTML(g)}</option>`).join('')}
-              </select>
-            </div>
-            <div class="product-footer">
-              <div class="live-price"><small>السعر (${formatWeight(sel.weight)})</small><strong>${currentPrice} ج.م</strong></div>
-              <button type="button" class="btn-add" onclick="addToCart('${p.id}')"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>إضافة للسلة</button>
-            </div>
-          </div>
-        </article>`;
-    }
-
-    function renderProducts() {
-      const grid = document.getElementById('productsGrid');
-      const filtered = PRODUCTS.filter(p => {
-        const matchCat = activeCategory === 'all' || p.category === activeCategory;
-        const q = searchQuery.trim().toLowerCase();
-        return matchCat && (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.origin.toLowerCase().includes(q));
+          document.getElementById('ht-items-summary').textContent =
+            order.items.map((i) => `${i.name} (${window.abukayanFormatWeight(i.weight)} × ${i.qty})`).join(' · ');
+          document.getElementById('ht-total').textContent = fmtMoney(order.total);
+          resultEl.classList.remove('hidden');
+        } catch (err) {
+          emptyEl.textContent = err.message || 'تعذر البحث عن الطلب حالياً.';
+          emptyEl.classList.remove('hidden');
+        }
       });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:50px 20px; background:rgba(255,255,255,0.65); border-radius:20px; border:1px dashed var(--brown-400);"><h3 style="color:var(--brown-800); margin-bottom:6px;">لم يتم العثور على أصناف مطابقة</h3><p style="color:var(--brown-500); font-size:0.9rem;">جرّب البحث بكلمة أخرى أو اختر "جميع الأصناف"</p></div>`;
-        return;
-      }
-      grid.innerHTML = filtered.map(buildProductCardHTML).join('');
-    }
-
-    window.updateSelection = function(productId, key, value) {
-      selections[productId][key] = value;
-      const card = document.querySelector(`.product-card[data-id="${productId}"]`);
-      const prod = PRODUCTS.find(p => p.id === productId);
-      if (card && prod) card.outerHTML = buildProductCardHTML(prod);
-    };
-
-    window.addToCart = function(productId) {
-      const product = PRODUCTS.find(p => p.id === productId);
-      if (!product) return;
-      const sel = selections[productId];
-      const unitPrice = calcPrice(product.pricePerKg, sel.weight);
-      const itemKey = `${product.id}_${sel.roast}_${sel.weight}_${sel.grind}`;
-      const existing = cart.find(item => item.key === itemKey);
-      if (existing) existing.qty += 1;
-      else cart.push({ key: itemKey, productId: product.id, name: product.name, pricePerKg: product.pricePerKg, roast: sel.roast, weight: sel.weight, grind: sel.grind, unitPrice, qty: 1 });
-      renderCart();
-      showToast(`تمت إضافة "${product.name}" (${formatWeight(sel.weight)}) للسلة`);
-    };
-
-    window.changeCartQty = function(index, delta) {
-      if (!cart[index]) return;
-      cart[index].qty += delta;
-      if (cart[index].qty <= 0) cart.splice(index, 1);
-      renderCart();
-    };
-
-    window.removeCartItem = function(index) { cart.splice(index, 1); renderCart(); };
-
-    function renderCart() {
-      const container = document.getElementById('cartItemsContainer');
-      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
-      const totalPrice = cart.reduce((sum, i) => sum + (i.unitPrice * i.qty), 0);
-      document.getElementById('cartCount').textContent = totalQty;
-      document.getElementById('cartTotalDisplay').textContent = totalPrice.toLocaleString('ar-EG') + ' ج.م';
-
-      if (cart.length === 0) {
-        container.innerHTML = `<div class="cart-empty">السلة فارغة حالياً<br/>اختر أصناف بن أبو كيان لإضافتها للطلب</div>`;
-        return;
-      }
-
-      container.innerHTML = cart.map((item, idx) => `
-        <div class="cart-item">
-          <div class="cart-item-top">
-            <div><div class="cart-item-title">${escapeHTML(item.name)}</div><div class="cart-item-meta">${formatWeight(item.weight)} • تحميص ${escapeHTML(item.roast)} • ${escapeHTML(item.grind)}</div></div>
-            <button type="button" class="remove-item-btn" onclick="removeCartItem(${idx})">✕</button>
-          </div>
-          <div class="cart-item-bottom">
-            <div class="qty-control">
-              <button type="button" class="qty-btn" onclick="changeCartQty(${idx}, -1)">-</button>
-              <span style="font-size:0.85rem; font-weight:700;">${item.qty}</span>
-              <button type="button" class="qty-btn" onclick="changeCartQty(${idx}, 1)">+</button>
-            </div>
-            <span class="cart-item-price">${(item.unitPrice * item.qty).toLocaleString('ar-EG')} ج.م</span>
-          </div>
-        </div>`).join('');
-    }
-
-    function openThankYouModal(order) {
-      document.getElementById('tyCustomerName').textContent = order.customerName;
-      document.getElementById('tyOrderId').textContent = order.id;
-      document.getElementById('tyDeliveryType').textContent = order.deliveryType;
-      document.getElementById('tyOrderTotal').textContent = order.total.toLocaleString('ar-EG') + ' ج.م';
-      document.getElementById('thankYouModal').classList.add('open');
-    }
-
-    window.closeThankYouModal = function() { document.getElementById('thankYouModal').classList.remove('open'); };
-    document.getElementById('thankYouModal').addEventListener('click', (e) => { if (e.target.id === 'thankYouModal') closeThankYouModal(); });
-
-    document.querySelectorAll('.cat-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        activeCategory = btn.dataset.cat;
-        renderProducts();
-      });
-    });
-
-    document.getElementById('searchInput').addEventListener('input', (e) => { searchQuery = e.target.value; renderProducts(); });
-    document.getElementById('clearCartBtn').addEventListener('click', () => { if (cart.length) { cart = []; renderCart(); showToast('تم إفراغ السلة'); } });
-
-    document.getElementById('checkoutForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (cart.length === 0) { showToast('يرجى اختيار صنف بن واحد على الأقل قبل التسجيل', true); return; }
-      const customerName = document.getElementById('customerName').value.trim();
-      const customerPhone = document.getElementById('customerPhone').value.trim();
-      const deliveryType = document.getElementById('deliveryType').value;
-      const notes = document.getElementById('orderNotes').value.trim();
-      if (!customerName || !customerPhone) { showToast('يرجى إدخال اسم العميل ورقم الهاتف', true); return; }
-
-      loadSyncedState();
-      const total = cart.reduce((sum, item) => sum + (item.unitPrice * item.qty), 0);
-      const newOrder = {
-        id: 'AK-' + Math.floor(100000 + Math.random() * 900000),
-        createdAt: new Date().toISOString(),
-        customerName, customerPhone, deliveryType, notes,
-        status: 'قيد التجهيز',
-        items: cart.map(i => ({ productId: i.productId, name: i.name, pricePerKg: i.pricePerKg, roast: i.roast, weight: i.weight, grind: i.grind, unitPrice: i.unitPrice, qty: i.qty })),
-        total
-      };
-
-      saveSyncedOrders([newOrder, ...orders]);
-      cart = [];
-      renderCart();
-      e.target.reset();
-      openThankYouModal(newOrder);
-    });
-
-    window.addEventListener('pageshow', loadSyncedState);
-    window.addEventListener('storage', loadSyncedState);
-    loadSyncedState();
-    updateCategoryCounts();
-    renderProducts();
-    renderCart();
+    })();
   </script>
 </body>
 </html>

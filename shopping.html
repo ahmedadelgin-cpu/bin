@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بن أبو كيان | قائمة الشراء الموحدة (84 صنف)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Readex+Pro:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Readex Pro', 'Tajawal', 'sans-serif'],
+            sans: ['Tajawal', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Tajawal', sans-serif; background-color: #faf7f2; color: #1c120c; }
+    h1, h2, h3, .font-display { font-family: 'Readex Pro', 'Tajawal', sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .scrollbar-hide::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- 3-Zone Top Bar -->
+  <header class="bg-[#1c120c] text-[#f6ede3] sticky top-0 z-50 border-b border-[#3d2417]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
+      <a href="index.html" class="font-display text-xl font-bold tracking-tight whitespace-nowrap shrink-0">بن أبو كيان</a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#d8b590]">
+        <a href="index.html" class="hover:text-white transition-colors whitespace-nowrap shrink-0">الرئيسية</a>
+        <a href="shopping.html" aria-current="page" class="text-white font-bold underline underline-offset-8 decoration-2 decoration-[#b67d46] whitespace-nowrap shrink-0">قائمة الشراء</a>
+        <a href="tracking.html" class="hover:text-white transition-colors whitespace-nowrap shrink-0">متابعة الطلب</a>
+      </nav>
+
+      <button type="button" data-open-cart="true" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#b67d46] hover:bg-[#9c6737] text-[#1c120c] font-bold text-sm rounded-lg transition-colors whitespace-nowrap shrink-0">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span>السلة</span>
+        <span data-cart-badge class="font-mono text-xs font-bold bg-[#1c120c] text-[#f6ede3] min-w-[20px] h-5 px-1.5 rounded-md inline-flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Sticky Filter & Search Bar -->
+  <section class="bg-white border-b border-stone-200 sticky top-16 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 space-y-3">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div>
+          <h1 class="font-display text-lg sm:text-xl font-bold text-stone-900">قائمة الشراء الموحدة — 84 صنف بن</h1>
+          <p class="text-xs text-stone-500">اختر درجه التحميص والوزن والطحن وأضف اختياراتك مباشرة إلى السلة</p>
+        </div>
+        <div class="relative w-full lg:w-80">
+          <input id="catalog-search" type="search" placeholder="ابحث باسم الصنف أو المصدر (ملكي، إثيوبي، إسبريسو...)" class="w-full h-10 px-3.5 text-xs bg-[#faf7f2] border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]" />
+        </div>
+      </div>
+
+      <div id="filter-bar" class="flex overflow-x-auto gap-2 whitespace-nowrap scrollbar-hide text-xs font-bold pb-0.5">
+        <button type="button" data-filter="all" class="px-4 py-2 rounded-lg bg-[#28170f] text-[#f6ede3] transition-colors shrink-0">الكل (84)</button>
+        <button type="button" data-filter="turkish" class="px-4 py-2 rounded-lg bg-[#faf7f2] text-stone-800 border border-stone-200 hover:bg-[#f1eae0] transition-colors shrink-0">بن تركي ومحوج (21)</button>
+        <button type="button" data-filter="specialty" class="px-4 py-2 rounded-lg bg-[#faf7f2] text-stone-800 border border-stone-200 hover:bg-[#f1eae0] transition-colors shrink-0">عالمي ومختص (21)</button>
+        <button type="button" data-filter="espresso" class="px-4 py-2 rounded-lg bg-[#faf7f2] text-stone-800 border border-stone-200 hover:bg-[#f1eae0] transition-colors shrink-0">إسبريسو (21)</button>
+        <button type="button" data-filter="flavored" class="px-4 py-2 rounded-lg bg-[#faf7f2] text-stone-800 border border-stone-200 hover:bg-[#f1eae0] transition-colors shrink-0">فرنساوي وعربي (21)</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-10 space-y-14 flex-1">
+    <div id="catalog-sections"></div>
+  </main>
+
+  <footer class="bg-[#1c120c] text-[#d8b590] py-10 border-t border-[#3d2417]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <span>بن أبو كيان · قائمة الشراء والكتالوج الشامل © 2027</span>
+      <div class="flex flex-wrap gap-5 font-medium">
+        <a href="index.html" class="hover:text-white">الرئيسية</a>
+        <a href="turkish.html" class="hover:text-white">التركي والمحوج</a>
+        <a href="specialty.html" class="hover:text-white">عالمي ومختص</a>
+        <a href="espresso.html" class="hover:text-white">إسبريسو</a>
+        <a href="flavored.html" class="hover:text-white">فرنساوي وعربي</a>
+        <a href="tracking.html" class="hover:text-white">متابعة الطلب</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="catalog-data.js"></script>
+  <script src="orders-api.js"></script>
+  <script src="cart-store.js"></script>
+  <script>
+    (function () {
+      const ALL = window.ABUKAYAN_CATALOG || [];
+      const CATS = window.ABUKAYAN_CATEGORIES || [];
+      const esc = window.abukayanEscape;
+      const fmtMoney = window.abukayanFormatMoney;
+      const selections = {};
+      ALL.forEach((p) => { selections[p.id] = { roast: 'وسط', weight: 250, grind: p.defaultGrind }; });
+
+      let activeFilter = 'all';
+      let query = '';
+
+      function cardHTML(p) {
+        const sel = selections[p.id];
+        const price = window.abukayanCalcPrice(p.pricePerKg, sel.weight);
+        return `
+          <article data-pid="${p.id}" class="bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+            <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+              <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4 flex-1 flex flex-col gap-2.5">
+              <div>
+                <p class="text-[11px] text-[#8f5c3e] font-medium">${esc(p.origin)} · ${p.pricePerKg} ج.م/كجم</p>
+                <h3 class="font-display text-sm sm:text-base font-bold text-stone-900 mt-0.5">${esc(p.name)}</h3>
+                <p class="text-xs text-stone-600 mt-1 leading-relaxed">${esc(p.desc)}</p>
+              </div>
+              <div class="grid grid-cols-2 gap-1.5">
+                <select aria-label="درجة التحميص" data-field="roast" data-id="${p.id}" class="h-8 px-2 text-[11px] font-bold bg-[#faf7f2] border border-stone-200 rounded-lg focus:outline-none">
+                  ${window.ABUKAYAN_ROASTS.map((r) => `<option value="${r.label}" ${sel.roast === r.label ? 'selected' : ''}>تحميص ${r.label}</option>`).join('')}
+                </select>
+                <select aria-label="الوزن" data-field="weight" data-id="${p.id}" class="h-8 px-2 text-[11px] font-bold bg-[#faf7f2] border border-stone-200 rounded-lg focus:outline-none">
+                  ${window.ABUKAYAN_WEIGHTS.map((w) => `<option value="${w}" ${sel.weight === w ? 'selected' : ''}>${window.abukayanFormatWeight(w)}</option>`).join('')}
+                </select>
+              </div>
+              <select aria-label="درجة الطحن" data-field="grind" data-id="${p.id}" class="h-8 px-2 text-[11px] font-bold bg-[#faf7f2] border border-stone-200 rounded-lg focus:outline-none">
+                ${window.ABUKAYAN_GRINDS.map((g) => `<option value="${esc(g)}" ${sel.grind === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}
+              </select>
+              <div class="mt-auto pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+                <div>
+                  <span class="block text-[10px] text-stone-500" data-wt-label="${p.id}">${window.abukayanFormatWeight(sel.weight)}</span>
+                  <strong class="font-mono text-base font-bold text-[#28170f] tabular-nums" data-price-label="${p.id}">${fmtMoney(price)}</strong>
+                </div>
+                <button type="button" data-add="${p.id}" class="min-h-[38px] px-4 py-1.5 bg-[#28170f] hover:bg-[#593624] text-[#f6ede3] text-xs font-bold rounded-lg transition-colors whitespace-nowrap">
+                  أضف للسلة
+                </button>
+              </div>
+            </div>
+          </article>`;
+      }
+
+      function render() {
+        const container = document.getElementById('catalog-sections');
+        const q = query.trim().toLowerCase();
+        const visibleCats = CATS.filter((c) => activeFilter === 'all' || c.key === activeFilter);
+        let totalShown = 0;
+
+        const html = visibleCats.map((c) => {
+          const items = ALL.filter(
+            (p) =>
+              p.category === c.key &&
+              (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.origin.toLowerCase().includes(q))
+          );
+          if (!items.length) return '';
+          totalShown += items.length;
+          return `
+            <section id="${c.key}" class="scroll-mt-40 space-y-6">
+              <div class="flex flex-wrap items-end justify-between gap-3 border-b border-stone-200 pb-4">
+                <div>
+                  <h2 class="font-display text-2xl font-bold text-stone-900">${esc(c.label)}</h2>
+                  <p class="text-xs text-stone-600 mt-1">${esc(c.desc)}</p>
+                </div>
+                <a href="${esc(c.href)}" class="text-xs font-bold text-[#593624] hover:underline whitespace-nowrap">
+                  صفحة القسم (${items.length} صنف) &larr;
+                </a>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                ${items.map(cardHTML).join('')}
+              </div>
+            </section>`;
+        }).join('');
+
+        container.innerHTML = totalShown > 0
+          ? `<div class="space-y-16">${html}</div>`
+          : `<div class="bg-white border border-dashed border-stone-300 rounded-2xl p-12 text-center space-y-2">
+               <p class="text-base font-bold text-stone-900">لم يتم العثور على أصناف مطابقة</p>
+               <p class="text-xs text-stone-500">جرّب البحث بكلمة أخرى أو اختر «الكل».</p>
+             </div>`;
+      }
+
+      document.getElementById('filter-bar').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('#filter-bar [data-filter]').forEach((b) => {
+          const active = b.dataset.filter === activeFilter;
+          b.className = active
+            ? 'px-4 py-2 rounded-lg bg-[#28170f] text-[#f6ede3] transition-colors shrink-0'
+            : 'px-4 py-2 rounded-lg bg-[#faf7f2] text-stone-800 border border-stone-200 hover:bg-[#f1eae0] transition-colors shrink-0';
+        });
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('catalog-search').addEventListener('input', (e) => {
+        query = e.target.value;
+        render();
+      });
+
+      document.getElementById('catalog-sections').addEventListener('change', (e) => {
+        const el = e.target.closest('[data-field]');
+        if (!el) return;
+        const id = el.dataset.id;
+        const field = el.dataset.field;
+        selections[id][field] = field === 'weight' ? Number(el.value) : el.value;
+        if (field === 'weight') {
+          const p = ALL.find((x) => x.id === id);
+          if (p) {
+            document.querySelector(`[data-wt-label="${id}"]`).textContent = window.abukayanFormatWeight(selections[id].weight);
+            document.querySelector(`[data-price-label="${id}"]`).textContent = fmtMoney(window.abukayanCalcPrice(p.pricePerKg, selections[id].weight));
+          }
+        }
+      });
+
+      document.getElementById('catalog-sections').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-add]');
+        if (!btn) return;
+        const p = ALL.find((x) => x.id === btn.dataset.add);
+        if (p) window.AbuKayanCart.addItem(p, selections[p.id]);
+      });
+
+      const hash = window.location.hash.replace('#', '');
+      if (['turkish', 'specialty', 'espresso', 'flavored'].includes(hash)) {
+        activeFilter = hash;
+        document.querySelectorAll('#filter-bar [data-filter]').forEach((b) => {
+          const active = b.dataset.filter === activeFilter;
+          b.className = active
+            ? 'px-4 py-2 rounded-lg bg-[#28170f] text-[#f6ede3] transition-colors shrink-0'
+            : 'px-4 py-2 rounded-lg bg-[#faf7f2] text-stone-800 border border-stone-200 hover:bg-[#f1eae0] transition-colors shrink-0';
+        });
+      }
+
+      render();
+    })();
+  </script>
+</body>
+</html>

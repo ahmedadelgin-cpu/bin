@@ -1,0 +1,200 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Pillar 0: Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Hardened Helpers ---
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Owner-only admin check: strictly requires verified email matching Ahmed.adelgin@gmail.com
+    function isOwnerAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email is string
+        && request.auth.token.email.lower() == 'ahmed.adelgin@gmail.com';
+    }
+
+    function isValidOrderId(id) {
+      return id is string && id.size() == 9 && id.matches('^AK-[0-9]{6}$');
+    }
+
+    function isAllowedStatus(st) {
+      return st in [
+        'جديد في الانتظار',
+        'جاري التحميص والطحن',
+        'جاري التعبئة والتغليف',
+        'جاهز للتسليم',
+        'تم التسليم'
+      ];
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidAddressDetails(details) {
+      return details is map
+        && details.keys().hasOnly(['country', 'countryCode', 'governorate', 'city', 'center', 'street', 'street2', 'landmark'])
+        && isValidOptionalString(details, 'country', 60)
+        && isValidOptionalString(details, 'countryCode', 10)
+        && isValidOptionalString(details, 'governorate', 80)
+        && isValidOptionalString(details, 'city', 80)
+        && isValidOptionalString(details, 'center', 80)
+        && isValidOptionalString(details, 'street', 160)
+        && isValidOptionalString(details, 'street2', 160)
+        && isValidOptionalString(details, 'landmark', 160);
+    }
+
+    function isValidOrderItem(item) {
+      return item is map
+        && item.keys().hasAll(['productId', 'name', 'category', 'pricePerKg', 'roast', 'weight', 'grind', 'unitPrice', 'qty'])
+        && item.keys().hasOnly(['productId', 'name', 'category', 'pricePerKg', 'roast', 'weight', 'grind', 'unitPrice', 'qty', 'image'])
+        && item.productId is string && item.productId.size() >= 1 && item.productId.size() <= 40
+        && item.name is string && item.name.size() >= 1 && item.name.size() <= 120
+        && item.category is string && item.category.size() >= 1 && item.category.size() <= 40
+        && item.pricePerKg is number && item.pricePerKg >= 50 && item.pricePerKg <= 10000
+        && item.roast is string && item.roast.size() >= 1 && item.roast.size() <= 40
+        && item.weight is number && item.weight in [100, 250, 500, 1000]
+        && item.grind is string && item.grind.size() >= 1 && item.grind.size() <= 80
+        && item.unitPrice is number && item.unitPrice >= 1 && item.unitPrice <= 10000
+        && item.qty is number && item.qty >= 1 && item.qty <= 99
+        && isValidOptionalString(item, 'image', 240);
+    }
+
+    function isValidOrder(data, orderId) {
+      return data.keys().hasAll([
+          'orderId', 'customerName', 'customerPhone', 'deliveryType',
+          'purchaseType', 'paymentMethod', 'status', 'giftWrap',
+          'items', 'itemCount', 'totalGrams', 'subtotal', 'discount',
+          'giftFee', 'total', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderId', 'customerName', 'customerPhone', 'deliveryType',
+          'customerAddress', 'addressDetails', 'purchaseType', 'paymentMethod',
+          'packagingPreference', 'notes', 'millNotes', 'sourcePage',
+          'status', 'giftWrap', 'items', 'itemCount', 'totalGrams',
+          'subtotal', 'discount', 'giftFee', 'total', 'createdAt', 'updatedAt'
+        ])
+        && data.orderId is string && data.orderId == orderId
+        && data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 120
+        && data.customerPhone is string && data.customerPhone.size() >= 8 && data.customerPhone.size() <= 30
+        && data.deliveryType is string && data.deliveryType.size() >= 2 && data.deliveryType.size() <= 80
+        && isValidOptionalString(data, 'customerAddress', 400)
+        && (!('addressDetails' in data) || isValidAddressDetails(data.addressDetails))
+        && data.purchaseType is string && data.purchaseType.size() >= 2 && data.purchaseType.size() <= 80
+        && data.paymentMethod is string && data.paymentMethod.size() >= 2 && data.paymentMethod.size() <= 80
+        && isValidOptionalString(data, 'packagingPreference', 120)
+        && isValidOptionalString(data, 'notes', 500)
+        && isValidOptionalString(data, 'millNotes', 500)
+        && isValidOptionalString(data, 'sourcePage', 80)
+        && data.status is string && isAllowedStatus(data.status)
+        && data.giftWrap is bool
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 40
+        && isValidOrderItem(data.items[0])
+        && data.itemCount is number && data.itemCount >= 1 && data.itemCount <= 400
+        && data.totalGrams is number && data.totalGrams >= 100 && data.totalGrams <= 400000
+        && data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 500000
+        && data.discount is number && data.discount >= 0 && data.discount <= 500000
+        && data.giftFee is number && data.giftFee >= 0 && data.giftFee <= 500
+        && data.total is number && data.total >= 0 && data.total <= 500000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrderStatus(data, orderId) {
+      return data.keys().hasAll([
+          'orderId', 'status', 'millNotes', 'deliveryType',
+          'purchaseType', 'itemCount', 'totalGrams', 'total',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderId', 'status', 'millNotes', 'deliveryType',
+          'purchaseType', 'itemCount', 'totalGrams', 'total',
+          'createdAt', 'updatedAt'
+        ])
+        && data.orderId is string && data.orderId == orderId
+        && data.status is string && isAllowedStatus(data.status)
+        && data.millNotes is string && data.millNotes.size() <= 500
+        && data.deliveryType is string && data.deliveryType.size() <= 80
+        && data.purchaseType is string && data.purchaseType.size() <= 80
+        && data.itemCount is number && data.itemCount >= 1 && data.itemCount <= 400
+        && data.totalGrams is number && data.totalGrams >= 100 && data.totalGrams <= 400000
+        && data.total is number && data.total >= 0 && data.total <= 500000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection 1: Full Private Coffee Orders (Owner-Only Read/List/Update/Delete) ---
+    match /orders/{orderId} {
+      // Strictly owner-only read and list (PII isolated to Ahmed.adelgin@gmail.com)
+      allow get: if isValidOrderId(orderId) && isOwnerAdmin();
+      allow list: if isOwnerAdmin();
+
+      // Storefront customers may create a validated new order atomically with /order_status/{orderId}
+      allow create: if isValidOrderId(orderId)
+        && isValidOrder(incoming(), orderId)
+        && incoming().status == 'جديد في الانتظار'
+        && (!('millNotes' in incoming()) || incoming().millNotes == '')
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/order_status/$(orderId));
+
+      // Owner-only operational updates (status, millNotes, items, etc.)
+      allow update: if isOwnerAdmin()
+        && isValidOrderId(orderId)
+        && isValidOrder(incoming(), orderId)
+        && incoming().orderId == existing().orderId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'millNotes', 'notes', 'deliveryType', 'customerAddress',
+          'addressDetails', 'paymentMethod', 'updatedAt'
+        ]);
+
+      allow delete: if isOwnerAdmin() && isValidOrderId(orderId);
+    }
+
+    // --- Collection 2: PII-Free Public Order Tracking Mirror ---
+    match /order_status/{orderId} {
+      // Customers may fetch ONLY their exact orderId; no public listing allowed
+      allow get: if isValidOrderId(orderId);
+      allow list: if isOwnerAdmin();
+
+      allow create: if isValidOrderId(orderId)
+        && isValidOrderStatus(incoming(), orderId)
+        && incoming().status == 'جديد في الانتظار'
+        && incoming().millNotes == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && existsAfter(/databases/$(database)/documents/orders/$(orderId));
+
+      allow update: if isOwnerAdmin()
+        && isValidOrderId(orderId)
+        && isValidOrderStatus(incoming(), orderId)
+        && incoming().orderId == existing().orderId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'millNotes', 'deliveryType', 'purchaseType',
+          'itemCount', 'totalGrams', 'total', 'updatedAt'
+        ]);
+
+      allow delete: if isOwnerAdmin() && isValidOrderId(orderId);
+    }
+  }
+}

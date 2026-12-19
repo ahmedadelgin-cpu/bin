@@ -3,229 +3,739 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بن أبو كيان 2027 | صفحة المتابعة</title>
+  <title>متابعة وتعديل الطلب — بن أبو كيان</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --brown-950: #180e09; --brown-900: #28170f; --brown-800: #3d2417; --brown-700: #593624;
-      --brown-500: #8f5c3e; --brown-400: #bd8b5e; --brown-300: #d8b590; --brown-200: #ead8c3;
-      --brown-100: #f6ede3; --brown-50: #fbf7f2;
-      --radius-xl: 24px; --radius-lg: 18px; --radius-md: 12px;
-      --shadow-soft: 0 12px 32px rgba(40, 23, 15, 0.08);
-      --shadow-glow: 0 20px 44px rgba(24, 14, 9, 0.22);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', system-ui, -apple-system, sans-serif; }
-    body { background: linear-gradient(160deg, var(--brown-50) 0%, var(--brown-100) 50%, var(--brown-200) 100%); color: var(--brown-900); min-height: 100vh; line-height: 1.6; }
-
-    .navbar { position: sticky; top: 0; z-index: 100; background: rgba(24, 14, 9, 0.94); backdrop-filter: blur(18px); border-bottom: 1px solid rgba(216, 181, 144, 0.22); padding: 14px 28px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
-    .brand { display: flex; align-items: center; gap: 12px; color: var(--brown-100); text-decoration: none; }
-    .brand-icon { width: 46px; height: 46px; border-radius: 14px; background: linear-gradient(135deg, var(--brown-300), var(--brown-500)); color: var(--brown-950); display: grid; place-items: center; }
-    .brand h1 { font-size: 1.2rem; font-weight: 900; line-height: 1.2; }
-    .brand span { font-size: 0.78rem; color: var(--brown-300); display: block; }
-    .nav-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .nav-link { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; border: 1px solid rgba(216, 181, 144, 0.3); background: rgba(255, 255, 255, 0.06); color: var(--brown-200); padding: 9px 18px; border-radius: 99px; font-size: 0.89rem; font-weight: 700; transition: all 0.22s ease; }
-    .nav-link:hover { background: rgba(216, 181, 144, 0.2); color: #fff; }
-    .nav-link.active { background: linear-gradient(135deg, var(--brown-300), var(--brown-400)); color: var(--brown-950); border-color: var(--brown-200); font-weight: 900; }
-
-    .container { max-width: 1320px; margin: 0 auto; padding: 26px 24px 60px; }
-    .page-banner { background: linear-gradient(135deg, var(--brown-900), var(--brown-950)); color: var(--brown-100); border-radius: var(--radius-xl); padding: 28px 34px; margin-bottom: 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; border: 1px solid rgba(216, 181, 144, 0.25); box-shadow: var(--shadow-glow); }
-    .page-banner h2 { font-size: 1.65rem; font-weight: 900; color: var(--brown-200); }
-    .page-banner p { font-size: 0.92rem; color: var(--brown-300); }
-
-    .kpi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-bottom: 24px; }
-    .kpi-card { background: linear-gradient(145deg, var(--brown-900), var(--brown-950)); color: var(--brown-100); padding: 22px; border-radius: var(--radius-xl); border: 1px solid rgba(216, 181, 144, 0.22); box-shadow: var(--shadow-glow); }
-    .kpi-card.light-accent { background: linear-gradient(145deg, var(--brown-400), var(--brown-700)); color: var(--brown-50); }
-    .kpi-label { font-size: 0.85rem; color: var(--brown-200); font-weight: 700; margin-bottom: 6px; display: block; }
-    .kpi-value { font-size: 1.85rem; font-weight: 900; color: var(--brown-50); }
-
-    .controls-bar { background: rgba(255, 255, 255, 0.84); backdrop-filter: blur(14px); border: 1px solid var(--brown-300); border-radius: var(--radius-lg); padding: 16px 20px; margin-bottom: 22px; display: flex; flex-wrap: wrap; gap: 12px; box-shadow: var(--shadow-soft); }
-    .search-input { flex: 1 1 260px; padding: 10px 14px; border-radius: var(--radius-md); border: 1.5px solid var(--brown-300); background: var(--brown-50); color: var(--brown-900); font-size: 0.92rem; outline: none; }
-    .status-filter { padding: 10px 14px; border-radius: var(--radius-md); border: 1.5px solid var(--brown-300); background: var(--brown-50); color: var(--brown-900); font-size: 0.88rem; font-weight: 700; outline: none; }
-
-    .orders-list { display: flex; flex-direction: column; gap: 18px; }
-    .track-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(14px); border: 1.5px solid var(--brown-200); border-radius: var(--radius-xl); padding: 22px; box-shadow: var(--shadow-soft); }
-    .track-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px dashed var(--brown-300); }
-    .order-id { background: var(--brown-900); color: var(--brown-200); padding: 4px 12px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; direction: ltr; }
-    .status-pill { background: var(--brown-200); color: var(--brown-950); padding: 5px 14px; border-radius: 99px; font-size: 0.84rem; font-weight: 800; }
-
-    .stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0; padding: 16px; background: var(--brown-50); border: 1px solid var(--brown-200); border-radius: var(--radius-lg); }
-    .step-item { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; opacity: 0.4; }
-    .step-item.done { opacity: 1; }
-    .step-circle { width: 36px; height: 36px; border-radius: 50%; background: var(--brown-200); color: var(--brown-900); display: grid; place-items: center; font-weight: 900; border: 2px solid var(--brown-300); }
-    .step-item.done .step-circle { background: linear-gradient(135deg, var(--brown-700), var(--brown-950)); color: var(--brown-100); border-color: var(--brown-400); }
-    .step-item.current .step-circle { background: linear-gradient(135deg, var(--brown-300), var(--brown-400)); color: var(--brown-950); box-shadow: 0 0 0 4px rgba(189, 139, 94, 0.3); }
-    .step-label { font-size: 0.84rem; font-weight: 800; color: var(--brown-900); }
-    .track-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 0.88rem; color: var(--brown-700); }
-
-    .btn-action { text-decoration: none; background: var(--brown-300); color: var(--brown-950); padding: 9px 18px; border-radius: 12px; font-size: 0.88rem; font-weight: 800; display: inline-block; transition: 0.2s; }
-    .btn-action:hover { background: var(--brown-200); }
-    .empty-state { text-align: center; padding: 64px 24px; background: rgba(255, 255, 255, 0.8); border: 2px dashed var(--brown-400); border-radius: var(--radius-xl); }
-    .empty-state h3 { font-size: 1.3rem; color: var(--brown-900); margin-bottom: 8px; }
-    .empty-state p { color: var(--brown-700); margin-bottom: 20px; }
-
-    @media (max-width: 900px) { .kpi-grid { grid-template-columns: 1fr; } }
-    @media (max-width: 640px) { .stepper { grid-template-columns: 1fr 1fr; } .navbar { padding: 12px 16px; } }
-  </style>
-</head>
-<body>
-
-  <nav class="navbar">
-    <a href="index.html" class="brand">
-      <div class="brand-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
-      <div>
-        <h1>بن أبو كيان — المتابعة</h1>
-        <span>متابعة حالة الطلبات لحظة بلحظة • 2027</span>
-      </div>
-    </a>
-
-    <div class="nav-actions">
-      <a href="index.html" class="nav-link">الصفحة الرئيسية (بيع البن)</a>
-      <a href="tracking.html" class="nav-link active">صفحة المتابعة</a>
-    </div>
-  </nav>
-
-  <div class="container">
-    <section class="page-banner">
-      <div>
-        <h2>متابعة طلبات بن أبو كيان</h2>
-        <p>تتبع مراحل تجهيز وتحميص وطحن كل طلب من لحظة تسجيله وحتى تسليمه للعميل.</p>
-      </div>
-      <div>
-        <a href="index.html" class="btn-action">← الرجوع للصفحة الرئيسية (طلب جديد)</a>
-      </div>
-    </section>
-
-    <section class="kpi-grid">
-      <div class="kpi-card"><span class="kpi-label">قيد التجهيز والتحميص</span><strong class="kpi-value" id="trackPendingCount">0</strong></div>
-      <div class="kpi-card light-accent"><span class="kpi-label">جاهز للاستلام / التوصيل</span><strong class="kpi-value" id="trackReadyCount">0</strong></div>
-      <div class="kpi-card"><span class="kpi-label">تم التسليم بنجاح</span><strong class="kpi-value" id="trackDoneCount">0</strong></div>
-    </section>
-
-    <section class="controls-bar">
-      <input type="text" class="search-input" id="trackSearchInput" placeholder="ابحث برقم الطلب (AK-...) أو اسم العميل أو رقم الهاتف..." />
-      <select class="status-filter" id="trackFilterSelect">
-        <option value="all">جميع مراحل المتابعة</option>
-        <option value="قيد التجهيز">قيد التجهيز</option>
-        <option value="جاري التحميص والطحن">جاري التحميص والطحن</option>
-        <option value="جاهز للتسليم">جاهز للتسليم</option>
-        <option value="تم التسليم">تم التسليم</option>
-      </select>
-    </section>
-
-    <section class="orders-list" id="trackingListContainer"></section>
-  </div>
-
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Readex+Pro:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
   <script>
-    const STORAGE_KEY = 'abukayan_coffee_orders_v2';
-    const META_KEY = 'abukayan_coffee_meta_v2';
-    let orders = [];
-
-    function loadSyncedState() {
-      let lsOrders = null, lsUpdated = 0;
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw !== null) {
-          lsOrders = JSON.parse(raw);
-          lsUpdated = Number((JSON.parse(localStorage.getItem(META_KEY) || '{}')).updatedAt) || 0;
-        }
-      } catch {}
-
-      let wnOrders = null, wnUpdated = 0;
-      try {
-        if (window.name && window.name.startsWith('ABUKAYAN:')) {
-          const parsed = JSON.parse(window.name.slice(9));
-          if (Array.isArray(parsed.orders)) {
-            wnOrders = parsed.orders;
-            wnUpdated = Number(parsed.updatedAt) || 0;
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Readex Pro', 'Tajawal', 'sans-serif'],
+            sans: ['Tajawal', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
           }
         }
-      } catch {}
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Tajawal', sans-serif; background-color: #faf7f2; color: #1c120c; }
+    h1, h2, h3, .font-display { font-family: 'Readex Pro', 'Tajawal', sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
 
-      if (wnOrders !== null && (lsOrders === null || wnUpdated >= lsUpdated)) {
-        orders = wnOrders;
+  <!-- 3-Zone Top Bar -->
+  <header class="no-print bg-[#1c120c] text-[#f6ede3] sticky top-0 z-40 border-b border-[#3d2417]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
+      <a href="index.html" class="font-display text-lg sm:text-xl font-bold whitespace-nowrap shrink-0">بن أبو كيان</a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#d8b590]">
+        <a href="index.html" class="hover:text-white whitespace-nowrap shrink-0">الرئيسية</a>
+        <a href="shopping.html" class="hover:text-white whitespace-nowrap shrink-0">قائمة الشراء</a>
+        <a href="tracking.html" aria-current="page" class="text-white font-bold underline underline-offset-8 decoration-2 decoration-[#b67d46] whitespace-nowrap shrink-0">متابعة الطلب</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" data-open-cart="true" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#b67d46] hover:bg-[#9c6737] text-[#1c120c] font-bold text-xs sm:text-sm rounded-lg whitespace-nowrap shrink-0">
+          <span>السلة</span>
+          <span data-cart-badge class="font-mono text-xs font-bold bg-[#1c120c] text-[#f6ede3] min-w-[20px] h-5 px-1.5 rounded-md inline-flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-6">
+
+    <!-- Success Banner After Checkout -->
+    <div id="just-ordered-banner" class="no-print hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-sm font-bold text-emerald-950">تم إرسال طلبك بنجاح إلى مطحنة أبو كيان</p>
+        <p id="just-ordered-text" class="text-xs text-emerald-800">يمكنك متابعة مراحل التحميص والطحن أو تعديل طلبك وإضافة أصناف بن جديدة في أي وقت.</p>
+      </div>
+      <button id="just-ordered-edit-btn" type="button" class="px-4 py-2 text-xs font-bold bg-emerald-800 hover:bg-emerald-900 text-white rounded-lg whitespace-nowrap shrink-0">
+        تعديل الطلب / إضافة بن
+      </button>
+    </div>
+
+    <!-- Search Card -->
+    <section class="no-print bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 space-y-4">
+      <div class="max-w-2xl space-y-1.5">
+        <p class="text-xs font-bold text-[#8f5c3e]">خدمة عملاء مطحنة أبو كيان</p>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-stone-900">تتبع حالة طلبك أو عدّل عليه وأضف أصناف بن جديدة</h1>
+        <p class="text-sm text-stone-600">
+          أدخل رقم الطلب (مثال: <span class="font-mono font-bold">AK-202701</span>) أو رقم الهاتف المسجل عند الشراء لمتابعة مرحلة التحميص والطحن أو تعديل الطلب على نفس الرقم.
+        </p>
+      </div>
+
+      <form id="track-search-form" class="flex flex-col sm:flex-row gap-3 max-w-3xl">
+        <label for="track-input" class="sr-only">رقم الطلب أو رقم الهاتف</label>
+        <input id="track-input" type="text" placeholder="أدخل رقم الطلب أو رقم الهاتف..." class="flex-1 h-12 px-4 text-sm font-mono bg-[#faf7f2] border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]" />
+        <button type="submit" class="h-12 px-6 bg-[#28170f] hover:bg-[#3d2417] text-[#f6ede3] text-sm font-bold rounded-xl whitespace-nowrap shrink-0 transition-colors">
+          بحث عن الطلب
+        </button>
+        <button id="hero-edit-order-btn" type="button" class="h-12 px-5 bg-[#8f5c3e] hover:bg-[#70462e] text-white text-sm font-bold rounded-xl whitespace-nowrap shrink-0 transition-colors">
+          تعديل الطلب / إضافة بن
+        </button>
+      </form>
+      <p id="hero-edit-hint" class="hidden text-xs font-bold text-[#593624] bg-[#f6ede3] border border-[#d8b590] rounded-xl px-4 py-2.5 max-w-3xl"></p>
+    </section>
+
+    <!-- Not Found / Empty -->
+    <section id="track-empty" class="hidden bg-white border border-stone-200 rounded-2xl p-10 text-center space-y-3">
+      <p id="track-empty-title" class="text-base font-bold text-stone-900">لم يتم العثور على طلب مطابق</p>
+      <p id="track-empty-desc" class="text-xs text-stone-500 max-w-md mx-auto">تأكد من رقم الطلب أو رقم الهاتف، أو تصفح المتجر لإجراء طلب جديد.</p>
+      <a href="shopping.html" class="inline-flex items-center justify-center min-h-[40px] px-5 py-2 text-xs font-bold bg-[#28170f] text-white rounded-lg hover:bg-[#3d2417]">تصفح أصناف البن</a>
+    </section>
+
+    <!-- Edit Success Banner -->
+    <div id="edit-success-banner" class="no-print hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="space-y-0.5">
+        <p class="text-sm font-bold text-emerald-950">تم تحديث طلبك بنجاح على نفس رقم الطلب</p>
+        <p id="edit-success-text" class="text-xs text-emerald-800">وصلت التعديلات والأصناف الجديدة مباشرةً إلى لوحة المطحنة.</p>
+      </div>
+      <button id="dismiss-edit-success-btn" type="button" class="px-3 py-1.5 text-xs font-bold text-emerald-900 bg-white border border-emerald-200 rounded-lg">إغلاق</button>
+    </div>
+
+    <!-- Tracked Order Result -->
+    <section id="track-result" class="hidden space-y-6">
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+          <div>
+            <p class="text-xs text-stone-500">رقم الطلب</p>
+            <h2 id="res-id" class="font-mono text-2xl font-bold text-stone-900 mt-0.5 tabular-nums">AK-000000</h2>
+            <p id="res-date" class="font-mono text-xs text-stone-500 mt-1 tabular-nums">—</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="text-right sm:text-left ml-2">
+              <p class="text-xs text-stone-500">الحالة الحالية بالمطحنة</p>
+              <p id="res-status-badge" class="text-sm font-bold text-[#593624] mt-0.5">—</p>
+            </div>
+            <button id="open-customer-edit-btn" type="button" class="no-print h-10 px-4 text-xs font-bold bg-[#8f5c3e] hover:bg-[#70462e] text-white rounded-lg transition-colors">تعديل الطلب / إضافة بن</button>
+            <button id="refresh-status-btn" type="button" class="no-print h-10 px-4 text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-lg transition-colors">تحديث الحالة</button>
+            <button id="print-receipt-btn" type="button" class="no-print h-10 px-4 text-xs font-bold bg-[#28170f] hover:bg-[#3d2417] text-white rounded-lg transition-colors">طباعة الملخص</button>
+          </div>
+        </div>
+
+        <p id="edit-locked-note" class="no-print hidden text-xs font-medium text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+          دخل الطلب مرحلة التعبئة أو التسليم، لذلك تم إغلاق التعديل الإلكتروني للحفاظ على دقة الشحنة.
+        </p>
+
+        <div>
+          <p class="text-xs font-bold text-stone-500 mb-3">مراحل تجهيز وتحميص الطلب</p>
+          <div id="stages-stepper" class="grid grid-cols-1 sm:grid-cols-5 gap-3"></div>
+        </div>
+
+        <div id="res-mill-notes-box" class="hidden bg-[#f6ede3] border border-[#d8b590] rounded-xl p-4 text-xs text-[#28170f]">
+          <span class="font-bold">تحديث من فريق مطحنة أبو كيان: </span>
+          <span id="res-mill-notes"></span>
+        </div>
+      </div>
+
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="font-display text-lg font-bold text-stone-900">تفاصيل الطلب ومواصفات البن</h3>
+          <button id="items-section-edit-btn" type="button" class="no-print h-9 px-4 text-xs font-bold bg-[#f6ede3] hover:bg-[#ead8c3] text-[#28170f] border border-[#d8b590] rounded-lg transition-colors self-start sm:self-auto">
+            + إضافة صنف آخر / تعديل الطلب
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs bg-[#faf7f2] border border-stone-200 rounded-xl p-4">
+          <div class="space-y-1">
+            <p class="font-bold text-stone-500">بيانات المستلم</p>
+            <p id="res-cust-name" class="text-sm font-bold text-stone-900">—</p>
+            <p id="res-cust-phone" class="font-mono text-stone-700" dir="ltr">—</p>
+            <p id="res-cust-addr" class="text-stone-600">—</p>
+          </div>
+          <div class="space-y-1">
+            <p class="font-bold text-stone-500">الاستلام والدفع</p>
+            <p id="res-delivery" class="text-sm font-bold text-stone-900">—</p>
+            <p id="res-payment" class="text-stone-700">—</p>
+            <p id="res-source" class="text-stone-500">—</p>
+          </div>
+          <div class="space-y-1">
+            <p class="font-bold text-stone-500">الطلب والتغليف</p>
+            <p id="res-purchase-type" class="text-sm font-bold text-stone-900">—</p>
+            <p id="res-gift" class="text-stone-600">—</p>
+            <p id="res-total-weight" class="text-stone-600 font-mono">—</p>
+          </div>
+        </div>
+
+        <div id="res-cust-notes-box" class="hidden border border-stone-200 rounded-xl p-3.5 text-xs text-stone-700">
+          <span class="font-bold text-stone-900">ملاحظاتك المسجلة: </span>
+          <span id="res-cust-notes"></span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-stone-200 text-xs font-bold text-stone-500">
+                <th class="py-3">صنف البن</th>
+                <th class="py-3">المواصفات (التحميص / الوزن / الطحن)</th>
+                <th class="py-3 text-center">الكمية</th>
+                <th class="py-3">السعر</th>
+                <th class="py-3 text-left">الإجمالي</th>
+              </tr>
+            </thead>
+            <tbody id="res-items-tbody" class="divide-y divide-stone-100"></tbody>
+          </table>
+        </div>
+
+        <div class="border-t border-stone-200 pt-4 space-y-1.5 text-sm">
+          <div class="flex justify-between text-stone-600">
+            <span>المجموع الفرعي</span>
+            <span id="res-subtotal" class="font-mono tabular-nums">0 ج.م</span>
+          </div>
+          <div id="res-discount-row" class="hidden flex justify-between text-emerald-700 font-bold">
+            <span>خصم الجملة (8%)</span>
+            <span id="res-discount" class="font-mono tabular-nums">-0 ج.م</span>
+          </div>
+          <div class="flex justify-between text-stone-600">
+            <span>التغليف</span>
+            <span id="res-gift-fee" class="font-mono tabular-nums">0 ج.م</span>
+          </div>
+          <div class="flex justify-between items-baseline border-t border-stone-200 pt-3 text-base font-bold text-stone-900">
+            <span>الإجمالي النهائي</span>
+            <span id="res-total" class="font-mono text-xl text-[#593624] tabular-nums">0 ج.م</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Customer Order Edit & Add Coffee Modal -->
+  <div id="customer-edit-modal" role="dialog" aria-modal="true" aria-labelledby="cust-edit-title" class="hidden no-print fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto flex items-start justify-center">
+    <form id="customer-edit-form" class="bg-white border border-stone-200 rounded-2xl max-w-3xl w-full my-4 overflow-hidden shadow-2xl" novalidate>
+      <div class="px-5 sm:px-6 py-4 bg-[#1c120c] text-[#f6ede3] flex items-center justify-between gap-4">
+        <div>
+          <h2 id="cust-edit-title" class="font-display text-base sm:text-lg font-bold">تعديل الطلب وإضافة أصناف بن جديدة</h2>
+          <p id="cust-edit-subtitle" class="font-mono text-xs text-[#d8b590] mt-0.5">AK-000000</p>
+        </div>
+        <button id="cust-edit-close-btn" type="button" class="px-3.5 py-2 text-xs font-bold bg-white/10 hover:bg-white/20 text-white rounded-lg">إغلاق</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-6">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between border-b border-stone-200 pb-2">
+            <h3 class="text-sm font-bold text-stone-900">1. أصناف البن الحالية في طلبك</h3>
+            <span id="cust-edit-items-count" class="text-xs font-bold text-[#8f5c3e]">0 عبوة</span>
+          </div>
+          <div id="cust-edit-items" class="space-y-2.5"></div>
+        </div>
+
+        <div class="space-y-3 bg-[#faf7f2] border border-stone-200 rounded-2xl p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-stone-900">2. إضافة صنف بن آخر على نفس الطلب</h3>
+              <p class="text-[11px] text-stone-500">اختر من أصناف المطحنة الـ 84 وسيتم ضمه تلقائياً لنفس رقم الطلب.</p>
+            </div>
+            <input id="cust-catalog-search" type="search" placeholder="ابحث باسم البن..." class="h-9 px-3 text-xs bg-white border border-stone-300 rounded-lg sm:w-52 focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]" />
+          </div>
+
+          <div id="cust-catalog-cats" class="flex flex-wrap gap-1.5 text-xs font-bold">
+            <button type="button" data-cat-filter="all" class="px-3 py-1.5 rounded-lg bg-[#28170f] text-white">الكل</button>
+            <button type="button" data-cat-filter="turkish" class="px-3 py-1.5 rounded-lg bg-white border border-stone-300 text-stone-700 hover:bg-stone-100">بن تركي ومحوج</button>
+            <button type="button" data-cat-filter="specialty" class="px-3 py-1.5 rounded-lg bg-white border border-stone-300 text-stone-700 hover:bg-stone-100">عالمي ومختص</button>
+            <button type="button" data-cat-filter="espresso" class="px-3 py-1.5 rounded-lg bg-white border border-stone-300 text-stone-700 hover:bg-stone-100">إسبريسو</button>
+            <button type="button" data-cat-filter="flavored" class="px-3 py-1.5 rounded-lg bg-white border border-stone-300 text-stone-700 hover:bg-stone-100">فرنساوي وعربي</button>
+          </div>
+
+          <div id="cust-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-64 overflow-y-auto pr-0.5"></div>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold text-stone-900 border-b border-stone-200 pb-2">3. تعديل الاستلام والعنوان والملاحظات</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="cust-edit-delivery" class="block text-xs font-bold text-stone-700 mb-1">طريقة الاستلام</label>
+              <select id="cust-edit-delivery" class="w-full h-10 px-3 text-xs font-bold bg-white border border-stone-300 rounded-lg">
+                <option value="استلام من مطحنة أبو كيان">استلام من مطحنة أبو كيان</option>
+                <option value="توصيل للمنزل (دليفري)">توصيل للمنزل (دليفري)</option>
+              </select>
+            </div>
+            <div>
+              <label for="cust-edit-purchase-type" class="block text-xs font-bold text-stone-700 mb-1">نوع الطلب</label>
+              <select id="cust-edit-purchase-type" class="w-full h-10 px-3 text-xs font-bold bg-white border border-stone-300 rounded-lg">
+                <option value="شراء">شراء شخصي / منزلي</option>
+                <option value="طلب هدية وتغليف فاخر">طلب هدية وتغليف فاخر</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="cust-edit-address" class="block text-xs font-bold text-stone-700 mb-1">تحديث العنوان (اختياري)</label>
+            <input id="cust-edit-address" type="text" placeholder="اتركه فارغاً للإبقاء على العنوان الحالي" class="w-full h-10 px-3 text-xs bg-white border border-stone-300 rounded-lg" />
+          </div>
+          <div>
+            <label for="cust-edit-notes" class="block text-xs font-bold text-stone-700 mb-1">ملاحظات للمطحنة</label>
+            <input id="cust-edit-notes" type="text" placeholder="مثال: زيادة الحبهان أو تقسيم الوزن إلى أرباع..." class="w-full h-10 px-3 text-xs bg-white border border-stone-300 rounded-lg" />
+          </div>
+          <label class="flex items-center gap-2 text-xs font-bold text-stone-700 cursor-pointer pt-1">
+            <input id="cust-edit-gift-wrap" type="checkbox" class="w-4 h-4 accent-[#593624]" />
+            <span>علبة هدايا بن أبو كيان الفاخرة (50 ج.م · مجانية للطلبات فوق 1,000 ج.م)</span>
+          </label>
+        </div>
+
+        <div class="bg-[#faf7f2] border border-stone-200 rounded-xl p-4 space-y-2 text-xs">
+          <div class="flex justify-between text-stone-600">
+            <span>المجموع الفرعي المحدث</span>
+            <span id="cust-edit-subtotal" class="font-mono font-bold tabular-nums">0 ج.م</span>
+          </div>
+          <div id="cust-edit-discount-row" class="hidden flex justify-between text-emerald-700 font-bold">
+            <span>خصم الجملة (8%)</span>
+            <span id="cust-edit-discount" class="font-mono tabular-nums">-0 ج.م</span>
+          </div>
+          <div class="flex justify-between text-stone-600">
+            <span>التغليف</span>
+            <span id="cust-edit-gift-fee" class="font-mono tabular-nums">بدون تغليف</span>
+          </div>
+          <div class="flex justify-between items-center border-t border-stone-200 pt-2 text-sm font-bold text-stone-900">
+            <span>الإجمالي بعد التعديل</span>
+            <span id="cust-edit-total" class="font-mono text-lg text-[#593624] tabular-nums">0 ج.م</span>
+          </div>
+        </div>
+
+        <div class="bg-[#f6ede3] border border-[#d8b590] rounded-xl p-4 space-y-2">
+          <label for="cust-edit-verify-phone" class="block text-xs font-bold text-[#28170f]">تأكيد رقم الهاتف المسجل في الطلب لحفظ التعديلات *</label>
+          <input id="cust-edit-verify-phone" type="tel" required inputmode="numeric" dir="ltr" placeholder="01012345678" class="w-full h-10 px-3 text-sm font-mono bg-white border border-[#bd8b5e] rounded-lg text-left focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]" />
+          <p class="text-[11px] text-[#593624]">لحماية طلبك، أدخل نفس رقم الهاتف المسجل عند إنشاء الطلب.</p>
+        </div>
+
+        <div id="cust-edit-error" role="alert" class="hidden text-xs font-bold text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 border-t border-stone-200 pt-4">
+          <button id="cust-edit-cancel-btn" type="button" class="px-4 py-2.5 text-xs font-bold bg-white border border-stone-300 hover:bg-stone-100 text-stone-800 rounded-xl">إلغاء</button>
+          <button id="cust-edit-save-btn" type="submit" class="px-5 py-2.5 text-xs font-bold bg-[#28170f] hover:bg-[#3d2417] text-[#f6ede3] rounded-xl">حفظ التعديلات على نفس الطلب</button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <footer class="no-print bg-[#1c120c] text-[#d8b590] py-8 mt-10 border-t border-[#3d2417]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <span>بن أبو كيان · متابعة وتعديل الطلبات © 2027</span>
+      <div class="flex flex-wrap gap-5 font-medium">
+        <a href="index.html" class="hover:text-white">الرئيسية</a>
+        <a href="shopping.html" class="hover:text-white">قائمة الشراء</a>
+        <a href="turkish.html" class="hover:text-white">التركي والمحوج</a>
+        <a href="specialty.html" class="hover:text-white">عالمي ومختص</a>
+        <a href="espresso.html" class="hover:text-white">إسبريسو</a>
+        <a href="flavored.html" class="hover:text-white">فرنساوي وعربي</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="catalog-data.js"></script>
+  <script src="orders-api.js"></script>
+  <script src="cart-store.js"></script>
+  <script>
+    (function () {
+      const esc = window.abukayanEscape;
+      const fmtMoney = window.abukayanFormatMoney;
+      const fmtWeight = window.abukayanFormatWeight;
+      const toAscii = window.abukayanToAsciiDigits;
+      const API = window.AbuKayanOrdersAPI;
+
+      let currentOrder = null;
+      let lastVerifiedPhone = '';
+      let draftItems = [];
+      let activeCatalogCat = 'all';
+
+      function formatDate(iso) {
         try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
-          localStorage.setItem(META_KEY, JSON.stringify({ updatedAt: wnUpdated }));
-        } catch {}
-      } else if (lsOrders !== null) {
-        orders = lsOrders;
-        try { window.name = 'ABUKAYAN:' + JSON.stringify({ orders, updatedAt: lsUpdated }); } catch {}
-      } else {
-        orders = [];
-      }
-    }
-
-    function escapeHTML(str) {
-      return String(str ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-    }
-    function formatWeight(w) { return w === 1000 ? '1 كيلو' : w + ' جم'; }
-    function formatDate(isoStr) {
-      try { return new Date(isoStr).toLocaleString('ar-EG', { year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }); }
-      catch { return isoStr; }
-    }
-    function getStepIndex(status) {
-      if (status === 'قيد التجهيز') return 1;
-      if (status === 'جاري التحميص والطحن') return 2;
-      if (status === 'جاهز للتسليم') return 3;
-      if (status === 'تم التسليم') return 4;
-      return 1;
-    }
-
-    function renderTracking() {
-      document.getElementById('trackPendingCount').textContent = orders.filter(o => o.status === 'قيد التجهيز' || o.status === 'جاري التحميص والطحن').length;
-      document.getElementById('trackReadyCount').textContent = orders.filter(o => o.status === 'جاهز للتسليم').length;
-      document.getElementById('trackDoneCount').textContent = orders.filter(o => o.status === 'تم التسليم').length;
-
-      const container = document.getElementById('trackingListContainer');
-      const query = document.getElementById('trackSearchInput').value.trim().toLowerCase();
-      const filter = document.getElementById('trackFilterSelect').value;
-
-      const filtered = orders.filter(o => (filter === 'all' || o.status === filter) && (!query || o.id.toLowerCase().includes(query) || o.customerName.toLowerCase().includes(query) || o.customerPhone.toLowerCase().includes(query)));
-
-      if (orders.length === 0) {
-        container.innerHTML = `<div class="empty-state"><h3>لا توجد طلبات مسجلة للمتابعة حالياً</h3><p>قم بتسجيل طلب شراء من الصفحة الرئيسية لمتابعة تجهيزه هنا.</p><a href="index.html" class="btn-action">الرجوع للصفحة الرئيسية (بيع البن)</a></div>`;
-        return;
+          return new Date(iso).toLocaleString('ar-EG', {
+            year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit',
+          });
+        } catch {
+          return String(iso || '—');
+        }
       }
 
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="empty-state"><h3>لا يوجد طلب مطابق لبحثك</h3><p>تحقق من رقم الطلب أو الاسم.</p></div>`;
-        return;
-      }
+      function renderOrder(order) {
+        currentOrder = order;
+        document.getElementById('track-empty').classList.add('hidden');
+        document.getElementById('track-result').classList.remove('hidden');
 
-      const steps = ['تم تسجيل الطلب', 'التحميص والطحن', 'جاهز للتسليم', 'تم التسليم'];
-      container.innerHTML = filtered.map(order => {
-        const currentStep = getStepIndex(order.status);
-        return `
-          <article class="track-card">
-            <div class="track-top">
-              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                <span class="order-id">${escapeHTML(order.id)}</span>
-                <span style="font-size:0.84rem; color:var(--brown-700); font-weight:600;">${formatDate(order.createdAt)}</span>
+        const editable = !order.statusOnly && API.isCustomerEditable(order.status);
+        document.getElementById('open-customer-edit-btn').classList.toggle('hidden', !editable);
+        document.getElementById('items-section-edit-btn').classList.toggle('hidden', !editable);
+        document.getElementById('just-ordered-edit-btn').classList.toggle('hidden', !editable);
+        document.getElementById('edit-locked-note').classList.toggle('hidden', editable || order.statusOnly);
+        document.getElementById('hero-edit-hint').classList.add('hidden');
+
+        document.getElementById('res-id').textContent = order.id;
+        document.getElementById('res-date').textContent = formatDate(order.createdAt);
+        document.getElementById('res-status-badge').textContent = order.status;
+
+        const currentIdx = Math.max(0, API.STAGES.findIndex((s) => s.key === order.status));
+        document.getElementById('stages-stepper').innerHTML = API.STAGES.map((stage, idx) => {
+          const isDone = idx < currentIdx || (idx === currentIdx && order.status === 'تم التسليم');
+          const isCurrent = idx === currentIdx && order.status !== 'تم التسليم';
+          const cls = isDone
+            ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+            : isCurrent
+            ? 'border-[#b67d46] bg-[#f6ede3] text-[#28170f] ring-1 ring-[#b67d46]'
+            : 'border-stone-200 bg-stone-50 text-stone-400';
+          return `
+            <div class="border rounded-xl p-3.5 space-y-1 ${cls}">
+              <div class="flex items-center justify-between text-[11px] font-bold">
+                <span class="font-mono">0${idx + 1}</span>
+                <span>${isDone ? 'مكتمل ✓' : isCurrent ? 'المرحلة الحالية' : 'قادم'}</span>
               </div>
-              <span class="status-pill">${escapeHTML(order.status)}</span>
-            </div>
-            <div class="stepper">
-              ${steps.map((label, idx) => {
-                const num = idx + 1;
-                return `<div class="step-item ${num <= currentStep ? 'done' : ''} ${num === currentStep ? 'current' : ''}"><div class="step-circle">${num <= currentStep ? '✓' : num}</div><span class="step-label">${label}</span></div>`;
-              }).join('')}
-            </div>
-            <div class="track-meta">
-              <div><strong>العميل:</strong> ${escapeHTML(order.customerName)} (${escapeHTML(order.customerPhone)}) • <strong>الاستلام:</strong> ${escapeHTML(order.deliveryType)}</div>
-              <div><strong>الأصناف:</strong> ${order.items.map(i => `${escapeHTML(i.name)} (${formatWeight(i.weight)} × ${i.qty})`).join(' ، ')} • <strong>الإجمالي:</strong> ${Number(order.total).toLocaleString('ar-EG')} ج.م</div>
-            </div>
-          </article>`;
-      }).join('');
-    }
+              <p class="text-sm font-bold">${stage.title}</p>
+              <p class="text-[11px] opacity-80">${stage.desc}</p>
+            </div>`;
+        }).join('');
 
-    document.getElementById('trackSearchInput').addEventListener('input', renderTracking);
-    document.getElementById('trackFilterSelect').addEventListener('change', renderTracking);
-    window.addEventListener('pageshow', () => { loadSyncedState(); renderTracking(); });
-    window.addEventListener('storage', () => { loadSyncedState(); renderTracking(); });
-    loadSyncedState();
-    renderTracking();
+        const noteBox = document.getElementById('res-mill-notes-box');
+        if (order.millNotes) {
+          document.getElementById('res-mill-notes').textContent = order.millNotes;
+          noteBox.classList.remove('hidden');
+        } else {
+          noteBox.classList.add('hidden');
+        }
+
+        document.getElementById('res-cust-name').textContent = order.customerName;
+        document.getElementById('res-cust-phone').textContent = order.customerPhone;
+        document.getElementById('res-cust-addr').textContent = order.customerAddress || 'استلام من المطحنة';
+        document.getElementById('res-delivery').textContent = order.deliveryType || '—';
+        document.getElementById('res-payment').textContent = `الدفع: ${order.paymentMethod || 'الدفع عند الاستلام'}`;
+        document.getElementById('res-source').textContent = `المصدر: ${order.sourcePage || 'المتجر'}`;
+        document.getElementById('res-purchase-type').textContent = order.purchaseType || 'شراء';
+        document.getElementById('res-gift').textContent = order.giftWrap ? 'التغليف: علبة هدايا فاخرة' : 'التغليف: قياسي محكم';
+        const g = order.totalGrams || (order.items || []).reduce((s, i) => s + i.weight * i.qty, 0);
+        document.getElementById('res-total-weight').textContent = `الوزن الكلي: ${g >= 1000 ? (g / 1000).toFixed(2) + ' كجم' : g + ' جم'}`;
+
+        const cNotesBox = document.getElementById('res-cust-notes-box');
+        if (order.notes) {
+          document.getElementById('res-cust-notes').textContent = order.notes;
+          cNotesBox.classList.remove('hidden');
+        } else {
+          cNotesBox.classList.add('hidden');
+        }
+
+        const items = Array.isArray(order.items) ? order.items : [];
+        document.getElementById('res-items-tbody').innerHTML = items.length
+          ? items.map((i) => `
+          <tr>
+            <td class="py-3 font-bold text-stone-900">
+              <div class="flex items-center gap-2.5">
+                ${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.name)}" class="w-10 h-10 rounded-lg object-cover border border-stone-200 shrink-0" />` : ''}
+                <span>${esc(i.name)}</span>
+              </div>
+            </td>
+            <td class="py-3 text-xs text-stone-600">تحميص ${esc(i.roast)} · ${fmtWeight(i.weight)} · ${esc(i.grind)}</td>
+            <td class="py-3 text-center font-mono font-bold tabular-nums">${Number(i.qty) || 1}</td>
+            <td class="py-3 font-mono text-stone-600 tabular-nums">${fmtMoney(i.unitPrice)}</td>
+            <td class="py-3 text-left font-mono font-bold text-stone-900 tabular-nums">${fmtMoney((Number(i.unitPrice) || 0) * (Number(i.qty) || 1))}</td>
+          </tr>`).join('')
+          : `<tr><td colspan="5" class="py-5 text-center text-xs text-stone-500">يتم عرض حالة الطلب المباشرة (${order.itemCount || 0} عبوة) مع إخفاء البيانات الشخصية لحماية الخصوصية.</td></tr>`;
+
+        document.getElementById('res-subtotal').textContent = fmtMoney(order.subtotal);
+        const discRow = document.getElementById('res-discount-row');
+        if (order.discount > 0) {
+          discRow.classList.remove('hidden');
+          document.getElementById('res-discount').textContent = `-${fmtMoney(order.discount)}`;
+        } else {
+          discRow.classList.add('hidden');
+        }
+        document.getElementById('res-gift-fee').textContent = order.giftWrap
+          ? (order.giftFee > 0 ? fmtMoney(order.giftFee) : 'مجاني')
+          : '0 ج.م';
+        document.getElementById('res-total').textContent = fmtMoney(order.total);
+      }
+
+      async function searchOrder(query) {
+        const q = toAscii(query).trim();
+        const emptyEl = document.getElementById('track-empty');
+        const resultEl = document.getElementById('track-result');
+        if (!q) {
+          currentOrder = null;
+          resultEl.classList.add('hidden');
+          document.getElementById('track-empty-title').textContent = 'أدخل رقم الطلب أو الهاتف للمتابعة';
+          emptyEl.classList.remove('hidden');
+          return;
+        }
+        try {
+          const matches = await API.lookupOrders(q);
+          if (!matches.length) {
+            currentOrder = null;
+            resultEl.classList.add('hidden');
+            document.getElementById('track-empty-title').textContent = `لم يتم العثور على طلب مطابق لـ «${q}»`;
+            document.getElementById('track-empty-desc').textContent = 'تأكد من رقم الطلب أو رقم الهاتف المسجل عند الشراء.';
+            emptyEl.classList.remove('hidden');
+            return;
+          }
+          if (!/^#?AK-/i.test(q) && q.replace(/\D/g, '').length >= 8) {
+            lastVerifiedPhone = q;
+          }
+          renderOrder(matches[0]);
+        } catch (err) {
+          currentOrder = null;
+          resultEl.classList.add('hidden');
+          document.getElementById('track-empty-title').textContent = err.message || 'تعذر الاتصال بالخادم.';
+          emptyEl.classList.remove('hidden');
+        }
+      }
+
+      function calcEditTotals() {
+        const subtotal = draftItems.reduce((s, i) => s + window.abukayanCalcPrice(i.pricePerKg, i.weight) * i.qty, 0);
+        const totalGrams = draftItems.reduce((s, i) => s + i.weight * i.qty, 0);
+        const purchaseType = document.getElementById('cust-edit-purchase-type').value;
+        const isGift = document.getElementById('cust-edit-gift-wrap').checked || purchaseType === 'طلب هدية وتغليف فاخر';
+        const discount = totalGrams >= 3000 ? Math.round(subtotal * 0.08) : 0;
+        const giftFee = isGift && subtotal > 0 && subtotal < 1000 ? 50 : 0;
+        const total = Math.max(0, subtotal - discount + giftFee);
+
+        document.getElementById('cust-edit-subtotal').textContent = fmtMoney(subtotal);
+        document.getElementById('cust-edit-discount-row').classList.toggle('hidden', discount <= 0);
+        document.getElementById('cust-edit-discount').textContent = `-${fmtMoney(discount)}`;
+        document.getElementById('cust-edit-gift-fee').textContent = isGift ? (giftFee > 0 ? fmtMoney(giftFee) : 'مجاني') : 'بدون تغليف';
+        document.getElementById('cust-edit-total').textContent = fmtMoney(total);
+      }
+
+      function renderEditItems() {
+        const list = document.getElementById('cust-edit-items');
+        const units = draftItems.reduce((s, i) => s + i.qty, 0);
+        document.getElementById('cust-edit-items-count').textContent = `${units} عبوة (${draftItems.length} صنف)`;
+        list.innerHTML = draftItems.map((item, idx) => `
+          <div class="p-3 bg-[#faf7f2] border border-stone-200 rounded-xl space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${item.image ? `<img src="${esc(item.image)}" alt="${esc(item.name)}" class="w-11 h-11 rounded-lg object-cover border border-stone-200 shrink-0" />` : ''}
+                <div class="min-w-0">
+                  <p class="text-xs font-bold text-stone-900 truncate">${esc(item.name)}</p>
+                  <p class="text-[11px] text-stone-500 font-mono">${item.pricePerKg} ج.م/كجم</p>
+                </div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="font-mono text-xs font-bold text-[#593624]">${fmtMoney(window.abukayanCalcPrice(item.pricePerKg, item.weight) * item.qty)}</span>
+                ${draftItems.length > 1 ? `<button type="button" data-rem="${idx}" class="text-[11px] font-bold text-rose-700 hover:underline">حذف</button>` : ''}
+              </div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 items-center">
+              <select data-ef="roast" data-idx="${idx}" class="h-8 px-2 text-[11px] font-bold bg-white border border-stone-300 rounded-lg">
+                ${window.ABUKAYAN_ROASTS.map((r) => `<option value="${r.label}" ${item.roast === r.label ? 'selected' : ''}>تحميص ${r.label}</option>`).join('')}
+              </select>
+              <select data-ef="weight" data-idx="${idx}" class="h-8 px-2 text-[11px] font-bold bg-white border border-stone-300 rounded-lg">
+                ${window.ABUKAYAN_WEIGHTS.map((w) => `<option value="${w}" ${item.weight === w ? 'selected' : ''}>${fmtWeight(w)}</option>`).join('')}
+              </select>
+              <select data-ef="grind" data-idx="${idx}" class="h-8 px-2 text-[11px] font-bold bg-white border border-stone-300 rounded-lg">
+                ${window.ABUKAYAN_GRINDS.map((g) => `<option value="${esc(g)}" ${item.grind === g ? 'selected' : ''}>${esc(g)}</option>`).join('')}
+              </select>
+              <div class="flex items-center justify-center gap-2 bg-white border border-stone-300 rounded-lg h-8 px-2">
+                <button type="button" data-qty="${idx}" data-delta="-1" class="w-5 h-5 font-bold text-stone-700">-</button>
+                <span class="font-mono text-xs font-bold">${item.qty}</span>
+                <button type="button" data-qty="${idx}" data-delta="1" class="w-5 h-5 font-bold text-stone-700">+</button>
+              </div>
+            </div>
+          </div>`).join('');
+        calcEditTotals();
+      }
+
+      function renderCatalogPicker() {
+        const catalog = window.ABUKAYAN_CATALOG || [];
+        const q = document.getElementById('cust-catalog-search').value.trim().toLowerCase();
+        const filtered = catalog.filter((p) => {
+          const matchCat = activeCatalogCat === 'all' || p.category === activeCatalogCat;
+          const matchQ = !q || p.name.toLowerCase().includes(q) || p.origin.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+          return matchCat && matchQ;
+        });
+        const grid = document.getElementById('cust-catalog-grid');
+        if (!filtered.length) {
+          grid.innerHTML = '<p class="col-span-full text-center text-xs text-stone-500 py-6">لا توجد أصناف مطابقة.</p>';
+          return;
+        }
+        grid.innerHTML = filtered.map((p) => `
+          <div class="flex items-center gap-2.5 p-2.5 bg-white border border-stone-200 rounded-xl">
+            <img src="${esc(p.image)}" alt="${esc(p.name)}" class="w-11 h-11 rounded-lg object-cover shrink-0" />
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold text-stone-900 truncate">${esc(p.name)}</p>
+              <p class="text-[11px] text-stone-500 truncate">${fmtMoney(window.abukayanCalcPrice(p.pricePerKg, 250))} / ربع كيلو</p>
+            </div>
+            <button type="button" data-add-cat="${p.id}" class="px-2.5 py-1.5 text-[11px] font-bold bg-[#f6ede3] hover:bg-[#ead8c3] text-[#28170f] border border-[#d8b590] rounded-lg whitespace-nowrap shrink-0">+ إضافة</button>
+          </div>`).join('');
+      }
+
+      function openEditModal() {
+        if (!currentOrder || !API.isCustomerEditable(currentOrder.status)) return;
+        document.getElementById('cust-edit-error').classList.add('hidden');
+        document.getElementById('cust-edit-subtitle').textContent = `رقم الطلب: ${currentOrder.id}`;
+        draftItems = (currentOrder.items || []).map((i) => ({ ...i }));
+        document.getElementById('cust-edit-delivery').value = currentOrder.deliveryType || 'استلام من مطحنة أبو كيان';
+        document.getElementById('cust-edit-purchase-type').value = currentOrder.purchaseType || 'شراء';
+        document.getElementById('cust-edit-address').value = '';
+        document.getElementById('cust-edit-notes').value = currentOrder.notes || '';
+        document.getElementById('cust-edit-gift-wrap').checked = Boolean(currentOrder.giftWrap);
+        document.getElementById('cust-edit-verify-phone').value = lastVerifiedPhone || '';
+        renderEditItems();
+        renderCatalogPicker();
+        document.getElementById('customer-edit-modal').classList.remove('hidden');
+      }
+
+      document.getElementById('track-search-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        document.getElementById('edit-success-banner').classList.add('hidden');
+        searchOrder(document.getElementById('track-input').value);
+      });
+      document.getElementById('refresh-status-btn').addEventListener('click', async () => {
+        if (!currentOrder) return;
+        await searchOrder(currentOrder.id);
+        const btn = document.getElementById('refresh-status-btn');
+        btn.textContent = 'تم التحديث ✓';
+        setTimeout(() => { btn.textContent = 'تحديث الحالة'; }, 1200);
+      });
+      document.getElementById('print-receipt-btn').addEventListener('click', () => window.print());
+      document.getElementById('open-customer-edit-btn').addEventListener('click', openEditModal);
+      document.getElementById('items-section-edit-btn').addEventListener('click', openEditModal);
+      document.getElementById('just-ordered-edit-btn').addEventListener('click', openEditModal);
+      document.getElementById('hero-edit-order-btn').addEventListener('click', () => {
+        if (currentOrder && API.isCustomerEditable(currentOrder.status)) {
+          openEditModal();
+          return;
+        }
+        const hint = document.getElementById('hero-edit-hint');
+        hint.textContent = currentOrder
+          ? 'هذا الطلب دخل مرحلة التعبئة أو التسليم، لذلك تم إغلاق التعديل الإلكتروني.'
+          : 'أدخل رقم الطلب أو رقم الهاتف في خانة البحث أعلاه ثم اضغط «بحث عن الطلب» لفتح نافذة تعديل الطلب وإضافة أصناف جديدة.';
+        hint.classList.remove('hidden');
+        document.getElementById('track-input').focus();
+      });
+
+      const closeModal = () => document.getElementById('customer-edit-modal').classList.add('hidden');
+      document.getElementById('cust-edit-close-btn').addEventListener('click', closeModal);
+      document.getElementById('cust-edit-cancel-btn').addEventListener('click', closeModal);
+      document.getElementById('customer-edit-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'customer-edit-modal') closeModal();
+      });
+      document.getElementById('dismiss-edit-success-btn').addEventListener('click', () => {
+        document.getElementById('edit-success-banner').classList.add('hidden');
+      });
+
+      document.getElementById('cust-edit-items').addEventListener('click', (e) => {
+        const qBtn = e.target.closest('[data-qty]');
+        if (qBtn) {
+          const idx = Number(qBtn.dataset.qty);
+          const next = draftItems[idx].qty + Number(qBtn.dataset.delta);
+          if (next <= 0 && draftItems.length > 1) draftItems.splice(idx, 1);
+          else if (next >= 1) draftItems[idx].qty = Math.min(99, next);
+          renderEditItems();
+          return;
+        }
+        const rBtn = e.target.closest('[data-rem]');
+        if (rBtn && draftItems.length > 1) {
+          draftItems.splice(Number(rBtn.dataset.rem), 1);
+          renderEditItems();
+        }
+      });
+
+      document.getElementById('cust-edit-items').addEventListener('change', (e) => {
+        const el = e.target.closest('[data-ef]');
+        if (!el) return;
+        const idx = Number(el.dataset.idx);
+        const f = el.dataset.ef;
+        draftItems[idx][f] = f === 'weight' ? Number(el.value) : el.value;
+        if (f === 'weight') draftItems[idx].unitPrice = window.abukayanCalcPrice(draftItems[idx].pricePerKg, draftItems[idx].weight);
+        renderEditItems();
+      });
+
+      document.getElementById('cust-catalog-cats').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-cat-filter]');
+        if (!btn) return;
+        activeCatalogCat = btn.dataset.catFilter;
+        document.querySelectorAll('#cust-catalog-cats [data-cat-filter]').forEach((b) => {
+          const active = b.dataset.catFilter === activeCatalogCat;
+          b.className = active
+            ? 'px-3 py-1.5 rounded-lg bg-[#28170f] text-white'
+            : 'px-3 py-1.5 rounded-lg bg-white border border-stone-300 text-stone-700 hover:bg-stone-100';
+        });
+        renderCatalogPicker();
+      });
+
+      document.getElementById('cust-catalog-search').addEventListener('input', renderCatalogPicker);
+      document.getElementById('cust-catalog-grid').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-add-cat]');
+        if (!btn) return;
+        const p = (window.ABUKAYAN_CATALOG || []).find((x) => x.id === btn.dataset.addCat);
+        if (!p) return;
+        const existing = draftItems.find((i) => i.productId === p.id && i.weight === 250 && i.roast === 'وسط' && i.grind === p.defaultGrind);
+        if (existing) existing.qty = Math.min(99, existing.qty + 1);
+        else draftItems.push({
+          productId: p.id, name: p.name, category: p.category, pricePerKg: p.pricePerKg,
+          roast: 'وسط', weight: 250, grind: p.defaultGrind,
+          unitPrice: window.abukayanCalcPrice(p.pricePerKg, 250), qty: 1, image: p.image,
+        });
+        renderEditItems();
+        btn.textContent = 'تمت الإضافة ✓';
+        setTimeout(() => { btn.textContent = '+ إضافة'; }, 900);
+      });
+
+      document.getElementById('cust-edit-purchase-type').addEventListener('change', calcEditTotals);
+      document.getElementById('cust-edit-gift-wrap').addEventListener('change', calcEditTotals);
+
+      document.getElementById('customer-edit-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!currentOrder) return;
+        const errBox = document.getElementById('cust-edit-error');
+        const saveBtn = document.getElementById('cust-edit-save-btn');
+        errBox.classList.add('hidden');
+        const verifyPhone = document.getElementById('cust-edit-verify-phone').value.trim();
+        if (!verifyPhone) {
+          errBox.textContent = 'يرجى إدخال رقم الهاتف المسجل في الطلب.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        saveBtn.disabled = true;
+        saveBtn.textContent = 'جاري حفظ التعديلات...';
+        try {
+          const updated = await API.customerUpdateOrder(currentOrder.id, {
+            verifyPhone,
+            deliveryType: document.getElementById('cust-edit-delivery').value,
+            purchaseType: document.getElementById('cust-edit-purchase-type').value,
+            customerAddress: document.getElementById('cust-edit-address').value.trim(),
+            notes: document.getElementById('cust-edit-notes').value.trim(),
+            giftWrap: document.getElementById('cust-edit-gift-wrap').checked,
+            items: draftItems,
+          });
+          lastVerifiedPhone = verifyPhone;
+          closeModal();
+          renderOrder(updated);
+          document.getElementById('edit-success-text').textContent =
+            `تم تحديث الطلب رقم ${updated.id} بإجمالي ${fmtMoney(updated.total)} وإرساله مباشرة لمطحنة أبو كيان ✓`;
+          document.getElementById('edit-success-banner').classList.remove('hidden');
+        } catch (err) {
+          errBox.textContent = err.message || 'تعذر حفظ التعديلات.';
+          errBox.classList.remove('hidden');
+        } finally {
+          saveBtn.disabled = false;
+          saveBtn.textContent = 'حفظ التعديلات على نفس الطلب';
+        }
+      });
+
+      (async function init() {
+        const params = new URLSearchParams(window.location.search);
+        const orderParam = params.get('order');
+        if (params.get('new') === '1' && orderParam) {
+          document.getElementById('just-ordered-text').textContent =
+            `تم تسجيل طلبك رقم ${orderParam} وإرساله مباشرة إلى مطحنة أبو كيان. يمكنك متابعة حالته أو تعديله وإضافة أصناف بن أخرى من هنا في أي وقت.`;
+          document.getElementById('just-ordered-banner').classList.remove('hidden');
+        }
+        if (orderParam) {
+          document.getElementById('track-input').value = orderParam;
+          await searchOrder(orderParam);
+          if (params.get('edit') === '1' && currentOrder && API.isCustomerEditable(currentOrder.status)) {
+            openEditModal();
+          }
+        }
+      })();
+    })();
   </script>
 </body>
 </html>

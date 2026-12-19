@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بن أبو كيان | إسبريسو</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Readex+Pro:wght@600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Tajawal', sans-serif; background: #f4f4f2; color: #181816; }
+    h1, h2, h3, .font-display { font-family: 'Readex Pro', 'Tajawal', sans-serif; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <header class="bg-[#181816] text-[#f5efe6] sticky top-0 z-50 border-b border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
+      <a href="index.html" class="font-display text-xl font-bold whitespace-nowrap shrink-0">بن أبو كيان</a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-300">
+        <a href="index.html" class="hover:text-white whitespace-nowrap">الرئيسية</a>
+        <a href="turkish.html" class="hover:text-white whitespace-nowrap">التركي والمحوج</a>
+        <a href="specialty.html" class="hover:text-white whitespace-nowrap">عالمي ومختص</a>
+        <a href="espresso.html" class="text-white font-bold underline underline-offset-8 decoration-[#d4a36a] whitespace-nowrap">إسبريسو</a>
+        <a href="flavored.html" class="hover:text-white whitespace-nowrap">فرنساوي وعربي</a>
+      </nav>
+      <button type="button" data-open-cart="true" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#d4a36a] hover:bg-[#c08f57] text-[#181816] font-bold text-sm rounded-lg whitespace-nowrap shrink-0">
+        <span>السلة</span>
+        <span data-cart-badge class="font-mono text-xs font-bold bg-[#181816] text-white min-w-[20px] h-5 px-1.5 rounded-md inline-flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </header>
+
+  <section class="bg-[#181816] text-[#f5efe6] py-14 border-b border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+      <div class="space-y-4">
+        <p class="text-xs font-medium text-[#d4a36a]">توليفات الكريمة الغنية · 21 صنفاً</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold leading-tight">عالم الإسبريسو الإيطالي</h1>
+        <p class="text-sm text-stone-300 leading-relaxed max-w-xl">
+          خلطات احترافية مصممة لماكينات الإسبريسو المنزلية والمقاهي — من 100% أرابيكا الناعمة وحتى توليفات الروبوستا المركزة لكريمة ذهبية كثيفة وطعم ثابت مع الحليب.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-1">
+          <a href="#products" class="px-6 py-2.5 bg-[#f5efe6] text-[#181816] font-bold text-sm rounded-xl hover:bg-white transition-colors">تصفح التوليفات</a>
+          <a href="shopping.html" class="px-6 py-2.5 border border-stone-600 text-[#f5efe6] font-bold text-sm rounded-xl hover:border-[#d4a36a] transition-colors">كل الأقسام (84)</a>
+        </div>
+      </div>
+      <div class="rounded-2xl overflow-hidden aspect-[4/3] border border-white/10">
+        <img src="/src/assets/images/coffee_espresso_crema_1797691376974.jpg" alt="كوب إسبريسو بكريمة ذهبية" class="w-full h-full object-cover" />
+      </div>
+    </div>
+  </section>
+
+  <main id="products" class="max-w-7xl w-full mx-auto px-4 sm:px-6 py-12 flex-1">
+    <div id="cat-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </main>
+
+  <footer class="bg-[#181816] text-stone-400 py-10 border-t border-stone-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
+      <span>بن أبو كيان · قسم الإسبريسو © 2027</span>
+      <div class="flex flex-wrap gap-5"><a href="index.html" class="hover:text-white">الرئيسية</a><a href="shopping.html" class="hover:text-white">قائمة الشراء</a><a href="tracking.html" class="hover:text-white">متابعة الطلب</a></div>
+    </div>
+  </footer>
+
+  <script src="catalog-data.js"></script>
+  <script src="orders-api.js"></script>
+  <script src="cart-store.js"></script>
+  <script>
+    (function () {
+      const items = (window.ABUKAYAN_CATALOG || []).filter((p) => p.category === 'espresso');
+      const esc = window.abukayanEscape;
+      const fmtMoney = window.abukayanFormatMoney;
+      const sel = {};
+      items.forEach((p) => { sel[p.id] = { roast: 'غامق', weight: 250, grind: p.defaultGrind }; });
+      const grid = document.getElementById('cat-grid');
+      grid.innerHTML = items.map((p) => `
+        <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+          <div class="aspect-square bg-stone-100 overflow-hidden"><img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover" /></div>
+          <div class="p-4 flex-1 flex flex-col gap-2.5">
+            <div><p class="text-[11px] text-[#8f5c3e] font-medium">${esc(p.origin)} · ${p.pricePerKg} ج.م/كجم</p><h3 class="font-display text-sm font-bold text-stone-900 mt-0.5">${esc(p.name)}</h3><p class="text-xs text-stone-600 mt-1">${esc(p.desc)}</p></div>
+            <div class="grid grid-cols-2 gap-1.5">
+              <select data-f="roast" data-id="${p.id}" class="h-8 px-2 text-[11px] font-bold bg-[#f4f4f2] border border-stone-200 rounded-lg">${window.ABUKAYAN_ROASTS.map((r) => `<option value="${r.label}" ${r.label === 'غامق' ? 'selected' : ''}>${r.label}</option>`).join('')}</select>
+              <select data-f="weight" data-id="${p.id}" class="h-8 px-2 text-[11px] font-bold bg-[#f4f4f2] border border-stone-200 rounded-lg">${window.ABUKAYAN_WEIGHTS.map((w) => `<option value="${w}" ${w === 250 ? 'selected' : ''}>${window.abukayanFormatWeight(w)}</option>`).join('')}</select>
+            </div>
+            <div class="mt-auto pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+              <strong data-pr="${p.id}" class="font-mono text-base font-bold text-[#181816]">${fmtMoney(window.abukayanCalcPrice(p.pricePerKg, 250))}</strong>
+              <button type="button" data-add="${p.id}" class="min-h-[38px] px-4 bg-[#181816] hover:bg-stone-700 text-white text-xs font-bold rounded-lg transition-colors">أضف للسلة</button>
+            </div>
+          </div>
+        </article>`).join('');
+      grid.addEventListener('change', (e) => {
+        const el = e.target.closest('[data-f]');
+        if (!el) return;
+        sel[el.dataset.id][el.dataset.f] = el.dataset.f === 'weight' ? Number(el.value) : el.value;
+        if (el.dataset.f === 'weight') {
+          const p = items.find((x) => x.id === el.dataset.id);
+          if (p) document.querySelector(`[data-pr="${p.id}"]`).textContent = fmtMoney(window.abukayanCalcPrice(p.pricePerKg, sel[p.id].weight));
+        }
+      });
+      grid.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-add]');
+        if (!btn) return;
+        const p = items.find((x) => x.id === btn.dataset.add);
+        if (p) window.AbuKayanCart.addItem(p, sel[p.id]);
+      });
+    })();
+  </script>
+</body>
+</html>

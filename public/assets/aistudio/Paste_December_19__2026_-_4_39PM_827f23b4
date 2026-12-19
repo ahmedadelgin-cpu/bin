@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>متابعة الطلب — LUXURY SCENT</title>
+  <link rel="icon" type="image/jpeg" href="photo/لوجو ابو كيان.jfif">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Readex+Pro:wght@500;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Readex Pro', 'Tajawal', 'sans-serif'],
+            sans: ['Tajawal', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Readex Pro', 'Tajawal', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- 3-Zone Top Bar -->
+  <header class="no-print bg-white border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-8">
+      <a href="index.html" class="font-display text-lg sm:text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
+        LUXURY SCENT
+      </a>
+
+      <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
+        <a href="index.html" class="hover:text-slate-900 hover:underline underline-offset-8 py-1 whitespace-nowrap shrink-0">الرئيسية</a>
+        <a href="shopping.html" class="hover:text-slate-900 hover:underline underline-offset-8 py-1 whitespace-nowrap shrink-0">قائمة الشراء الموحدة</a>
+        <a href="track.html" aria-current="page" class="text-slate-900 font-bold underline underline-offset-8 decoration-2 decoration-sky-700 py-1 whitespace-nowrap shrink-0">متابعة الطلب</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="index.html" class="inline-flex items-center justify-center min-h-[40px] px-4 py-2 text-xs sm:text-sm font-bold text-white bg-sky-700 hover:bg-sky-800 rounded-lg whitespace-nowrap shrink-0 transition-colors">
+          متابعة التسوق
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-[1200px] w-full mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
+
+    <!-- Success Notice if arriving right after purchase -->
+    <div id="just-ordered-banner" class="no-print hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-sm font-bold text-emerald-950">تم إرسال طلبك بنجاح إلى المصنع</p>
+        <p id="just-ordered-text" class="text-xs text-emerald-800">يمكنك متابعة مراحل تصنيع وتجهيز عطرك أو تعديله وإضافة منتجات أخرى من هذه الصفحة في أي وقت.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="just-ordered-edit-btn" type="button" class="inline-flex items-center justify-center px-4 py-2 text-xs font-bold bg-emerald-700 text-white hover:bg-emerald-800 rounded-lg whitespace-nowrap shrink-0 transition-colors">
+          تعديل الطلب / إضافة منتج
+        </button>
+      </div>
+    </div>
+
+    <!-- Search Card -->
+    <section class="no-print bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-5">
+      <div class="max-w-2xl space-y-2">
+        <p class="text-xs font-bold text-sky-800">خدمة عملاء LUXURY SCENT</p>
+        <h1 class="font-display text-2xl sm:text-3xl font-bold text-slate-900">
+          تتبع حالة طلبك أو عدّل عليه وأضف منتجات جديدة
+        </h1>
+        <p class="text-sm text-slate-600">
+          أدخل رقم الطلب (مثال: <span class="font-mono font-semibold">ORD-1001</span>) أو رقم الهاتف المسجل عند الشراء لمتابعة مرحلة التصنيع أو تعديل الطلب وإضافة عطور أخرى على نفس رقم الطلب.
+        </p>
+      </div>
+
+      <form id="track-search-form" class="flex flex-col sm:flex-row gap-3 max-w-3xl">
+        <label for="track-input" class="sr-only">رقم الطلب أو رقم الهاتف</label>
+        <input id="track-input" type="text" placeholder="أدخل رقم الطلب أو رقم الهاتف..." class="flex-1 h-12 px-4 text-sm font-mono bg-white border border-slate-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-600">
+        <button type="submit" class="h-12 px-6 bg-slate-900 hover:bg-slate-800 text-white text-sm font-bold rounded-xl whitespace-nowrap shrink-0 transition-colors">
+          بحث عن الطلب
+        </button>
+        <button id="hero-edit-order-btn" type="button" class="h-12 px-5 bg-sky-700 hover:bg-sky-800 text-white text-sm font-bold rounded-xl whitespace-nowrap shrink-0 transition-colors">
+          تعديل الطلب / إضافة منتج
+        </button>
+      </form>
+      <p id="hero-edit-hint" class="hidden text-xs font-bold text-sky-900 bg-sky-50 border border-sky-200 rounded-xl px-4 py-2.5 max-w-3xl">
+        أدخل رقم الطلب أو رقم الهاتف في خانة البحث أعلاه ثم اضغط «بحث عن الطلب» لفتح نافذة تعديل الطلب وإضافة منتجات جديدة على نفس رقم الطلب.
+      </p>
+    </section>
+
+    <!-- Empty / Not Found State -->
+    <section id="track-empty" class="hidden bg-white border border-slate-200 rounded-2xl p-10 text-center space-y-3">
+      <p id="track-empty-title" class="text-base font-bold text-slate-900">لم يتم العثور على طلب مطابق</p>
+      <p id="track-empty-desc" class="text-xs text-slate-500 max-w-md mx-auto">
+        تأكد من كتابة رقم الطلب أو رقم الهاتف بشكل صحيح، أو أضف عطوراً إلى السلة وأتمم الشراء لبدء المتابعة.
+      </p>
+      <a href="index.html" class="inline-flex items-center justify-center min-h-[40px] px-5 py-2 text-xs font-bold bg-sky-700 text-white rounded-lg hover:bg-sky-800">
+        تصفح العطور
+      </a>
+    </section>
+
+    <!-- Edit Success Banner -->
+    <div id="edit-success-banner" class="no-print hidden bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="space-y-1">
+        <p class="text-sm font-bold text-emerald-950">تم تحديث طلبك بنجاح على نفس رقم الطلب</p>
+        <p id="edit-success-text" class="text-xs text-emerald-800">وصلت التعديلات والمنتجات الجديدة مباشرةً إلى لوحة المصنع.</p>
+      </div>
+      <button id="dismiss-edit-success-btn" type="button" class="px-3 py-1.5 text-xs font-bold text-emerald-900 bg-white border border-emerald-200 hover:bg-emerald-100 rounded-lg self-start sm:self-auto">
+        إغلاق
+      </button>
+    </div>
+
+    <!-- Active Tracked Order Result -->
+    <section id="track-result" class="hidden space-y-6">
+
+      <!-- Status Timeline Card -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+          <div>
+            <p class="text-xs text-slate-500">رقم الطلب</p>
+            <h2 id="res-id" class="font-mono text-2xl font-bold text-slate-900 mt-0.5 tabular-nums">ORD-0000</h2>
+            <p id="res-date" class="font-mono text-xs text-slate-500 mt-1 tabular-nums">—</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <div class="text-right sm:text-left ml-2">
+              <p class="text-xs text-slate-500">الحالة الحالية بالمصنع</p>
+              <p id="res-status-badge" class="text-sm font-bold text-sky-800 mt-0.5">—</p>
+            </div>
+            <button id="open-customer-edit-btn" type="button" class="no-print h-10 px-4 text-xs font-bold bg-sky-700 hover:bg-sky-800 text-white rounded-lg transition-colors">
+              تعديل الطلب / إضافة منتج
+            </button>
+            <button id="refresh-status-btn" type="button" class="no-print h-10 px-4 text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg transition-colors">
+              تحديث الحالة
+            </button>
+            <button id="print-receipt-btn" type="button" class="no-print h-10 px-4 text-xs font-bold bg-slate-900 hover:bg-slate-800 text-white rounded-lg transition-colors">
+              طباعة الملخص
+            </button>
+          </div>
+        </div>
+        <p id="edit-locked-note" class="no-print hidden text-xs font-medium text-amber-900 bg-amber-50 border border-amber-200 rounded-xl px-4 py-2.5">
+          دخل الطلب مرحلة التعبئة أو التسليم، لذلك تم إغلاق التعديل الإلكتروني للحفاظ على دقة الشحنة.
+        </p>
+
+        <!-- 5-Stage Factory Progress Stepper -->
+        <div>
+          <p class="text-xs font-bold text-slate-500 mb-4">مراحل تجهيز وتصنيع الطلب</p>
+          <div id="stages-stepper" class="grid grid-cols-1 sm:grid-cols-5 gap-3"></div>
+        </div>
+
+        <!-- Factory Technician Update Note -->
+        <div id="res-factory-notes-box" class="hidden bg-sky-50 border border-sky-200 rounded-xl p-4 text-xs text-sky-950">
+          <span class="font-bold">تحديث من فريق المصنع: </span>
+          <span id="res-factory-notes"></span>
+        </div>
+      </div>
+
+      <!-- Full Order Details & Items -->
+      <div class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="font-display text-lg font-bold text-slate-900">تفاصيل الطلب ومواصفات العطور</h3>
+          <button id="items-section-edit-btn" type="button" class="no-print inline-flex items-center justify-center h-9 px-4 text-xs font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-lg transition-colors self-start sm:self-auto">
+            + إضافة منتج آخر / تعديل الطلب
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs bg-slate-50 border border-slate-200 rounded-xl p-4">
+          <div class="space-y-1">
+            <p class="font-bold text-slate-500">بيانات المستلم</p>
+            <p id="res-cust-name" class="text-sm font-bold text-slate-900">—</p>
+            <p id="res-cust-phone" class="font-mono text-slate-700 tabular-nums" dir="ltr">—</p>
+            <p id="res-cust-addr" class="text-slate-600">—</p>
+          </div>
+          <div class="space-y-1">
+            <p class="font-bold text-slate-500">نوع الشراء والدفع</p>
+            <p id="res-purchase-type" class="text-sm font-bold text-slate-900">—</p>
+            <p id="res-payment" class="text-slate-700">—</p>
+            <p id="res-source" class="text-slate-500">—</p>
+          </div>
+          <div class="space-y-1">
+            <p class="font-bold text-slate-500">المواصفات المطلوبة</p>
+            <p id="res-bottle" class="text-sm font-bold text-slate-900">—</p>
+            <p id="res-gift" class="text-slate-600">—</p>
+          </div>
+        </div>
+
+        <div id="res-cust-notes-box" class="hidden border border-slate-200 rounded-xl p-3.5 text-xs text-slate-700">
+          <span class="font-bold text-slate-900">ملاحظاتك المسجلة: </span>
+          <span id="res-cust-notes"></span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-xs font-bold text-slate-500">
+                <th class="py-3">العطر</th>
+                <th class="py-3">القسم</th>
+                <th class="py-3 text-center">الكمية</th>
+                <th class="py-3">السعر</th>
+                <th class="py-3 text-left">الإجمالي</th>
+              </tr>
+            </thead>
+            <tbody id="res-items-tbody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <div class="border-t border-slate-200 pt-4 space-y-1.5 text-sm">
+          <div class="flex justify-between text-slate-600">
+            <span>المجموع الفرعي</span>
+            <span id="res-subtotal" class="font-mono tabular-nums">0 ج.م</span>
+          </div>
+          <div id="res-discount-row" class="hidden flex justify-between text-emerald-700 font-medium">
+            <span>خصم الجملة</span>
+            <span id="res-discount" class="font-mono tabular-nums">-0 ج.م</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>التغليف</span>
+            <span id="res-gift-fee" class="font-mono tabular-nums">0 ج.م</span>
+          </div>
+          <div class="flex justify-between items-baseline border-t border-slate-200 pt-3 text-base font-bold text-slate-900">
+            <span>الإجمالي</span>
+            <span id="res-total" class="font-mono text-xl tabular-nums">0 ج.م</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Customer Order Edit & Add-Item Modal -->
+  <div id="customer-edit-modal" role="dialog" aria-modal="true" aria-labelledby="cust-edit-title" class="hidden no-print fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto flex items-start justify-center">
+    <form id="customer-edit-form" class="bg-white border border-slate-200 rounded-2xl max-w-3xl w-full my-4 overflow-hidden shadow-2xl" novalidate>
+      <div class="px-5 sm:px-6 py-4 bg-slate-900 text-white flex items-center justify-between gap-4">
+        <div>
+          <h2 id="cust-edit-title" class="font-display text-base sm:text-lg font-bold">تعديل الطلب وإضافة منتجات جديدة</h2>
+          <p id="cust-edit-subtitle" class="font-mono text-xs text-sky-300 mt-0.5 tabular-nums">ORD-0000</p>
+        </div>
+        <button id="cust-edit-close-btn" type="button" class="px-3.5 py-2 text-xs font-bold bg-white/10 hover:bg-white/20 text-white rounded-lg">إغلاق</button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-6">
+        <!-- 1. Current Items in Order -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+            <h3 class="text-sm font-bold text-slate-900">1. العطور الحالية في طلبك</h3>
+            <span id="cust-edit-items-count" class="text-xs font-bold text-sky-800">0 منتج</span>
+          </div>
+          <div id="cust-edit-items" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 2. Add Another Product from Catalog -->
+        <div class="space-y-3 bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">2. إضافة عطر آخر على نفس الطلب</h3>
+              <p class="text-[11px] text-slate-500">اختر أي عطر من أقسام المتجر وسيتم ضمه تلقائياً لنفس رقم الطلب.</p>
+            </div>
+            <input id="cust-catalog-search" type="search" placeholder="ابحث باسم العطر..." class="h-9 px-3 text-xs bg-white border border-slate-300 rounded-lg sm:w-52 focus:outline-none focus:ring-2 focus:ring-sky-600">
+          </div>
+
+          <div id="cust-catalog-cats" class="flex flex-wrap gap-1.5 text-xs font-bold">
+            <button type="button" data-cat-filter="all" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white">الكل</button>
+            <button type="button" data-cat-filter="عطور الرجال" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">عطور الرجال</button>
+            <button type="button" data-cat-filter="عطور النساء" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">عطور النساء</button>
+            <button type="button" data-cat-filter="عطور الأطفال" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">عطور الأطفال</button>
+            <button type="button" data-cat-filter="عطور كبار السن" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100">عطور كبار السن</button>
+          </div>
+
+          <div id="cust-catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-64 overflow-y-auto pr-0.5"></div>
+        </div>
+
+        <!-- 3. Order Specs & Address / Notes -->
+        <div class="space-y-3">
+          <h3 class="text-sm font-bold text-slate-900 border-b border-slate-200 pb-2">3. تعديل المواصفات والعنوان والملاحظات</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="cust-edit-purchase-type" class="block text-xs font-bold text-slate-700 mb-1">نوع عملية الشراء</label>
+              <select id="cust-edit-purchase-type" class="w-full h-10 px-3 text-xs font-bold bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-600">
+                <option value="شراء">شراء</option>
+                <option value="طلب هدية وتغليف فاخر">طلب هدية وتغليف فاخر</option>
+              </select>
+            </div>
+            <div>
+              <label for="cust-edit-bottle-size" class="block text-xs font-bold text-slate-700 mb-1">حجم العبوة</label>
+              <select id="cust-edit-bottle-size" class="w-full h-10 px-3 text-xs font-bold bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-600">
+                <option value="30 مل">30 مل</option>
+                <option value="50 مل">50 مل</option>
+                <option value="100 مل" selected>100 مل</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="space-y-3">
+            <div>
+              <input id="cust-edit-address" type="text" maxlength="200" class="hidden">
+            </div>
+            <div>
+              <label for="cust-edit-notes" class="block text-xs font-bold text-slate-700 mb-1">ملاحظات إضافية للمصنع</label>
+              <input id="cust-edit-notes" type="text" maxlength="500" placeholder="مثال: كتابة اسم على الزجاجة أو تعديل التغليف..." class="w-full h-10 px-3 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-600">
+            </div>
+          </div>
+
+          <label class="flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer pt-1">
+            <input id="cust-edit-gift-wrap" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-sky-700">
+            <span>تغليف هدايا فاخر (50 ج.م · مجاني للطلبات فوق 1,000 ج.م)</span>
+          </label>
+        </div>
+
+        <!-- 4. Summary & Phone Ownership Verification -->
+        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2 text-xs">
+          <div class="flex justify-between text-slate-600">
+            <span>المجموع الفرعي المحدث</span>
+            <span id="cust-edit-subtotal" class="font-mono font-bold tabular-nums">0 ج.م</span>
+          </div>
+          <div id="cust-edit-discount-row" class="hidden flex justify-between text-emerald-700 font-bold">
+            <span>خصم الجملة (10%)</span>
+            <span id="cust-edit-discount" class="font-mono tabular-nums">-0 ج.م</span>
+          </div>
+          <div class="flex justify-between text-slate-600">
+            <span>التغليف</span>
+            <span id="cust-edit-gift-fee" class="font-mono tabular-nums">بدون تغليف</span>
+          </div>
+          <div class="flex justify-between items-center border-t border-slate-200 pt-2 text-sm font-bold text-slate-900">
+            <span>الإجمالي النهائي بعد التعديل</span>
+            <span id="cust-edit-total" class="font-mono text-lg text-sky-800 tabular-nums">0 ج.م</span>
+          </div>
+        </div>
+
+        <div class="bg-sky-50 border border-sky-200 rounded-xl p-4 space-y-2">
+          <label for="cust-edit-verify-phone" class="flex items-center justify-between text-xs font-bold text-sky-950">
+            <span>تأكيد رقم الهاتف المسجل في الطلب (مصري أو دولي) *</span>
+            <span id="cust-edit-phone-count" class="font-mono text-[11px] text-sky-700">0/11</span>
+          </label>
+          <input id="cust-edit-verify-phone" type="tel" required inputmode="numeric" maxlength="15" dir="ltr" placeholder="01012345678" class="w-full h-10 px-3 text-sm font-mono bg-white border border-sky-300 rounded-lg text-left focus:outline-none focus:ring-2 focus:ring-sky-600">
+          <p class="text-[11px] text-sky-800">لحماية طلبك، اختر الدولة وأدخل نفس رقم الهاتف المسجل عند إنشاء الطلب لاعتماد التعديل.</p>
+        </div>
+
+        <div id="cust-edit-error" role="alert" class="hidden text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></div>
+
+        <div class="flex flex-wrap items-center justify-end gap-2 border-t border-slate-200 pt-4">
+          <button id="cust-edit-cancel-btn" type="button" class="px-4 py-2.5 text-xs font-bold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 rounded-xl transition-colors">
+            إلغاء
+          </button>
+          <button id="cust-edit-save-btn" type="submit" class="px-5 py-2.5 text-xs font-bold bg-sky-700 hover:bg-sky-800 text-white rounded-xl transition-colors">
+            حفظ التعديلات على نفس الطلب
+          </button>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <footer class="no-print bg-white border-t border-slate-200 py-8 mt-10">
+    <div class="max-w-[1200px] mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <span>LUXURY SCENT · متابعة الطلبات</span>
+      <div class="flex flex-wrap items-center gap-5 font-medium text-slate-600">
+        <a href="index.html" class="hover:text-slate-900">الرئيسية</a>
+        <a href="men.html" class="hover:text-slate-900">الرجال</a>
+        <a href="women.html" class="hover:text-slate-900">النساء</a>
+        <a href="kids.html" class="hover:text-slate-900">الأطفال</a>
+        <a href="older people.html" class="hover:text-slate-900">كبار السن</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="countries-data.js?v=3"></script>
+  <script src="address-picker.js?v=2"></script>
+  <script src="catalog-data.js?v=4"></script>
+  <script>
+    const STAGES = [
+      { key: 'جديد في الانتظار', title: 'استلام الطلب', desc: 'وصل الطلب إلى المصنع' },
+      { key: 'قيد التركيب والتصنيع', title: 'التركيب والتصنيع', desc: 'تحضير الخلطة العطرية' },
+      { key: 'جاري التعبئة والتغليف', title: 'التعبئة والتغليف', desc: 'تعبئة العبوات والتغليف' },
+      { key: 'جاهز للتسليم', title: 'جاهز للتسليم', desc: 'خرج من المصنع للشحن' },
+      { key: 'تم التسليم', title: 'تم التسليم', desc: 'وصل الطلب للعميل' }
+    ];
+
+    let currentOrder = null;
+    let lastVerifiedPhone = '';
+    let draftEditItems = [];
+    let activeCatalogCat = 'all';
+
+    function toAsciiDigits(str) {
+      return String(str || '')
+        .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
+        .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+    }
+
+    function escapeHtml(val) {
+      return String(val ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeImageUrl(url) {
+      const s = String(url || '').trim();
+      if (!s) return '';
+      if (s.startsWith('photo/') && !s.includes('..')) return escapeHtml(s);
+      if (/^https?:\/\//i.test(s)) return escapeHtml(s);
+      return '';
+    }
+
+    function formatMoney(n) {
+      return Number(n || 0).toLocaleString('en-US') + ' ج.م';
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '—';
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return d.toLocaleString('ar-EG', {
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit'
+      });
+    }
+
+    function isCustomerEditable(status) {
+      return status === 'جديد في الانتظار' || status === 'قيد التركيب والتصنيع';
+    }
+
+    function renderOrderResult(order) {
+      currentOrder = order;
+      document.getElementById('track-empty').classList.add('hidden');
+      document.getElementById('track-result').classList.remove('hidden');
+
+      const editable = isCustomerEditable(order.status);
+      document.getElementById('open-customer-edit-btn').classList.toggle('hidden', !editable);
+      document.getElementById('items-section-edit-btn').classList.toggle('hidden', !editable);
+      document.getElementById('just-ordered-edit-btn').classList.toggle('hidden', !editable);
+      document.getElementById('edit-locked-note').classList.toggle('hidden', editable);
+      document.getElementById('hero-edit-hint').classList.add('hidden');
+
+      document.getElementById('res-id').textContent = order.id;
+      document.getElementById('res-date').textContent = formatDate(order.createdAt);
+      document.getElementById('res-status-badge').textContent = order.status;
+
+      const currentIdx = Math.max(0, STAGES.findIndex((s) => s.key === order.status));
+      document.getElementById('stages-stepper').innerHTML = STAGES.map((stage, idx) => {
+        const isDone = idx < currentIdx || (idx === currentIdx && order.status === 'تم التسليم');
+        const isCurrent = idx === currentIdx && order.status !== 'تم التسليم';
+        let cardClass = 'border-slate-200 bg-slate-50/70 text-slate-500';
+        let tagText = 'قادم';
+        if (isDone) {
+          cardClass = 'border-emerald-200 bg-emerald-50 text-emerald-900';
+          tagText = 'مكتمل ✓';
+        } else if (isCurrent) {
+          cardClass = 'border-sky-500 bg-sky-50 text-sky-950 ring-1 ring-sky-500';
+          tagText = 'المرحلة الحالية';
+        }
+        return `
+          <div class="border rounded-xl p-3.5 space-y-1 ${cardClass}">
+            <div class="flex items-center justify-between text-[11px] font-bold">
+              <span class="font-mono">0${idx + 1}</span>
+              <span>${tagText}</span>
+            </div>
+            <p class="text-sm font-bold">${stage.title}</p>
+            <p class="text-[11px] opacity-80">${stage.desc}</p>
+          </div>
+        `;
+      }).join('');
+
+      const fNotesBox = document.getElementById('res-factory-notes-box');
+      if (order.factoryNotes) {
+        fNotesBox.classList.remove('hidden');
+        document.getElementById('res-factory-notes').textContent = order.factoryNotes;
+      } else {
+        fNotesBox.classList.add('hidden');
+      }
+
+      document.getElementById('res-cust-name').textContent = order.customerName;
+      document.getElementById('res-cust-phone').innerHTML = typeof window.formatLuxuryPhoneWithFlagHtml === 'function'
+        ? window.formatLuxuryPhoneWithFlagHtml(order.customerPhone)
+        : escapeHtml(order.customerPhone);
+      document.getElementById('res-cust-addr').textContent = order.customerAddress || 'غير محدد';
+      document.getElementById('res-purchase-type').textContent = order.purchaseType;
+      document.getElementById('res-payment').textContent = `الدفع: ${order.paymentMethod}`;
+      document.getElementById('res-source').textContent = `المصدر: ${order.sourcePage || 'المتجر'}`;
+      document.getElementById('res-bottle').textContent = `الحجم: ${order.bottleSize || '100 مل'}`;
+      document.getElementById('res-gift').textContent = order.giftWrap ? 'التغليف: تغليف هدايا فاخر' : 'التغليف: قياسي';
+
+      const cNotesBox = document.getElementById('res-cust-notes-box');
+      if (order.notes) {
+        cNotesBox.classList.remove('hidden');
+        document.getElementById('res-cust-notes').textContent = order.notes;
+      } else {
+        cNotesBox.classList.add('hidden');
+      }
+
+      document.getElementById('res-items-tbody').innerHTML = (order.items || []).map((i) => {
+        const img = safeImageUrl(i.image);
+        return `
+          <tr>
+            <td class="py-3 font-bold text-slate-900">
+              <div class="flex items-center gap-2.5">
+                ${img ? `<img src="${img}" alt="${escapeHtml(i.name)}" class="w-9 h-9 rounded-md object-cover border border-slate-200">` : ''}
+                <span>${escapeHtml(i.name)}</span>
+              </div>
+            </td>
+            <td class="py-3 text-xs text-slate-600">${escapeHtml(i.category || 'عام')}</td>
+            <td class="py-3 text-center font-mono font-bold tabular-nums">${Number(i.qty) || 1}</td>
+            <td class="py-3 font-mono text-slate-600 tabular-nums">${formatMoney(i.price)}</td>
+            <td class="py-3 text-left font-mono font-bold text-slate-900 tabular-nums">${formatMoney((Number(i.price) || 0) * (Number(i.qty) || 1))}</td>
+          </tr>
+        `;
+      }).join('');
+
+      document.getElementById('res-subtotal').textContent = formatMoney(order.subtotal);
+      const discRow = document.getElementById('res-discount-row');
+      if (order.discount > 0) {
+        discRow.classList.remove('hidden');
+        document.getElementById('res-discount').textContent = `-${formatMoney(order.discount)}`;
+      } else {
+        discRow.classList.add('hidden');
+      }
+      document.getElementById('res-gift-fee').textContent = order.giftWrap
+        ? (order.giftFee > 0 ? formatMoney(order.giftFee) : 'مجاني')
+        : '0 ج.م';
+      document.getElementById('res-total').textContent = formatMoney(order.total);
+    }
+
+    async function searchOrder(query) {
+      const q = toAsciiDigits(query).trim();
+      const emptyEl = document.getElementById('track-empty');
+      const resultEl = document.getElementById('track-result');
+      const submitBtn = document.querySelector('#track-search-form button[type="submit"]');
+
+      if (!q) {
+        currentOrder = null;
+        resultEl.classList.add('hidden');
+        document.getElementById('track-empty-title').textContent = 'أدخل رقم الطلب أو الهاتف للمتابعة';
+        document.getElementById('track-empty-desc').textContent = 'يمكنك البحث برقم الطلب مثل ORD-1001 أو رقم الهاتف المسجل عند إتمام الشراء.';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'جاري البحث...';
+      }
+
+      let matches = [];
+      let requestFailed = false;
+      try {
+        const fb = await import('./firebase-orders.js');
+        matches = await fb.lookupCloudOrder(q);
+      } catch {
+        requestFailed = true;
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'بحث عن الطلب';
+        }
+      }
+
+      if (requestFailed) {
+        currentOrder = null;
+        resultEl.classList.add('hidden');
+        document.getElementById('track-empty-title').textContent = 'تعذر الاتصال بقاعدة البيانات السحابية';
+        document.getElementById('track-empty-desc').textContent = 'يرجى التأكد من اتصال الإنترنت والمحاولة مرة أخرى.';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      if (matches.length === 0) {
+        currentOrder = null;
+        resultEl.classList.add('hidden');
+        document.getElementById('track-empty-title').textContent = `لم يتم العثور على طلب مطابق للبحث «${q}»`;
+        document.getElementById('track-empty-desc').textContent = 'تأكد من رقم الطلب أو رقم الهاتف، أو تصفح المتجر لإجراء طلب جديد.';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      // Track searched phone in memory to pre-fill ownership check on edit
+      const cleanedDigits = q.replace(/[^\d]/g, '');
+      const looksLikeOrderId = /^#?ORD-/i.test(q) || (cleanedDigits.length >= 3 && cleanedDigits.length <= 8 && !q.startsWith('0'));
+      if (!looksLikeOrderId && cleanedDigits.length >= 6) {
+        lastVerifiedPhone = q;
+      }
+
+      // Show ONLY the searched order
+      renderOrderResult(matches[0]);
+    }
+
+    function calcCustomerEditTotals() {
+      const subtotal = draftEditItems.reduce(
+        (sum, item) => sum + Math.max(50, Math.round(Number(item.price) || 550)) * Math.max(1, Math.floor(Number(item.qty) || 1)),
+        0
+      );
+      const purchaseType = document.getElementById('cust-edit-purchase-type').value;
+      const giftChecked = document.getElementById('cust-edit-gift-wrap').checked || purchaseType === 'طلب هدية وتغليف فاخر';
+      const discount = 0;
+      const giftFee = giftChecked && subtotal > 0 && subtotal < 1000 ? 50 : 0;
+      const total = Math.max(50, subtotal - discount + giftFee);
+
+      document.getElementById('cust-edit-subtotal').textContent = formatMoney(subtotal);
+      const discRow = document.getElementById('cust-edit-discount-row');
+      if (discount > 0) {
+        discRow.classList.remove('hidden');
+        document.getElementById('cust-edit-discount').textContent = `-${formatMoney(discount)}`;
+      } else {
+        discRow.classList.add('hidden');
+      }
+      document.getElementById('cust-edit-gift-fee').textContent = giftChecked
+        ? (giftFee > 0 ? formatMoney(giftFee) : 'مجاني')
+        : 'بدون تغليف';
+      document.getElementById('cust-edit-total').textContent = formatMoney(total);
+      return { subtotal, discount, giftFee, total, giftChecked, purchaseType };
+    }
+
+    function renderCustomerEditItems() {
+      const list = document.getElementById('cust-edit-items');
+      const totalUnits = draftEditItems.reduce((s, it) => s + (Number(it.qty) || 1), 0);
+      document.getElementById('cust-edit-items-count').textContent = `${totalUnits} عبوة (${draftEditItems.length} صنف)`;
+
+      list.innerHTML = draftEditItems.map((item, idx) => {
+        const img = safeImageUrl(item.image);
+        return `
+          <div class="flex items-center gap-3 p-3 bg-slate-50 border border-slate-200 rounded-xl">
+            ${img
+              ? `<img src="${img}" alt="${escapeHtml(item.name)}" class="w-12 h-12 rounded-lg object-cover border border-slate-200 shrink-0">`
+              : `<div class="w-12 h-12 rounded-lg bg-slate-200 flex items-center justify-center text-slate-500 text-xs font-bold shrink-0">عطر</div>`}
+            <div class="min-w-0 flex-1">
+              <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(item.name)}</p>
+              <p class="text-[11px] text-slate-500">${escapeHtml(item.category || 'عام')} · <span class="font-mono">${formatMoney(item.price)}</span></p>
+              <div class="flex items-center gap-2 mt-1.5">
+                <button type="button" data-cust-qty="${idx}" data-delta="-1" class="w-7 h-7 rounded-md bg-white border border-slate-300 text-slate-800 font-bold hover:bg-slate-100">-</button>
+                <span class="w-6 text-center text-xs font-bold font-mono">${Number(item.qty) || 1}</span>
+                <button type="button" data-cust-qty="${idx}" data-delta="1" class="w-7 h-7 rounded-md bg-white border border-slate-300 text-slate-800 font-bold hover:bg-slate-100">+</button>
+                ${draftEditItems.length > 1
+                  ? `<button type="button" data-cust-remove="${idx}" class="mr-auto text-xs font-bold text-rose-700 hover:underline">حذف</button>`
+                  : `<span class="mr-auto text-[11px] text-slate-400">أساسي بالطلب</span>`}
+              </div>
+            </div>
+            <div class="text-left font-mono text-xs sm:text-sm font-bold text-slate-900 shrink-0 tabular-nums">
+              ${formatMoney((Number(item.price) || 0) * (Number(item.qty) || 1))}
+            </div>
+          </div>
+        `;
+      }).join('');
+      calcCustomerEditTotals();
+    }
+
+    function renderCatalogPicker() {
+      const catalog = Array.isArray(window.LUXURY_CATALOG) ? window.LUXURY_CATALOG : [];
+      const q = toAsciiDigits(document.getElementById('cust-catalog-search').value).trim().toLowerCase();
+      const filtered = catalog.filter((p) => {
+        const matchCat = activeCatalogCat === 'all' || p.category === activeCatalogCat;
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.category.toLowerCase().includes(q) || (p.desc || '').toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      const grid = document.getElementById('cust-catalog-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = '<p class="col-span-full text-center text-xs text-slate-500 py-6">لا توجد عطور مطابقة لبحثك.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map((p, idx) => {
+        const safeImg = safeImageUrl(p.image);
+        const origIdx = catalog.indexOf(p);
+        return `
+          <div class="flex items-center gap-2.5 p-2.5 bg-white border border-slate-200 rounded-xl">
+            ${safeImg ? `<img src="${safeImg}" alt="${escapeHtml(p.name)}" class="w-11 h-11 rounded-lg object-cover border border-slate-200 shrink-0">` : ''}
+            <div class="min-w-0 flex-1">
+              <p class="text-xs font-bold text-slate-900 truncate">${escapeHtml(p.name)}</p>
+              <p class="text-[11px] text-slate-500 truncate">${escapeHtml(p.category)} · <span class="font-mono font-bold text-sky-800">${formatMoney(p.price)}</span></p>
+            </div>
+            <button type="button" data-add-catalog-idx="${origIdx}" class="px-2.5 py-1.5 text-[11px] font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-lg whitespace-nowrap shrink-0 transition-colors">
+              + إضافة للطلب
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openCustomerEditModal() {
+      if (!currentOrder || !isCustomerEditable(currentOrder.status)) return;
+      document.getElementById('cust-edit-error').classList.add('hidden');
+      document.getElementById('cust-edit-subtitle').textContent = `رقم الطلب: ${currentOrder.id}`;
+
+      draftEditItems = (Array.isArray(currentOrder.items) ? currentOrder.items : []).map((it) => ({
+        name: it.name || 'عطر فاخر',
+        category: it.category || 'عام',
+        price: Math.max(50, Number(it.price) || 550),
+        qty: Math.max(1, Number(it.qty) || 1),
+        image: it.image || ''
+      }));
+
+      function setSelectValueSafely(selectEl, val) {
+        if (!val) return;
+        const exists = [...selectEl.options].some((o) => o.value === val);
+        if (!exists) {
+          const opt = document.createElement('option');
+          opt.value = val;
+          opt.textContent = val;
+          selectEl.appendChild(opt);
+        }
+        selectEl.value = val;
+      }
+
+      setSelectValueSafely(document.getElementById('cust-edit-purchase-type'), currentOrder.purchaseType);
+      setSelectValueSafely(document.getElementById('cust-edit-bottle-size'), currentOrder.bottleSize);
+
+      document.getElementById('cust-edit-gift-wrap').checked =
+        Boolean(currentOrder.giftWrap) || currentOrder.purchaseType === 'طلب هدية وتغليف فاخر';
+      if (typeof custAddressPicker !== 'undefined' && custAddressPicker) {
+        custAddressPicker.reset();
+        custAddressPicker.setCollapsed(true);
+      } else {
+        document.getElementById('cust-edit-address').value = '';
+      }
+      document.getElementById('cust-edit-notes').value = currentOrder.notes || '';
+      const verifyPhoneEl = document.getElementById('cust-edit-verify-phone');
+      if (verifyPhoneEl.__countryPhoneApi) {
+        verifyPhoneEl.__countryPhoneApi.setValueAutoDetect(lastVerifiedPhone || '');
+      } else {
+        verifyPhoneEl.value = lastVerifiedPhone || '';
+        verifyPhoneEl.dispatchEvent(new Event('input'));
+      }
+      document.getElementById('cust-catalog-search').value = '';
+      activeCatalogCat = 'all';
+      document.querySelectorAll('#cust-catalog-cats [data-cat-filter]').forEach((b) => {
+        const isAll = b.dataset.catFilter === 'all';
+        b.className = isAll
+          ? 'px-3 py-1.5 rounded-lg bg-slate-900 text-white'
+          : 'px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100';
+      });
+
+      renderCustomerEditItems();
+      renderCatalogPicker();
+      document.getElementById('customer-edit-modal').classList.remove('hidden');
+    }
+
+    document.getElementById('track-search-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('edit-success-banner').classList.add('hidden');
+      searchOrder(document.getElementById('track-input').value);
+    });
+
+    document.getElementById('refresh-status-btn').addEventListener('click', async () => {
+      if (!currentOrder) return;
+      await searchOrder(currentOrder.id);
+      const btn = document.getElementById('refresh-status-btn');
+      btn.textContent = 'تم التحديث ✓';
+      setTimeout(() => { btn.textContent = 'تحديث الحالة'; }, 1200);
+    });
+
+    document.getElementById('print-receipt-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('open-customer-edit-btn').addEventListener('click', openCustomerEditModal);
+    document.getElementById('items-section-edit-btn').addEventListener('click', openCustomerEditModal);
+    document.getElementById('just-ordered-edit-btn').addEventListener('click', openCustomerEditModal);
+    document.getElementById('hero-edit-order-btn').addEventListener('click', () => {
+      if (currentOrder && isCustomerEditable(currentOrder.status)) {
+        openCustomerEditModal();
+        return;
+      }
+      const hint = document.getElementById('hero-edit-hint');
+      if (currentOrder && !isCustomerEditable(currentOrder.status)) {
+        hint.textContent = 'هذا الطلب دخل مرحلة التعبئة أو التسليم، لذلك تم إغلاق التعديل الإلكتروني للحفاظ على دقة الشحنة.';
+      } else {
+        hint.textContent = 'أدخل رقم الطلب أو رقم الهاتف في خانة البحث أعلاه ثم اضغط «بحث عن الطلب» لفتح نافذة تعديل الطلب وإضافة منتجات جديدة على نفس رقم الطلب.';
+      }
+      hint.classList.remove('hidden');
+      const input = document.getElementById('track-input');
+      input.focus();
+    });
+    document.getElementById('cust-edit-close-btn').addEventListener('click', () => {
+      document.getElementById('customer-edit-modal').classList.add('hidden');
+    });
+    document.getElementById('cust-edit-cancel-btn').addEventListener('click', () => {
+      document.getElementById('customer-edit-modal').classList.add('hidden');
+    });
+    document.getElementById('customer-edit-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'customer-edit-modal') {
+        document.getElementById('customer-edit-modal').classList.add('hidden');
+      }
+    });
+    document.getElementById('dismiss-edit-success-btn').addEventListener('click', () => {
+      document.getElementById('edit-success-banner').classList.add('hidden');
+    });
+
+    document.getElementById('cust-edit-items').addEventListener('click', (e) => {
+      const qtyBtn = e.target.closest('[data-cust-qty]');
+      if (qtyBtn) {
+        const idx = Number(qtyBtn.dataset.custQty);
+        const delta = Number(qtyBtn.dataset.delta);
+        if (!draftEditItems[idx]) return;
+        const nextQty = (Number(draftEditItems[idx].qty) || 1) + delta;
+        if (nextQty <= 0) {
+          if (draftEditItems.length > 1) draftEditItems.splice(idx, 1);
+        } else {
+          draftEditItems[idx].qty = Math.min(500, nextQty);
+        }
+        renderCustomerEditItems();
+        return;
+      }
+      const remBtn = e.target.closest('[data-cust-remove]');
+      if (remBtn && draftEditItems.length > 1) {
+        draftEditItems.splice(Number(remBtn.dataset.custRemove), 1);
+        renderCustomerEditItems();
+      }
+    });
+
+    document.getElementById('cust-catalog-cats').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-cat-filter]');
+      if (!btn) return;
+      activeCatalogCat = btn.dataset.catFilter;
+      document.querySelectorAll('#cust-catalog-cats [data-cat-filter]').forEach((b) => {
+        const active = b.dataset.catFilter === activeCatalogCat;
+        b.className = active
+          ? 'px-3 py-1.5 rounded-lg bg-slate-900 text-white'
+          : 'px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100';
+      });
+      renderCatalogPicker();
+    });
+
+    document.getElementById('cust-catalog-search').addEventListener('input', renderCatalogPicker);
+
+    document.getElementById('cust-catalog-grid').addEventListener('click', (e) => {
+      const addBtn = e.target.closest('[data-add-catalog-idx]');
+      if (!addBtn) return;
+      const catalog = Array.isArray(window.LUXURY_CATALOG) ? window.LUXURY_CATALOG : [];
+      const item = catalog[Number(addBtn.dataset.addCatalogIdx)];
+      if (!item) return;
+
+      const existing = draftEditItems.find((it) => it.name === item.name && it.category === item.category);
+      if (existing) {
+        existing.qty = Math.min(500, (Number(existing.qty) || 1) + 1);
+      } else if (draftEditItems.length < 50) {
+        draftEditItems.push({
+          name: item.name,
+          category: item.category,
+          price: item.price,
+          qty: 1,
+          image: item.image
+        });
+      }
+      renderCustomerEditItems();
+      addBtn.textContent = 'تمت الإضافة ✓';
+      setTimeout(() => {
+        addBtn.textContent = '+ إضافة للطلب';
+      }, 1000);
+    });
+
+    document.getElementById('cust-edit-purchase-type').addEventListener('change', calcCustomerEditTotals);
+    document.getElementById('cust-edit-gift-wrap').addEventListener('change', calcCustomerEditTotals);
+
+    const custEditPhoneInput = document.getElementById('cust-edit-verify-phone');
+    const custEditPhoneCount = document.getElementById('cust-edit-phone-count');
+    const custPhonePicker = typeof window.attachCountryPhonePicker === 'function'
+      ? window.attachCountryPhonePicker({
+          input: custEditPhoneInput,
+          counterEl: custEditPhoneCount,
+          defaultIso: 'EG',
+          defaultBorderClass: 'border-sky-300',
+          rowClassName: 'flex items-stretch w-full rounded-lg bg-white border border-sky-300 focus-within:ring-2 focus-within:ring-sky-600 focus-within:border-sky-600 transition-colors'
+        })
+      : null;
+
+    const custEditAddrInput = document.getElementById('cust-edit-address');
+    const custAddressPicker = typeof window.attachAddressPicker === 'function'
+      ? window.attachAddressPicker({
+          input: custEditAddrInput,
+          defaultIso: 'EG',
+          required: false,
+          startCollapsed: true,
+          title: 'تحديث معلومات العنوان (اختياري)'
+        })
+      : null;
+
+    document.getElementById('customer-edit-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentOrder) return;
+      const errBox = document.getElementById('cust-edit-error');
+      const saveBtn = document.getElementById('cust-edit-save-btn');
+      errBox.classList.add('hidden');
+
+      if (!Array.isArray(draftEditItems) || draftEditItems.length === 0) {
+        errBox.textContent = 'يجب أن يحتوي الطلب على منتج واحد على الأقل.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      let newAddr = '';
+      if (custAddressPicker) {
+        const addrRes = custAddressPicker.validate(true);
+        if (!addrRes.valid) {
+          errBox.textContent = addrRes.message;
+          errBox.classList.remove('hidden');
+          if (addrRes.focusEl) addrRes.focusEl.focus();
+          else custAddressPicker.focus();
+          return;
+        }
+        newAddr = addrRes.address;
+      } else {
+        newAddr = custEditAddrInput.value.replace(/\s+/g, ' ').trim();
+        if (newAddr && (newAddr.length < 5 || (newAddr.match(/\p{L}/gu) || []).length < 3)) {
+          errBox.textContent = 'إذا أردت تحديث العنوان يرجى كتابته بشكل صحيح (5 أحرف على الأقل)، أو اتركه فارغاً للإبقاء على العنوان الحالي.';
+          errBox.classList.remove('hidden');
+          custEditAddrInput.focus();
+          return;
+        }
+      }
+
+      let verifyPhone = '';
+      if (custPhonePicker) {
+        const res = custPhonePicker.validate(true);
+        if (!res.valid) {
+          errBox.textContent = res.message;
+          errBox.classList.remove('hidden');
+          custPhonePicker.focus();
+          return;
+        }
+        verifyPhone = res.fullPhone;
+      } else {
+        verifyPhone = toAsciiDigits(custEditPhoneInput.value).replace(/\D/g, '');
+        if (!verifyPhone) {
+          errBox.textContent = 'يرجى إدخال رقم الهاتف المسجل في الطلب.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+      }
+
+      const payload = {
+        purchaseType: document.getElementById('cust-edit-purchase-type').value,
+        bottleSize: document.getElementById('cust-edit-bottle-size').value,
+        concentration: currentOrder.concentration || 'تركيز قياسي 20% (Eau de Parfum)',
+        giftWrap: document.getElementById('cust-edit-gift-wrap').checked,
+        customerAddress: document.getElementById('cust-edit-address').value.trim(),
+        notes: document.getElementById('cust-edit-notes').value.trim(),
+        items: draftEditItems
+      };
+
+      saveBtn.disabled = true;
+      saveBtn.textContent = 'جاري حفظ التعديلات...';
+      try {
+        const fb = await import('./firebase-orders.js');
+        const updated = await fb.updateCustomerCloudOrder(currentOrder.id, verifyPhone, payload);
+        lastVerifiedPhone = verifyPhone;
+
+        const nextOrder = {
+          ...currentOrder,
+          purchaseType: updated.purchaseType,
+          bottleSize: updated.bottleSize,
+          concentration: updated.concentration,
+          giftWrap: updated.giftWrap,
+          notes: updated.notes,
+          customerAddress: updated.customerAddress || currentOrder.customerAddress,
+          items: updated.items,
+          subtotal: updated.subtotal,
+          discount: updated.discount,
+          giftFee: updated.giftFee,
+          total: updated.total,
+          updatedAt: updated.updatedAt
+        };
+
+        document.getElementById('customer-edit-modal').classList.add('hidden');
+        renderOrderResult(nextOrder);
+        document.getElementById('edit-success-text').textContent =
+          `تم تعديل الطلب رقم ${currentOrder.id} وتحديث المنتجات والإجمالي (${formatMoney(updated.total)}) وإرساله للمصنع بنجاح ✓`;
+        document.getElementById('edit-success-banner').classList.remove('hidden');
+      } catch (err) {
+        let msg = 'تعذر حفظ التعديلات. يرجى التأكد من صحة رقم الهاتف المسجل في الطلب أو أن الطلب لم يدخل مرحلة التعبئة بعد.';
+        if (err && err.message && !err.message.startsWith('{')) {
+          msg = err.message;
+        }
+        errBox.textContent = msg;
+        errBox.classList.remove('hidden');
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = 'حفظ التعديلات على نفس الطلب';
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        document.getElementById('customer-edit-modal').classList.add('hidden');
+      }
+    });
+
+    (async function init() {
+      try {
+        localStorage.removeItem('luxury_scent_my_orders_v1');
+        localStorage.removeItem('luxury_scent_last_order_id');
+      } catch { /* ignore */ }
+
+      const params = new URLSearchParams(window.location.search);
+      const orderParam = params.get('order');
+      const isNew = params.get('new') === '1';
+      const wantsEdit = params.get('edit') === '1';
+
+      if (isNew && orderParam) {
+        const banner = document.getElementById('just-ordered-banner');
+        document.getElementById('just-ordered-text').textContent =
+          `تم تسجيل طلبك رقم ${orderParam} وإرساله مباشرةً إلى المصنع. يمكنك متابعة حالته أو تعديله وإضافة منتجات أخرى من هنا في أي وقت.`;
+        banner.classList.remove('hidden');
+      }
+
+      if (orderParam) {
+        document.getElementById('track-input').value = orderParam;
+        await searchOrder(orderParam);
+        if (wantsEdit && currentOrder && isCustomerEditable(currentOrder.status)) {
+          openCustomerEditModal();
+        }
+      }
+    })();
+  </script>
+  <script src="cart-store.js?v=9"></script>
+</body>
+</html>

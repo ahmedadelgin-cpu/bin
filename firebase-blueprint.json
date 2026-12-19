@@ -1,0 +1,237 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order",
+      "description": "Full coffee order record submitted by storefront customers and managed exclusively by the mill owner (Ahmed.adelgin@gmail.com).",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "description": "Unique human-readable order identifier (e.g. AK-202701).",
+          "minLength": 9,
+          "maxLength": 9,
+          "pattern": "^AK-[0-9]{6}$"
+        },
+        "customerName": {
+          "type": "string",
+          "description": "Full name of the customer or recipient.",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "customerPhone": {
+          "type": "string",
+          "description": "Customer phone number with country code.",
+          "minLength": 8,
+          "maxLength": 30
+        },
+        "deliveryType": {
+          "type": "string",
+          "description": "Pickup from mill or home delivery.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "customerAddress": {
+          "type": "string",
+          "description": "Formatted full address string.",
+          "maxLength": 400
+        },
+        "addressDetails": {
+          "type": "object",
+          "description": "Structured address breakdown (country, governorate, city, center, street, street2, landmark)."
+        },
+        "purchaseType": {
+          "type": "string",
+          "description": "Type of coffee purchase (personal, gift, wholesale).",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Chosen payment method.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "packagingPreference": {
+          "type": "string",
+          "description": "Coffee bag packaging preference for the mill.",
+          "maxLength": 120
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional customer notes for roasting, grinding, or gift cards.",
+          "maxLength": 500
+        },
+        "millNotes": {
+          "type": "string",
+          "description": "Owner/mill status notes shown to the customer on tracking.",
+          "maxLength": 500
+        },
+        "sourcePage": {
+          "type": "string",
+          "description": "Storefront page where checkout started.",
+          "maxLength": 80
+        },
+        "status": {
+          "type": "string",
+          "description": "Current roasting and fulfillment stage.",
+          "enum": [
+            "جديد في الانتظار",
+            "جاري التحميص والطحن",
+            "جاري التعبئة والتغليف",
+            "جاهز للتسليم",
+            "تم التسليم"
+          ]
+        },
+        "giftWrap": {
+          "type": "boolean",
+          "description": "Whether luxury gift wrapping was requested."
+        },
+        "items": {
+          "type": "array",
+          "description": "Bounded list of coffee line items (max 40)."
+        },
+        "itemCount": {
+          "type": "number",
+          "description": "Total number of coffee bags in the order."
+        },
+        "totalGrams": {
+          "type": "number",
+          "description": "Total coffee weight in grams."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Items subtotal in EGP."
+        },
+        "discount": {
+          "type": "number",
+          "description": "Wholesale discount in EGP."
+        },
+        "giftFee": {
+          "type": "number",
+          "description": "Gift wrapping fee in EGP."
+        },
+        "total": {
+          "type": "number",
+          "description": "Final order total in EGP."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp when the order was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp when the order was last updated."
+        }
+      },
+      "required": [
+        "orderId",
+        "customerName",
+        "customerPhone",
+        "deliveryType",
+        "purchaseType",
+        "paymentMethod",
+        "status",
+        "giftWrap",
+        "items",
+        "itemCount",
+        "totalGrams",
+        "subtotal",
+        "discount",
+        "giftFee",
+        "total",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderStatus": {
+      "title": "OrderStatus",
+      "description": "Public, PII-free tracking snapshot synced with each order so customers can check progress by exact Order ID without exposing personal information.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "description": "Matching order identifier (AK-XXXXXX).",
+          "minLength": 9,
+          "maxLength": 9,
+          "pattern": "^AK-[0-9]{6}$"
+        },
+        "status": {
+          "type": "string",
+          "description": "Current roasting and fulfillment stage.",
+          "enum": [
+            "جديد في الانتظار",
+            "جاري التحميص والطحن",
+            "جاري التعبئة والتغليف",
+            "جاهز للتسليم",
+            "تم التسليم"
+          ]
+        },
+        "millNotes": {
+          "type": "string",
+          "description": "Optional public update note from the mill team.",
+          "maxLength": 500
+        },
+        "deliveryType": {
+          "type": "string",
+          "description": "Pickup or home delivery label.",
+          "maxLength": 80
+        },
+        "purchaseType": {
+          "type": "string",
+          "description": "Purchase type label.",
+          "maxLength": 80
+        },
+        "itemCount": {
+          "type": "number",
+          "description": "Total number of coffee bags."
+        },
+        "totalGrams": {
+          "type": "number",
+          "description": "Total coffee weight in grams."
+        },
+        "total": {
+          "type": "number",
+          "description": "Final order total in EGP."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp when created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Firestore server timestamp when updated."
+        }
+      },
+      "required": [
+        "orderId",
+        "status",
+        "millNotes",
+        "deliveryType",
+        "purchaseType",
+        "itemCount",
+        "totalGrams",
+        "total",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/Order"
+      },
+      "description": "Private full coffee orders containing customer PII. Customers may create validated new orders; only the verified mill owner (ahmed.adelgin@gmail.com) can read, list, update, or delete."
+    },
+    "/order_status/{orderId}": {
+      "schema": {
+        "$ref": "#/entities/OrderStatus"
+      },
+      "description": "PII-free tracking mirror created atomically with each order. Public get by exact order ID only (no public list); only the verified mill owner can list, update, or delete."
+    }
+  }
+}
