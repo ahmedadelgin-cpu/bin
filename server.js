@@ -201,6 +201,26 @@ function cleanText(val, maxLen = 300) {
   return String(val ?? '').replace(/\s+/g, ' ').trim().slice(0, maxLen);
 }
 
+function sanitizeAddressDetails(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const out = {};
+  const fields = {
+    country: 60,
+    countryCode: 10,
+    governorate: 80,
+    city: 80,
+    center: 80,
+    street: 160,
+    street2: 160,
+    landmark: 160,
+  };
+  for (const [k, maxLen] of Object.entries(fields)) {
+    const v = cleanText(raw[k] || '', maxLen);
+    if (v) out[k] = v;
+  }
+  return Object.keys(out).length ? out : null;
+}
+
 function sanitizeItems(rawItems) {
   if (!Array.isArray(rawItems) || rawItems.length === 0) return [];
   const allowedWeights = [100, 250, 500, 1000];
@@ -347,6 +367,8 @@ app.post('/api/orders', (req, res) => {
     return res.status(400).json({ error: 'يجب أن يحتوي الطلب على صنف بن واحد على الأقل.' });
   }
 
+  const addressDetails = sanitizeAddressDetails(body.addressDetails);
+  const packagingPreference = cleanText(body.packagingPreference || '', 120);
   const pricing = computeTotals(items, body.giftWrap, purchaseType);
   const now = new Date().toISOString();
   const order = {
@@ -357,8 +379,10 @@ app.post('/api/orders', (req, res) => {
     customerPhone,
     deliveryType,
     customerAddress,
+    ...(addressDetails ? { addressDetails } : {}),
     purchaseType,
     paymentMethod,
+    packagingPreference,
     notes,
     millNotes: '',
     sourcePage,
@@ -396,17 +420,27 @@ app.put('/api/orders/:id/customer-update', (req, res) => {
     return res.status(400).json({ error: 'يجب أن يحتوي الطلب على صنف بن واحد على الأقل.' });
   }
 
-  const purchaseType = cleanText(body.purchaseType || existing.purchaseType || 'شراء', 60);
+  const customerName = body.customerName !== undefined ? (cleanText(body.customerName, 120) || existing.customerName) : existing.customerName;
+  const customerPhone = body.customerPhone !== undefined ? (cleanText(toAsciiDigits(body.customerPhone), 30) || existing.customerPhone) : existing.customerPhone;
+  const purchaseType = cleanText(body.purchaseType || existing.purchaseType || 'شراء', 80);
+  const paymentMethod = cleanText(body.paymentMethod || existing.paymentMethod || 'الدفع عند الاستلام', 80);
   const deliveryType = cleanText(body.deliveryType || existing.deliveryType, 80);
-  const customerAddress = cleanText(body.customerAddress, 250) || existing.customerAddress || '';
+  const packagingPreference = body.packagingPreference !== undefined ? cleanText(body.packagingPreference, 120) : (existing.packagingPreference || '');
+  const customerAddress = body.customerAddress !== undefined ? cleanText(body.customerAddress, 400) : (existing.customerAddress || '');
+  const addressDetails = body.addressDetails !== undefined ? sanitizeAddressDetails(body.addressDetails) : (existing.addressDetails || null);
   const notes = cleanText(body.notes ?? existing.notes, 500);
   const pricing = computeTotals(items, body.giftWrap, purchaseType);
 
   const updated = {
     ...existing,
+    customerName,
+    customerPhone,
     purchaseType,
+    paymentMethod,
     deliveryType,
+    packagingPreference,
     customerAddress,
+    ...(addressDetails ? { addressDetails } : { addressDetails: null }),
     notes,
     items,
     ...pricing,
@@ -432,9 +466,11 @@ app.patch('/api/orders/:id', requireMillAuth, (req, res) => {
   if (body.customerName !== undefined) next.customerName = cleanText(body.customerName, 120) || existing.customerName;
   if (body.customerPhone !== undefined) next.customerPhone = cleanText(toAsciiDigits(body.customerPhone), 30) || existing.customerPhone;
   if (body.deliveryType !== undefined) next.deliveryType = cleanText(body.deliveryType, 80);
-  if (body.customerAddress !== undefined) next.customerAddress = cleanText(body.customerAddress, 250);
-  if (body.purchaseType !== undefined) next.purchaseType = cleanText(body.purchaseType, 60);
-  if (body.paymentMethod !== undefined) next.paymentMethod = cleanText(body.paymentMethod, 60);
+  if (body.customerAddress !== undefined) next.customerAddress = cleanText(body.customerAddress, 400);
+  if (body.addressDetails !== undefined) next.addressDetails = sanitizeAddressDetails(body.addressDetails);
+  if (body.purchaseType !== undefined) next.purchaseType = cleanText(body.purchaseType, 80);
+  if (body.paymentMethod !== undefined) next.paymentMethod = cleanText(body.paymentMethod, 80);
+  if (body.packagingPreference !== undefined) next.packagingPreference = cleanText(body.packagingPreference, 120);
   if (body.notes !== undefined) next.notes = cleanText(body.notes, 500);
   if (body.millNotes !== undefined) next.millNotes = cleanText(body.millNotes, 500);
   if (body.giftWrap !== undefined) next.giftWrap = Boolean(body.giftWrap);
@@ -595,6 +631,7 @@ const publicScripts = [
   '/catalog-data.js',
   '/countries-data.js',
   '/locations-data.js',
+  '/address-picker.js',
   '/orders-api.js',
   '/cart-store.js',
   '/firebase-service.js',

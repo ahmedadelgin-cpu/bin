@@ -20,6 +20,7 @@ import {
   orderBy,
   limit,
   writeBatch,
+  deleteField,
   serverTimestamp,
 } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
 
@@ -391,7 +392,7 @@ export async function fetchOwnerOrdersOnce() {
   }
 }
 
-export async function updateOwnerOrder(orderId, changes) {
+export async function updateOwnerOrder(orderId, changes = {}) {
   const { auth, db } = await ensureFirebase();
   if (!isOwnerUser(auth.currentUser)) {
     throw new Error('غير مصرّح لك بتعديل الطلبات.');
@@ -402,6 +403,46 @@ export async function updateOwnerOrder(orderId, changes) {
   const orderPatch = { updatedAt: serverTimestamp() };
   const statusPatch = { updatedAt: serverTimestamp() };
 
+  if (changes.customerName !== undefined) {
+    const name = cleanStr(changes.customerName, 120);
+    if (name.length < 2) throw new Error('يرجى إدخال اسم العميل بشكل صحيح (حرفان على الأقل).');
+    orderPatch.customerName = name;
+  }
+  if (changes.customerPhone !== undefined) {
+    const phone = cleanStr(toAscii(changes.customerPhone), 30);
+    if (phone.length < 8) throw new Error('يرجى إدخال رقم هاتف صحيح (8 أرقام على الأقل).');
+    orderPatch.customerPhone = phone;
+  }
+  if (changes.deliveryType !== undefined) {
+    const dt = cleanStr(changes.deliveryType, 80);
+    if (dt.length < 2) throw new Error('يرجى اختيار طريقة الاستلام.');
+    orderPatch.deliveryType = dt;
+    statusPatch.deliveryType = dt;
+  }
+  if (changes.customerAddress !== undefined) {
+    orderPatch.customerAddress = cleanStr(changes.customerAddress, 400);
+  }
+  if (changes.addressDetails !== undefined) {
+    const details = sanitizeAddressDetails(changes.addressDetails);
+    orderPatch.addressDetails = details ? details : deleteField();
+  }
+  if (changes.purchaseType !== undefined) {
+    const pt = cleanStr(changes.purchaseType, 80);
+    if (pt.length < 2) throw new Error('يرجى اختيار نوع عملية الشراء.');
+    orderPatch.purchaseType = pt;
+    statusPatch.purchaseType = pt;
+  }
+  if (changes.paymentMethod !== undefined) {
+    const pm = cleanStr(changes.paymentMethod, 80);
+    if (pm.length < 2) throw new Error('يرجى اختيار طريقة الدفع.');
+    orderPatch.paymentMethod = pm;
+  }
+  if (changes.packagingPreference !== undefined) {
+    orderPatch.packagingPreference = cleanStr(changes.packagingPreference, 120);
+  }
+  if (changes.notes !== undefined) {
+    orderPatch.notes = cleanStr(changes.notes, 500);
+  }
   if (changes.status !== undefined) {
     if (!ALLOWED_STATUSES.includes(changes.status)) {
       throw new Error('حالة الطلب غير صالحة.');
@@ -413,6 +454,58 @@ export async function updateOwnerOrder(orderId, changes) {
     const note = cleanStr(changes.millNotes, 500);
     orderPatch.millNotes = note;
     statusPatch.millNotes = note;
+  }
+
+  const needsTotalsRecompute =
+    changes.items !== undefined ||
+    changes.giftWrap !== undefined ||
+    changes.purchaseType !== undefined;
+
+  if (needsTotalsRecompute) {
+    let itemsToUse;
+    let baseOrder = changes._existing || null;
+    if (changes.items !== undefined) {
+      itemsToUse = sanitizeItemsForFirestore(changes.items);
+      if (itemsToUse.length === 0) {
+        throw new Error('يجب أن يحتوي الطلب على صنف بن واحد على الأقل.');
+      }
+      orderPatch.items = itemsToUse;
+    } else if (baseOrder && Array.isArray(baseOrder.items)) {
+      itemsToUse = sanitizeItemsForFirestore(baseOrder.items);
+    } else {
+      const snap = await getDoc(doc(db, 'orders', id));
+      if (!snap.exists()) throw new Error('لم يتم العثور على الطلب.');
+      baseOrder = snap.data();
+      itemsToUse = sanitizeItemsForFirestore(baseOrder.items);
+    }
+
+    const ptVal =
+      orderPatch.purchaseType !== undefined
+        ? orderPatch.purchaseType
+        : cleanStr(baseOrder?.purchaseType || 'شراء شخصي / منزلي', 80);
+    const giftFlag =
+      changes.giftWrap !== undefined
+        ? Boolean(changes.giftWrap)
+        : Boolean(baseOrder?.giftWrap);
+    const isGift = giftFlag || ptVal.includes('هدية');
+    const subtotal = itemsToUse.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+    const itemCount = itemsToUse.reduce((s, i) => s + i.qty, 0);
+    const totalGrams = itemsToUse.reduce((s, i) => s + i.weight * i.qty, 0);
+    const discount = totalGrams >= 3000 ? Math.round(subtotal * 0.08) : 0;
+    const giftFee = isGift && subtotal > 0 && subtotal < 1000 ? 50 : 0;
+    const total = Math.max(0, subtotal - discount + giftFee);
+
+    orderPatch.giftWrap = isGift;
+    orderPatch.itemCount = itemCount;
+    orderPatch.totalGrams = totalGrams;
+    orderPatch.subtotal = subtotal;
+    orderPatch.discount = discount;
+    orderPatch.giftFee = giftFee;
+    orderPatch.total = total;
+
+    statusPatch.itemCount = itemCount;
+    statusPatch.totalGrams = totalGrams;
+    statusPatch.total = total;
   }
 
   try {

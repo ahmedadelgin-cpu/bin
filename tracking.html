@@ -150,31 +150,7 @@
           </button>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs bg-[#faf7f2] border border-stone-200 rounded-xl p-4">
-          <div class="space-y-1">
-            <p class="font-bold text-stone-500">بيانات المستلم</p>
-            <p id="res-cust-name" class="text-sm font-bold text-stone-900">—</p>
-            <p id="res-cust-phone" class="font-mono text-stone-700" dir="ltr">—</p>
-            <p id="res-cust-addr" class="text-stone-600">—</p>
-          </div>
-          <div class="space-y-1">
-            <p class="font-bold text-stone-500">الاستلام والدفع</p>
-            <p id="res-delivery" class="text-sm font-bold text-stone-900">—</p>
-            <p id="res-payment" class="text-stone-700">—</p>
-            <p id="res-source" class="text-stone-500">—</p>
-          </div>
-          <div class="space-y-1">
-            <p class="font-bold text-stone-500">الطلب والتغليف</p>
-            <p id="res-purchase-type" class="text-sm font-bold text-stone-900">—</p>
-            <p id="res-gift" class="text-stone-600">—</p>
-            <p id="res-total-weight" class="text-stone-600 font-mono">—</p>
-          </div>
-        </div>
-
-        <div id="res-cust-notes-box" class="hidden border border-stone-200 rounded-xl p-3.5 text-xs text-stone-700">
-          <span class="font-bold text-stone-900">ملاحظاتك المسجلة: </span>
-          <span id="res-cust-notes"></span>
-        </div>
+        <div id="res-details-card" class="space-y-3"></div>
 
         <div class="overflow-x-auto">
           <table class="w-full text-right border-collapse text-sm">
@@ -254,35 +230,8 @@
         </div>
 
         <div class="space-y-3">
-          <h3 class="text-sm font-bold text-stone-900 border-b border-stone-200 pb-2">3. تعديل الاستلام والعنوان والملاحظات</h3>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label for="cust-edit-delivery" class="block text-xs font-bold text-stone-700 mb-1">طريقة الاستلام</label>
-              <select id="cust-edit-delivery" class="w-full h-10 px-3 text-xs font-bold bg-white border border-stone-300 rounded-lg">
-                <option value="استلام من مطحنة أبو كيان">استلام من مطحنة أبو كيان</option>
-                <option value="توصيل للمنزل (دليفري)">توصيل للمنزل (دليفري)</option>
-              </select>
-            </div>
-            <div>
-              <label for="cust-edit-purchase-type" class="block text-xs font-bold text-stone-700 mb-1">نوع الطلب</label>
-              <select id="cust-edit-purchase-type" class="w-full h-10 px-3 text-xs font-bold bg-white border border-stone-300 rounded-lg">
-                <option value="شراء">شراء شخصي / منزلي</option>
-                <option value="طلب هدية وتغليف فاخر">طلب هدية وتغليف فاخر</option>
-              </select>
-            </div>
-          </div>
-          <div>
-            <label for="cust-edit-address" class="block text-xs font-bold text-stone-700 mb-1">تحديث العنوان (اختياري)</label>
-            <input id="cust-edit-address" type="text" placeholder="اتركه فارغاً للإبقاء على العنوان الحالي" class="w-full h-10 px-3 text-xs bg-white border border-stone-300 rounded-lg" />
-          </div>
-          <div>
-            <label for="cust-edit-notes" class="block text-xs font-bold text-stone-700 mb-1">ملاحظات للمطحنة</label>
-            <input id="cust-edit-notes" type="text" placeholder="مثال: زيادة الحبهان أو تقسيم الوزن إلى أرباع..." class="w-full h-10 px-3 text-xs bg-white border border-stone-300 rounded-lg" />
-          </div>
-          <label class="flex items-center gap-2 text-xs font-bold text-stone-700 cursor-pointer pt-1">
-            <input id="cust-edit-gift-wrap" type="checkbox" class="w-4 h-4 accent-[#593624]" />
-            <span>علبة هدايا بن أبو كيان الفاخرة (50 ج.م · مجانية للطلبات فوق 1,000 ج.م)</span>
-          </label>
+          <h3 class="text-sm font-bold text-stone-900 border-b border-stone-200 pb-2">3. بيانات العميل والعنوان والاستلام والدفع (بنفس تنسيق السلة)</h3>
+          <div id="cust-edit-picker-mount"></div>
         </div>
 
         <div class="bg-[#faf7f2] border border-stone-200 rounded-xl p-4 space-y-2 text-xs">
@@ -337,6 +286,7 @@
   <script src="catalog-data.js"></script>
   <script src="countries-data.js"></script>
   <script src="locations-data.js"></script>
+  <script src="address-picker.js"></script>
   <script src="orders-api.js"></script>
   <script src="cart-store.js"></script>
   <script>
@@ -351,6 +301,18 @@
       let lastVerifiedPhone = '';
       let draftItems = [];
       let activeCatalogCat = 'all';
+      let custPicker = null;
+
+      function ensureCustPicker() {
+        if (!custPicker && window.AbuKayanAddressPicker) {
+          custPicker = window.AbuKayanAddressPicker.mount(
+            document.getElementById('cust-edit-picker-mount'),
+            { prefix: 'custap', showStatus: false, showMillNotes: false, showCustomerIdentity: true }
+          );
+          if (custPicker) custPicker.onChange(() => calcEditTotals());
+        }
+        return custPicker;
+      }
 
       function formatDate(iso) {
         try {
@@ -406,38 +368,13 @@
           noteBox.classList.add('hidden');
         }
 
-        document.getElementById('res-cust-name').textContent = order.customerName;
-        const phoneEl = document.getElementById('res-cust-phone');
-        const cObj =
-          (order.addressDetails?.countryCode && window.abukayanFindCountryByIso
-            ? window.abukayanFindCountryByIso(order.addressDetails.countryCode)
-            : null) ||
-          (order.customerPhone && window.abukayanFindCountryByPhone
-            ? window.abukayanFindCountryByPhone(order.customerPhone)?.country
-            : null) ||
-          (order.addressDetails?.country && window.abukayanMatchCountryByName
-            ? window.abukayanMatchCountryByName(order.addressDetails.country)
-            : null);
-        if (cObj && window.abukayanFlagImgHtml) {
-          phoneEl.innerHTML = `<span class="inline-flex items-center gap-1.5" dir="ltr">${window.abukayanFlagImgHtml(cObj, 'w-4 h-3')}<span>${esc(order.customerPhone || '—')}</span></span>`;
+        const detailsCard = document.getElementById('res-details-card');
+        if (window.AbuKayanAddressPicker) {
+          detailsCard.innerHTML = window.AbuKayanAddressPicker.renderOrderDetailsHTML(order, {
+            clickablePhone: !order.statusOnly,
+          });
         } else {
-          phoneEl.textContent = order.customerPhone || '—';
-        }
-        document.getElementById('res-cust-addr').textContent = order.customerAddress || 'استلام من المطحنة';
-        document.getElementById('res-delivery').textContent = order.deliveryType || '—';
-        document.getElementById('res-payment').textContent = `الدفع: ${order.paymentMethod || 'الدفع عند الاستلام'}`;
-        document.getElementById('res-source').textContent = `المصدر: ${order.sourcePage || 'المتجر'}`;
-        document.getElementById('res-purchase-type').textContent = order.purchaseType || 'شراء';
-        document.getElementById('res-gift').textContent = order.giftWrap ? 'التغليف: علبة هدايا فاخرة' : 'التغليف: قياسي محكم';
-        const g = order.totalGrams || (order.items || []).reduce((s, i) => s + i.weight * i.qty, 0);
-        document.getElementById('res-total-weight').textContent = `الوزن الكلي: ${g >= 1000 ? (g / 1000).toFixed(2) + ' كجم' : g + ' جم'}`;
-
-        const cNotesBox = document.getElementById('res-cust-notes-box');
-        if (order.notes) {
-          document.getElementById('res-cust-notes').textContent = order.notes;
-          cNotesBox.classList.remove('hidden');
-        } else {
-          cNotesBox.classList.add('hidden');
+          detailsCard.innerHTML = `<div class="bg-[#faf7f2] border border-stone-200 rounded-xl p-4 text-xs">${esc(order.customerName)} — ${esc(order.customerPhone)} — ${esc(order.customerAddress)}</div>`;
         }
 
         const items = Array.isArray(order.items) ? order.items : [];
@@ -507,8 +444,9 @@
       function calcEditTotals() {
         const subtotal = draftItems.reduce((s, i) => s + window.abukayanCalcPrice(i.pricePerKg, i.weight) * i.qty, 0);
         const totalGrams = draftItems.reduce((s, i) => s + i.weight * i.qty, 0);
-        const purchaseType = document.getElementById('cust-edit-purchase-type').value;
-        const isGift = document.getElementById('cust-edit-gift-wrap').checked || purchaseType === 'طلب هدية وتغليف فاخر';
+        const vals = custPicker ? custPicker.getValues() : {};
+        const purchaseType = vals.purchaseType || 'شراء شخصي / منزلي';
+        const isGift = Boolean(vals.giftWrap) || String(purchaseType).includes('هدية');
         const discount = totalGrams >= 3000 ? Math.round(subtotal * 0.08) : 0;
         const giftFee = isGift && subtotal > 0 && subtotal < 1000 ? 50 : 0;
         const total = Math.max(0, subtotal - discount + giftFee);
@@ -588,11 +526,8 @@
         document.getElementById('cust-edit-error').classList.add('hidden');
         document.getElementById('cust-edit-subtitle').textContent = `رقم الطلب: ${currentOrder.id}`;
         draftItems = (currentOrder.items || []).map((i) => ({ ...i }));
-        document.getElementById('cust-edit-delivery').value = currentOrder.deliveryType || 'استلام من مطحنة أبو كيان';
-        document.getElementById('cust-edit-purchase-type').value = currentOrder.purchaseType || 'شراء';
-        document.getElementById('cust-edit-address').value = '';
-        document.getElementById('cust-edit-notes').value = currentOrder.notes || '';
-        document.getElementById('cust-edit-gift-wrap').checked = Boolean(currentOrder.giftWrap);
+        const picker = ensureCustPicker();
+        if (picker) picker.setOrder(currentOrder);
         document.getElementById('cust-edit-verify-phone').value = lastVerifiedPhone || '';
         renderEditItems();
         renderCatalogPicker();
@@ -696,9 +631,6 @@
         setTimeout(() => { btn.textContent = '+ إضافة'; }, 900);
       });
 
-      document.getElementById('cust-edit-purchase-type').addEventListener('change', calcEditTotals);
-      document.getElementById('cust-edit-gift-wrap').addEventListener('change', calcEditTotals);
-
       document.getElementById('customer-edit-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!currentOrder) return;
@@ -711,16 +643,22 @@
           errBox.classList.remove('hidden');
           return;
         }
+        const picker = ensureCustPicker();
+        if (picker) {
+          const check = picker.validate({ requireAddress: false });
+          if (!check.ok) {
+            errBox.textContent = check.error;
+            errBox.classList.remove('hidden');
+            return;
+          }
+        }
+        const vals = picker ? picker.getValues() : {};
         saveBtn.disabled = true;
         saveBtn.textContent = 'جاري حفظ التعديلات...';
         try {
           const updated = await API.customerUpdateOrder(currentOrder.id, {
             verifyPhone,
-            deliveryType: document.getElementById('cust-edit-delivery').value,
-            purchaseType: document.getElementById('cust-edit-purchase-type').value,
-            customerAddress: document.getElementById('cust-edit-address').value.trim(),
-            notes: document.getElementById('cust-edit-notes').value.trim(),
-            giftWrap: document.getElementById('cust-edit-gift-wrap').checked,
+            ...vals,
             items: draftItems,
           });
           lastVerifiedPhone = verifyPhone;

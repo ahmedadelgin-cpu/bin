@@ -177,6 +177,15 @@
           body: JSON.stringify(payload),
         }
       );
+      if (data.order) {
+        try {
+          const receipts = readLocalReceipts();
+          const next = [data.order, ...receipts.filter((r) => r.id !== data.order.id)].slice(0, 25);
+          localStorage.setItem(RECEIPTS_KEY, JSON.stringify(next));
+        } catch {
+          // ignore
+        }
+      }
       return data.order;
     },
   };

@@ -154,7 +154,7 @@ service cloud.firestore {
         && incoming().updatedAt == request.time
         && existsAfter(/databases/$(database)/documents/order_status/$(orderId));
 
-      // Owner-only operational updates (status, millNotes, items, etc.)
+      // Owner-only full order edits (customer info, address, fulfillment, items, totals, status, millNotes)
       allow update: if isOwnerAdmin()
         && isValidOrderId(orderId)
         && isValidOrder(incoming(), orderId)
@@ -162,8 +162,10 @@ service cloud.firestore {
         && incoming().createdAt == existing().createdAt
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly([
-          'status', 'millNotes', 'notes', 'deliveryType', 'customerAddress',
-          'addressDetails', 'paymentMethod', 'updatedAt'
+          'customerName', 'customerPhone', 'deliveryType', 'customerAddress',
+          'addressDetails', 'purchaseType', 'paymentMethod', 'packagingPreference',
+          'notes', 'millNotes', 'status', 'giftWrap', 'items', 'itemCount',
+          'totalGrams', 'subtotal', 'discount', 'giftFee', 'total', 'updatedAt'
         ]);
 
       allow delete: if isOwnerAdmin() && isValidOrderId(orderId);
