@@ -17,8 +17,11 @@ import {
   getDocs,
   onSnapshot,
   query,
+  where,
   orderBy,
   limit,
+  setDoc,
+  deleteDoc,
   writeBatch,
   deleteField,
   serverTimestamp,
@@ -128,6 +131,22 @@ function toAscii(str) {
   return String(str ?? '')
     .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
     .replace(/[۰-۹]/g, (d) => String(d.charCodeAt(0) - 0x06f0));
+}
+
+export function normalizePhoneDigits(phone) {
+  let digits = toAscii(phone).replace(/\D/g, '');
+  if (digits.startsWith('0020') && digits.length > 10) digits = '0' + digits.slice(4);
+  else if (digits.startsWith('20') && digits.length === 12) digits = '0' + digits.slice(2);
+  return digits;
+}
+
+export function phonesMatch(stored, provided) {
+  const a = normalizePhoneDigits(stored);
+  const b = normalizePhoneDigits(provided);
+  if (!a || !b) return false;
+  if (a === b) return true;
+  if (a.length >= 9 && b.length >= 9 && a.slice(-9) === b.slice(-9)) return true;
+  return false;
 }
 
 function serializeTimestamp(ts) {
@@ -329,6 +348,158 @@ export async function getOrderStatusFromFirestore(orderId) {
     };
   } catch (err) {
     handleFirestoreError(err, OperationType.GET, path);
+  }
+}
+
+export async function subscribeOrderStatus(orderId, onData, onError) {
+  const normalized = toAscii(orderId).trim().toUpperCase().replace(/^#/, '');
+  const fullId = normalized.startsWith('AK-') ? normalized : 'AK-' + normalized;
+  if (!/^AK-[0-9]{6}$/.test(fullId)) return () => {};
+  const { db } = await ensureFirebase();
+  const path = `order_status/${fullId}`;
+  return onSnapshot(
+    doc(db, 'order_status', fullId),
+    (snap) => {
+      if (!snap.exists()) return;
+      const d = snap.data();
+      onData({
+        orderId: d.orderId || fullId,
+        status: d.status || 'جديد في الانتظار',
+        millNotes: d.millNotes || '',
+        deliveryType: d.deliveryType || '',
+        purchaseType: d.purchaseType || '',
+        itemCount: Number(d.itemCount) || 0,
+        totalGrams: Number(d.totalGrams) || 0,
+        total: Number(d.total) || 0,
+        createdAt: serializeTimestamp(d.createdAt),
+        updatedAt: serializeTimestamp(d.updatedAt),
+      });
+    },
+    (err) => {
+      if (onError) onError(err);
+      else console.warn('Live order_status listener warning:', path, err?.message || err);
+    }
+  );
+}
+
+export async function submitCustomerEditRequest(orderId, payload = {}) {
+  const normalized = toAscii(orderId).trim().toUpperCase().replace(/^#/, '');
+  const fullId = normalized.startsWith('AK-') ? normalized : 'AK-' + normalized;
+  if (!/^AK-[0-9]{6}$/.test(fullId)) {
+    throw new Error('رقم طلب غير صالح.');
+  }
+  const verifyPhone = cleanStr(toAscii(payload.verifyPhone), 30);
+  if (normalizePhoneDigits(verifyPhone).length < 8) {
+    throw new Error('يرجى إدخال رقم هاتف صحيح لتأكيد التعديل.');
+  }
+
+  const items = sanitizeItemsForFirestore(payload.items);
+  if (items.length === 0) {
+    throw new Error('يجب أن يحتوي الطلب على صنف بن واحد على الأقل.');
+  }
+
+  const purchaseType = cleanStr(payload.purchaseType || 'شراء شخصي / منزلي', 80);
+  const isGift = Boolean(payload.giftWrap) || purchaseType.includes('هدية');
+  const subtotal = items.reduce((s, i) => s + i.unitPrice * i.qty, 0);
+  const itemCount = items.reduce((s, i) => s + i.qty, 0);
+  const totalGrams = items.reduce((s, i) => s + i.weight * i.qty, 0);
+  const discount = totalGrams >= 3000 ? Math.round(subtotal * 0.08) : 0;
+  const giftFee = isGift && subtotal > 0 && subtotal < 1000 ? 50 : 0;
+  const total = Math.max(0, subtotal - discount + giftFee);
+
+  const { auth, db } = await ensureFirebase();
+
+  // If the signed-in user happens to be the verified owner, apply directly in one step!
+  if (isOwnerUser(auth.currentUser)) {
+    const directPatch = {
+      items,
+      purchaseType,
+      giftWrap: isGift,
+      deliveryType: payload.deliveryType,
+      paymentMethod: payload.paymentMethod,
+      packagingPreference: payload.packagingPreference,
+      customerAddress: payload.customerAddress,
+      addressDetails: payload.addressDetails,
+      notes: payload.notes,
+      customerName: payload.customerName,
+      customerPhone: payload.customerPhone,
+    };
+    Object.keys(directPatch).forEach((k) => {
+      if (directPatch[k] === undefined || directPatch[k] === '') delete directPatch[k];
+    });
+    await updateOwnerOrder(fullId, directPatch);
+    return { mode: 'direct', orderId: fullId, subtotal, discount, giftFee, total, itemCount, totalGrams, items, giftWrap: isGift };
+  }
+
+  const requestId = `REQ-${Date.now()}-${Math.floor(1000 + Math.random() * 9000)}`;
+  const reqDoc = {
+    orderId: fullId,
+    verifyPhone,
+    items,
+    itemCount,
+    totalGrams,
+    subtotal,
+    discount,
+    giftFee,
+    total,
+    giftWrap: isGift,
+    status: 'pending',
+    createdAt: serverTimestamp(),
+  };
+
+  if (payload.customerName && cleanStr(payload.customerName, 120).length >= 2) {
+    reqDoc.customerName = cleanStr(payload.customerName, 120);
+  }
+  if (payload.customerPhone && cleanStr(toAscii(payload.customerPhone), 30).length >= 8) {
+    reqDoc.customerPhone = cleanStr(toAscii(payload.customerPhone), 30);
+  }
+  if (payload.deliveryType) reqDoc.deliveryType = cleanStr(payload.deliveryType, 80);
+  if (payload.customerAddress !== undefined) reqDoc.customerAddress = cleanStr(payload.customerAddress, 400);
+  const addr = sanitizeAddressDetails(payload.addressDetails);
+  if (addr) reqDoc.addressDetails = addr;
+  if (purchaseType) reqDoc.purchaseType = purchaseType;
+  if (payload.paymentMethod) reqDoc.paymentMethod = cleanStr(payload.paymentMethod, 80);
+  if (payload.packagingPreference !== undefined) reqDoc.packagingPreference = cleanStr(payload.packagingPreference, 120);
+  if (payload.notes !== undefined) reqDoc.notes = cleanStr(payload.notes, 500);
+
+  try {
+    await setDoc(doc(db, 'order_edit_requests', requestId), reqDoc);
+  } catch (err) {
+    handleFirestoreError(err, OperationType.CREATE, `order_edit_requests/${requestId}`);
+  }
+  return { mode: 'queued', requestId, orderId: fullId, subtotal, discount, giftFee, total, itemCount, totalGrams, items, giftWrap: isGift };
+}
+
+export async function subscribePendingEditRequests(onData, onError) {
+  const { auth, db } = await ensureFirebase();
+  if (!isOwnerUser(auth.currentUser)) {
+    throw new Error('غير مصرّح لك بعرض طلبات التعديل.');
+  }
+  const q = query(
+    collection(db, 'order_edit_requests'),
+    where('status', '==', 'pending'),
+    limit(50)
+  );
+  return onSnapshot(
+    q,
+    (snapshot) => {
+      const list = snapshot.docs.map((d) => ({ requestId: d.id, ...d.data() }));
+      onData(list);
+    },
+    (err) => {
+      if (onError) onError(err);
+      else console.warn('Edit requests listener error:', err);
+    }
+  );
+}
+
+export async function deleteEditRequest(requestId) {
+  const { auth, db } = await ensureFirebase();
+  if (!isOwnerUser(auth.currentUser)) return;
+  try {
+    await deleteDoc(doc(db, 'order_edit_requests', requestId));
+  } catch (err) {
+    console.warn('Could not remove edit request:', err);
   }
 }
 
@@ -677,6 +848,12 @@ export const AbuKayanFirebase = {
   subscribeAuth,
   createOrderInFirestore,
   getOrderStatusFromFirestore,
+  subscribeOrderStatus,
+  submitCustomerEditRequest,
+  subscribePendingEditRequests,
+  deleteEditRequest,
+  phonesMatch,
+  normalizePhoneDigits,
   subscribeOwnerOrders,
   fetchOwnerOrdersOnce,
   updateOwnerOrder,

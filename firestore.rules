@@ -198,5 +198,56 @@ service cloud.firestore {
 
       allow delete: if isOwnerAdmin() && isValidOrderId(orderId);
     }
+
+    // --- Collection 3: Write-Only Customer Edit Requests Queue ---
+    function isValidOrderEditRequest(data) {
+      return data.keys().hasAll([
+          'orderId', 'verifyPhone', 'items', 'itemCount', 'totalGrams',
+          'subtotal', 'discount', 'giftFee', 'total', 'status', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'orderId', 'verifyPhone', 'customerName', 'customerPhone',
+          'deliveryType', 'customerAddress', 'addressDetails', 'purchaseType',
+          'paymentMethod', 'packagingPreference', 'notes', 'giftWrap',
+          'items', 'itemCount', 'totalGrams', 'subtotal', 'discount',
+          'giftFee', 'total', 'status', 'createdAt'
+        ])
+        && isValidOrderId(data.orderId)
+        && data.verifyPhone is string && data.verifyPhone.size() >= 8 && data.verifyPhone.size() <= 30
+        && isValidOptionalString(data, 'customerName', 120)
+        && isValidOptionalString(data, 'customerPhone', 30)
+        && isValidOptionalString(data, 'deliveryType', 80)
+        && isValidOptionalString(data, 'customerAddress', 400)
+        && (!('addressDetails' in data) || isValidAddressDetails(data.addressDetails))
+        && isValidOptionalString(data, 'purchaseType', 80)
+        && isValidOptionalString(data, 'paymentMethod', 80)
+        && isValidOptionalString(data, 'packagingPreference', 120)
+        && isValidOptionalString(data, 'notes', 500)
+        && (!('giftWrap' in data) || data.giftWrap is bool)
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 40
+        && isValidOrderItem(data.items[0])
+        && data.itemCount is number && data.itemCount >= 1 && data.itemCount <= 400
+        && data.totalGrams is number && data.totalGrams >= 100 && data.totalGrams <= 400000
+        && data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 500000
+        && data.discount is number && data.discount >= 0 && data.discount <= 500000
+        && data.giftFee is number && data.giftFee >= 0 && data.giftFee <= 500
+        && data.total is number && data.total >= 0 && data.total <= 500000
+        && data.status in ['pending', 'applied', 'rejected']
+        && data.createdAt is timestamp;
+    }
+
+    match /order_edit_requests/{requestId} {
+      // Strictly owner-only read, list, update, delete (zero PII exposure)
+      allow get, list, update, delete: if isOwnerAdmin();
+
+      // Storefront customers may submit a strictly validated pending edit request for an existing order
+      allow create: if requestId is string
+        && requestId.size() >= 8 && requestId.size() <= 60
+        && requestId.matches('^[A-Za-z0-9_-]+$')
+        && isValidOrderEditRequest(incoming())
+        && incoming().status == 'pending'
+        && incoming().createdAt == request.time
+        && exists(/databases/$(database)/documents/order_status/$(incoming().orderId));
+    }
   }
 }

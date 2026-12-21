@@ -1064,6 +1064,112 @@
     };
   }
 
+  function mountPhoneVerify(container, opts = {}) {
+    if (!container) return null;
+    const p = opts.prefix || 'pv';
+    const defCountry = getCountries()[0];
+    let iso = defCountry.iso;
+
+    container.innerHTML = `
+      <div class="relative" id="${p}-wrap">
+        <div class="flex items-center justify-between mb-1.5">
+          <label for="${p}-input" class="text-xs font-bold text-stone-800">${esc(opts.label || 'تأكيد رقم الهاتف المسجل في الطلب (مصري أو دولي) *')}</label>
+          <span id="${p}-counter" class="text-[11px] font-mono text-stone-500">0/${defCountry.max || 11}</span>
+        </div>
+        <div class="flex items-stretch bg-white border-2 border-[#b67d46] rounded-xl focus-within:ring-2 focus-within:ring-[#8f5c3e] relative shadow-sm">
+          <input id="${p}-input" type="tel" required inputmode="tel" dir="ltr" placeholder="${esc(defCountry.placeholder || '01012345678')}" class="flex-1 h-11 px-3.5 text-sm font-mono text-left bg-transparent rounded-r-xl focus:outline-none min-w-0" />
+          <button id="${p}-btn" type="button" dir="ltr" aria-haspopup="listbox" aria-expanded="false" class="h-11 px-3 bg-stone-50 hover:bg-stone-100 border-r border-stone-200 rounded-l-xl inline-flex items-center gap-1.5 text-xs font-bold text-stone-800 shrink-0 transition-colors">
+            <span id="${p}-flag" class="inline-flex items-center">${getFlagHtml(defCountry, 'w-5 h-3.5')}</span>
+            <span id="${p}-code" class="font-mono">${esc(defCountry.code)}</span>
+            <span class="text-[9px] text-stone-400">▼</span>
+          </button>
+        </div>
+        <div id="${p}-dd" class="hidden absolute left-0 right-0 bottom-[calc(100%+4px)] z-50 bg-white border border-stone-200 rounded-2xl shadow-2xl overflow-hidden">
+          <div class="p-2 border-b border-stone-100 bg-stone-50">
+            <input id="${p}-search" type="search" placeholder="ابحث باسم الدولة أو الكود (+966)..." class="w-full h-9 px-3 text-xs bg-white border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]" />
+          </div>
+          <div id="${p}-list" class="max-h-56 overflow-y-auto divide-y divide-stone-50"></div>
+        </div>
+        <div class="flex items-center justify-between text-[10px] text-stone-500 mt-1.5 px-0.5 gap-2">
+          <span id="${p}-label" class="inline-flex items-center gap-1.5 font-bold text-stone-700 truncate">${getFlagHtml(defCountry, 'w-4 h-3')}<span>${esc(defCountry.short)} (${esc(defCountry.code)})</span></span>
+          <span class="shrink-0">يدعم الإدخال التلقائي (+966، +1، 010)</span>
+        </div>
+        ${opts.hint !== false ? `<p class="text-[11px] text-[#593624] mt-1.5">لحماية طلبك، اختر الدولة وأدخل نفس رقم الهاتف المسجل عند إنشاء الطلب لاعتماد التعديل.</p>` : ''}
+      </div>
+    `;
+
+    const $ = (id) => container.querySelector(`#${p}-${id}`);
+
+    function syncUI() {
+      const c = findCountryByIso(iso);
+      $('flag').innerHTML = getFlagHtml(c, 'w-5 h-3.5');
+      $('code').textContent = c.code;
+      $('label').innerHTML = `${getFlagHtml(c, 'w-4 h-3')}<span>${esc(c.short)} (${esc(c.code)})</span>`;
+      $('input').placeholder = c.placeholder || '123456789';
+      updateCounter();
+    }
+
+    function updateCounter() {
+      const c = findCountryByIso(iso);
+      const digits = toAscii($('input').value).replace(/\D/g, '');
+      $('counter').textContent = `${digits.length}/${c.max || 12}`;
+    }
+
+    $('btn').addEventListener('click', () => {
+      const dd = $('dd');
+      const opening = dd.classList.contains('hidden');
+      dd.classList.toggle('hidden', !opening);
+      if (opening) {
+        $('search').value = '';
+        $('list').innerHTML = renderCountryOptions('', iso, 'pv');
+        setTimeout(() => $('search').focus(), 20);
+      }
+    });
+    $('search').addEventListener('input', (e) => {
+      $('list').innerHTML = renderCountryOptions(e.target.value, iso, 'pv');
+    });
+    $('list').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-ap-pick-country]');
+      if (!btn) return;
+      iso = btn.dataset.apPickCountry;
+      syncUI();
+      $('dd').classList.add('hidden');
+    });
+    $('input').addEventListener('input', () => {
+      const raw = toAscii($('input').value);
+      if (raw.trim().startsWith('+')) {
+        const hit = findCountryByPhone(raw);
+        if (hit && hit.country && hit.country.iso !== iso) {
+          iso = hit.country.iso;
+          syncUI();
+        }
+      }
+      updateCounter();
+    });
+    document.addEventListener('click', (e) => {
+      if (!container.contains(e.target)) $('dd').classList.add('hidden');
+    });
+
+    return {
+      setPhone(val) {
+        const s = String(val || '');
+        const hit = findCountryByPhone(s);
+        if (hit && hit.country) iso = hit.country.iso;
+        $('input').value = s.includes('محمي') ? '' : s;
+        syncUI();
+      },
+      getPhone() {
+        let val = toAscii($('input').value).trim();
+        const c = findCountryByIso(iso);
+        const digits = val.replace(/\D/g, '');
+        if (val && !val.startsWith('+') && c.iso !== 'EG' && digits.length >= 6) {
+          val = `${c.code}${digits}`;
+        }
+        return val;
+      },
+    };
+  }
+
   window.AbuKayanAddressPicker = {
     ICONS,
     STATUSES,
@@ -1074,5 +1180,6 @@
     resolveOrderCountry,
     renderOrderDetailsHTML,
     mount,
+    mountPhoneVerify,
   };
 })();

@@ -241,49 +241,52 @@
       </div>
     </section>
 
-    <!-- Search & Filter Bar -->
-    <section class="no-print bg-white border border-stone-200 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between shadow-sm">
-      <div class="flex flex-wrap sm:flex-nowrap gap-2.5 shrink-0">
-        <select id="mill-status-filter" class="h-11 px-3.5 text-xs font-bold bg-[#faf7f2] border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]">
-          <option value="all">كل مراحل التحميص والطحن</option>
-          <option value="جديد في الانتظار">جديد في الانتظار</option>
-          <option value="جاري التحميص والطحن">جاري التحميص والطحن</option>
-          <option value="جاري التعبئة والتغليف">جاري التعبئة والتغليف</option>
-          <option value="جاهز للتسليم">جاهز للتسليم</option>
-          <option value="تم التسليم">تم التسليم</option>
-        </select>
+    <!-- Unified Orders Table Card (Matches User Screenshot Layout) -->
+    <section class="bg-white border border-stone-200 rounded-3xl shadow-sm overflow-hidden">
+      <!-- Search & Filter Bar Header -->
+      <div class="no-print p-4 sm:p-5 border-b border-stone-200 flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between">
+        <div class="flex flex-wrap sm:flex-nowrap gap-2.5 shrink-0">
+          <select id="mill-status-filter" class="h-11 px-3.5 text-xs font-bold bg-white border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]">
+            <option value="all">كل مراحل التحميص والطحن</option>
+            <option value="جديد في الانتظار">جديد في الانتظار</option>
+            <option value="جاري التحميص والطحن">جاري التحميص والطحن</option>
+            <option value="جاري التعبئة والتغليف">جاري التعبئة والتغليف</option>
+            <option value="جاهز للتسليم">جاهز للتسليم</option>
+            <option value="تم التسليم">تم التسليم</option>
+          </select>
 
-        <select id="mill-type-filter" class="h-11 px-3.5 text-xs font-bold bg-[#faf7f2] border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]">
-          <option value="all">كل أنواع عمليات الشراء</option>
-          <option value="شراء شخصي / منزلي">شراء شخصي / منزلي</option>
-          <option value="طلب هدية وتغليف فاخر">طلب هدية وتغليف فاخر</option>
-          <option value="طلب جملة للمقاهي">طلب جملة للمقاهي</option>
-        </select>
+          <select id="mill-type-filter" class="h-11 px-3.5 text-xs font-bold bg-white border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]">
+            <option value="all">كل أنواع عمليات الشراء</option>
+            <option value="شراء شخصي / منزلي">شراء شخصي / منزلي</option>
+            <option value="طلب هدية وتغليف فاخر">طلب هدية وتغليف فاخر</option>
+            <option value="طلب جملة للمقاهي">طلب جملة للمقاهي</option>
+          </select>
+        </div>
+
+        <div class="flex gap-2 flex-1 lg:max-w-md">
+          <input id="mill-search" type="search" placeholder="ابحث برقم الطلب، العميل، الهاتف، أو صنف البن..." class="flex-1 h-11 px-4 text-xs sm:text-sm bg-white border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]" />
+          <button id="search-btn" type="button" class="h-11 px-5 bg-[#1c120c] hover:bg-[#3d2417] text-[#f6ede3] font-bold text-xs rounded-xl whitespace-nowrap shrink-0">
+            بحث
+          </button>
+        </div>
       </div>
 
-      <div class="flex gap-2 flex-1">
-        <input id="mill-search" type="search" placeholder="ابحث برقم الطلب، العميل، الهاتف، أو صنف البن..." class="flex-1 h-11 px-4 text-xs sm:text-sm bg-[#faf7f2] border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]" />
-        <button id="search-btn" type="button" class="h-11 px-6 bg-[#1c120c] hover:bg-[#3d2417] text-[#f6ede3] font-bold text-xs rounded-xl whitespace-nowrap shrink-0">
-          بحث
-        </button>
+      <!-- Subtle Utility Strip -->
+      <div class="no-print px-4 sm:px-5 py-2.5 bg-[#faf7f2]/70 border-b border-stone-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span id="results-count" class="text-stone-500 font-medium">عرض 0 طلب</span>
+        <div class="flex items-center gap-2">
+          <button id="seed-btn" type="button" class="px-3 py-1 bg-[#f6ede3] hover:bg-[#ead8c3] text-[#28170f] border border-[#d8b590] font-bold rounded-lg transition-colors">
+            تحميل بيانات تجريبية
+          </button>
+          <button id="clear-all-btn" type="button" class="px-3 py-1 bg-rose-50 hover:bg-rose-700 hover:text-white text-rose-700 border border-rose-200 font-bold rounded-lg transition-colors">
+            مسح السجل بالكامل
+          </button>
+        </div>
       </div>
+
+      <!-- Orders Table Container -->
+      <div id="orders-container"></div>
     </section>
-
-    <!-- Utility Bar (Subtle) -->
-    <div class="no-print flex flex-wrap items-center justify-between gap-2 text-xs px-1">
-      <span id="results-count" class="text-stone-500 font-medium">عرض 0 طلب</span>
-      <div class="flex items-center gap-2">
-        <button id="seed-btn" type="button" class="px-3 py-1.5 bg-[#f6ede3] hover:bg-[#ead8c3] text-[#28170f] border border-[#d8b590] font-bold rounded-lg transition-colors">
-          تحميل بيانات تجريبية
-        </button>
-        <button id="clear-all-btn" type="button" class="px-3 py-1.5 bg-rose-50 hover:bg-rose-700 hover:text-white text-rose-700 border border-rose-200 font-bold rounded-lg transition-colors">
-          مسح السجل بالكامل
-        </button>
-      </div>
-    </div>
-
-    <!-- Orders List -->
-    <section id="orders-container" class="space-y-4"></section>
   </main>
 
   <!-- Confirm Modal -->
@@ -295,6 +298,23 @@
         <button id="confirm-cancel" type="button" class="px-5 py-2.5 text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-xl">تراجع</button>
         <button id="confirm-ok" type="button" class="px-5 py-2.5 text-xs font-bold bg-rose-700 hover:bg-rose-800 text-white rounded-xl">نعم، تأكيد</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Full Order Details Modal (Opened by "التفاصيل" Button) -->
+  <div id="mill-details-modal" role="dialog" aria-modal="true" aria-labelledby="mill-details-title" class="no-print hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto flex items-start justify-center">
+    <div class="bg-white border border-stone-200 rounded-2xl max-w-4xl w-full my-4 overflow-hidden shadow-2xl">
+      <div class="px-5 sm:px-6 py-4 bg-[#1c120c] text-[#f6ede3] flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 id="mill-details-title" class="font-display text-base sm:text-lg font-bold">تفاصيل أمر التشغيل والعميل</h2>
+          <p id="mill-details-subtitle" class="font-mono text-xs text-[#d8b590] mt-0.5">AK-000000</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="mill-details-edit-btn" type="button" class="px-3.5 py-2 text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg transition-colors">تعديل الطلب</button>
+          <button id="mill-details-close-btn" type="button" class="px-3.5 py-2 text-xs font-bold bg-white/10 hover:bg-white/20 text-white rounded-lg transition-colors">إغلاق</button>
+        </div>
+      </div>
+      <div id="mill-details-body" class="p-5 sm:p-6 space-y-5"></div>
     </div>
   </div>
 
@@ -400,6 +420,9 @@
 
     let orders = [];
     let unsubscribeOrders = null;
+    let unsubscribeEditReqs = null;
+    let pendingEditRequests = [];
+    const processingReqIds = new Set();
     let initialLoadDone = false;
     let knownOrderIds = new Set();
     let newestOrderId = null;
@@ -581,6 +604,50 @@
       return o.customerAddress ? `<p><strong>العنوان:</strong> ${esc(o.customerAddress)}</p>` : '';
     }
 
+    function statusSelectClass(status) {
+      if (status === 'تم التسليم') return 'bg-emerald-50 text-emerald-800 border-emerald-200';
+      if (status === 'جاهز للتسليم') return 'bg-sky-50 text-sky-800 border-sky-200';
+      if (status === 'جاري التعبئة والتغليف') return 'bg-amber-50 text-amber-900 border-amber-200';
+      if (status === 'جاري التحميص والطحن') return 'bg-[#f6ede3] text-[#593624] border-[#d8b590]';
+      return 'bg-slate-50 text-slate-800 border-slate-200';
+    }
+
+    function formatCompactDate(iso) {
+      try {
+        const d = new Date(iso);
+        const datePart = d.toLocaleDateString('ar-EG', { year: 'numeric', month: '2-digit', day: '2-digit' });
+        const timePart = d.toLocaleTimeString('ar-EG', { hour: '2-digit', minute: '2-digit' });
+        return `${datePart} · ${timePart}`;
+      } catch {
+        return String(iso || '');
+      }
+    }
+
+    function buildShortAddress(o) {
+      const d = o.addressDetails;
+      if (d && typeof d === 'object') {
+        const parts = [d.city, d.center, d.street].filter(Boolean);
+        if (parts.length) return parts.join(' - ');
+        if (d.governorate) return d.governorate;
+      }
+      if (o.customerAddress) return String(o.customerAddress).replace(/^مصر\s*—\s*/i, '').trim();
+      return o.deliveryType || '—';
+    }
+
+    function buildCoffeeSummary(o) {
+      const items = Array.isArray(o.items) ? o.items : [];
+      const titleLine = items.length
+        ? items.map((i) => `${i.name} (${Number(i.qty) || 1}x)`).join('، ')
+        : '—';
+      const totalBags = items.reduce((s, i) => s + (Number(i.qty) || 1), 0);
+      const totalGrams = Number(o.totalGrams) || items.reduce((s, i) => s + (Number(i.weight) || 250) * (Number(i.qty) || 1), 0);
+      const weightText = totalGrams >= 1000 ? `${(totalGrams / 1000).toFixed(totalGrams % 1000 === 0 ? 0 : 2)} كجم` : `${totalGrams} جم`;
+      const roasts = [...new Set(items.map((i) => i.roast).filter(Boolean))];
+      const roastText = roasts.length ? `تحميص ${roasts.join(' / ')}` : '';
+      const meta = [`${totalBags} عبوة`, weightText, roastText].filter(Boolean).join(' · ');
+      return { titleLine, meta };
+    }
+
     function render() {
       updateKPIs();
       const container = document.getElementById('orders-container');
@@ -606,7 +673,7 @@
 
       if (orders.length === 0) {
         container.innerHTML = `
-          <div class="bg-white border border-dashed border-stone-300 rounded-3xl p-12 text-center space-y-3">
+          <div class="p-12 text-center space-y-3">
             <h3 class="font-display text-lg font-bold text-stone-900">سجل مطحنة أبو كيان فارغ حالياً</h3>
             <p class="text-sm text-stone-500">عند إتمام أي طلب من المتجر سيصل إلى هنا مباشرة في الوقت الفعلي عبر Firebase.</p>
             <div class="flex flex-wrap justify-center gap-3 pt-2">
@@ -619,106 +686,254 @@
       }
 
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="bg-white border border-stone-200 rounded-2xl p-10 text-center text-sm text-stone-600">لا توجد طلبات مطابقة للبحث أو الفلتر المحدد.</div>`;
+        container.innerHTML = `<div class="p-10 text-center text-sm text-stone-600">لا توجد طلبات مطابقة للبحث أو الفلتر المحدد.</div>`;
         return;
       }
 
-      container.innerHTML = filtered
-        .map(
-          (o) => `
-          <article id="order-card-${esc(o.id)}" class="bg-white border border-stone-200 rounded-3xl p-5 sm:p-6 space-y-4 shadow-sm transition-all">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 pb-4">
-              <div class="flex flex-wrap items-center gap-2.5">
-                <span class="font-mono text-sm font-bold bg-[#1c120c] text-[#f6ede3] px-3 py-1 rounded-lg">${esc(o.id)}</span>
-                <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${statusBadgeClass(o.status)}">${esc(o.status)}</span>
-                <span class="text-xs text-stone-500">${formatDate(o.createdAt)}</span>
-                <span class="text-xs font-bold text-[#8f5c3e]">${esc(o.purchaseType === 'شراء' ? 'شراء شخصي / منزلي' : (o.purchaseType || 'شراء شخصي / منزلي'))}</span>
-              </div>
-              <div class="no-print flex flex-wrap items-center gap-2">
-                <select data-status-id="${esc(o.id)}" class="h-9 px-3 text-xs font-bold bg-[#faf7f2] border border-[#b67d46] rounded-lg focus:outline-none">
+      const rowsHtml = filtered
+        .map((o) => {
+          const { titleLine, meta } = buildCoffeeSummary(o);
+          const shortAddr = buildShortAddress(o);
+          const ptLabel = o.purchaseType === 'شراء' ? 'شراء' : (o.purchaseType || 'شراء شخصي / منزلي');
+          const flagHtml = renderFlagForOrder(o);
+          return `
+            <tr id="order-card-${esc(o.id)}" class="hover:bg-[#faf7f2]/70 transition-colors align-middle">
+              <!-- 1. Order ID & Source -->
+              <td class="px-4 py-4 whitespace-nowrap text-right">
+                <p class="font-mono text-xs sm:text-[13px] font-bold text-stone-900 tracking-tight">${esc(o.id)}</p>
+                <p class="text-[11px] text-stone-500 mt-0.5">${esc(o.sourcePage || 'المتجر')}</p>
+                <p class="text-[10px] text-stone-400 mt-0.5 tabular-nums">${esc(formatCompactDate(o.createdAt))}</p>
+              </td>
+
+              <!-- 2. Customer -->
+              <td class="px-4 py-4 text-right min-w-[160px] max-w-[200px]">
+                <p class="text-xs sm:text-[13px] font-bold text-stone-900 truncate">${esc(o.customerName || '—')}</p>
+                <p class="mt-0.5 flex items-center gap-1.5" dir="ltr">
+                  ${flagHtml}
+                  <a href="tel:${esc(o.customerPhone)}" class="font-mono text-[11px] font-semibold text-stone-700 hover:text-[#593624] hover:underline truncate">${esc(o.customerPhone || '—')}</a>
+                </p>
+                <p class="text-[10px] text-stone-400 mt-0.5 truncate" title="${esc(o.customerAddress || shortAddr)}">${esc(shortAddr)}</p>
+              </td>
+
+              <!-- 3. Purchase Type & Payment -->
+              <td class="px-4 py-4 text-right min-w-[130px]">
+                <p class="text-xs font-bold text-stone-900">${esc(ptLabel)}</p>
+                <p class="text-[11px] text-stone-500 mt-0.5">${esc(o.paymentMethod || 'الدفع عند الاستلام')}</p>
+              </td>
+
+              <!-- 4. Coffee Items & Specs -->
+              <td class="px-4 py-4 text-right min-w-[220px] max-w-[290px]">
+                <p class="text-xs font-bold text-stone-900 truncate" title="${esc(titleLine)}">${esc(titleLine)}</p>
+                <p class="text-[11px] text-stone-500 mt-0.5 truncate" title="${esc(meta)}">${esc(meta)}</p>
+              </td>
+
+              <!-- 5. Total -->
+              <td class="px-4 py-4 whitespace-nowrap text-right">
+                <span class="font-mono text-sm font-extrabold text-stone-900 tabular-nums">${fmtMoney(o.total)}</span>
+              </td>
+
+              <!-- 6. Roasting Stage Select -->
+              <td class="px-4 py-4 whitespace-nowrap text-center">
+                <select data-status-id="${esc(o.id)}" class="h-9 px-3 text-xs font-bold rounded-xl border focus:outline-none focus:ring-2 focus:ring-[#8f5c3e] cursor-pointer ${statusSelectClass(o.status)}">
                   ${STATUSES.map((st) => `<option value="${esc(st)}" ${o.status === st ? 'selected' : ''}>${esc(st)}</option>`).join('')}
                 </select>
-                <button type="button" data-edit-id="${esc(o.id)}" class="h-9 px-3 text-xs font-bold bg-[#f6ede3] hover:bg-[#ead8c3] text-[#28170f] border border-[#d8b590] rounded-lg inline-flex items-center gap-1.5 transition-colors whitespace-nowrap">
-                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                  <span>تعديل الطلب</span>
-                </button>
-                <button type="button" data-del-id="${esc(o.id)}" class="h-9 px-3 text-xs font-bold bg-rose-50 hover:bg-rose-700 hover:text-white text-rose-700 border border-rose-200 rounded-lg inline-flex items-center gap-1.5 transition-colors whitespace-nowrap">
-                  <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                  <span>مسح الطلب</span>
-                </button>
-              </div>
-            </div>
+              </td>
 
-            <!-- Unified Cart-Matching Customer, Address & Fulfillment Details -->
-            <div>
-              ${window.AbuKayanAddressPicker
-                ? window.AbuKayanAddressPicker.renderOrderDetailsHTML(o, { clickablePhone: true })
-                : `<div class="bg-[#faf7f2] border border-stone-200 rounded-2xl p-4 text-xs">${esc(o.customerName)} — ${esc(o.customerPhone)} — ${esc(o.customerAddress)}</div>`}
-            </div>
-
-            <!-- Order Items Table -->
-            <div class="bg-white border border-stone-200/80 rounded-2xl p-4 space-y-3">
-              <div class="overflow-x-auto">
-                <table class="w-full text-right text-xs border-collapse">
-                  <thead>
-                    <tr class="border-b border-stone-200 text-stone-500 font-bold">
-                      <th class="py-2">صنف البن</th>
-                      <th class="py-2">التحميص</th>
-                      <th class="py-2">الوزن</th>
-                      <th class="py-2">الطحن</th>
-                      <th class="py-2 text-center">الكمية</th>
-                      <th class="py-2 text-left">الإجمالي</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-stone-100">
-                    ${(o.items || [])
-                      .map(
-                        (i) => `
-                      <tr>
-                        <td class="py-2.5 font-bold text-stone-900">
-                          <div class="flex items-center gap-2">
-                            ${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.name)}" class="w-9 h-9 rounded-lg object-cover border border-stone-200 shrink-0" />` : ''}
-                            <span>${esc(i.name)}</span>
-                          </div>
-                        </td>
-                        <td class="py-2.5">${esc(i.roast)}</td>
-                        <td class="py-2.5">${fmtWeight(i.weight)}</td>
-                        <td class="py-2.5">${esc(i.grind)}</td>
-                        <td class="py-2.5 text-center font-mono font-bold">${Number(i.qty) || 1}</td>
-                        <td class="py-2.5 text-left font-mono font-bold">${fmtMoney((Number(i.unitPrice) || 0) * (Number(i.qty) || 1))}</td>
-                      </tr>`
-                      )
-                      .join('')}
-                  </tbody>
-                </table>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100 text-[11px] text-stone-500">
-                <div class="flex flex-wrap items-center gap-3">
-                  <span>المجموع الفرعي: <strong class="font-mono text-stone-800">${fmtMoney(o.subtotal || o.total)}</strong></span>
-                  ${Number(o.discount) > 0 ? `<span class="text-emerald-700 font-bold">خصم الجملة: <span class="font-mono">-${fmtMoney(o.discount)}</span></span>` : ''}
-                  ${o.giftWrap ? `<span>تغليف الهدايا: <strong class="font-mono text-stone-800">${Number(o.giftFee) > 0 ? fmtMoney(o.giftFee) : 'مجاني'}</strong></span>` : ''}
+              <!-- 7. Actions (Details / Edit / Delete) -->
+              <td class="no-print px-4 py-4 whitespace-nowrap text-center">
+                <div class="inline-flex items-center gap-1.5">
+                  <button type="button" data-details-id="${esc(o.id)}" class="h-8 px-3 text-[11px] font-bold bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 rounded-lg transition-colors">التفاصيل</button>
+                  <button type="button" data-edit-id="${esc(o.id)}" class="h-8 px-3 text-[11px] font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg transition-colors">تعديل</button>
+                  <button type="button" data-del-id="${esc(o.id)}" class="h-8 px-3 text-[11px] font-bold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 rounded-lg transition-colors">حذف</button>
                 </div>
-                <span class="font-mono text-sm font-extrabold text-[#593624] tabular-nums">الإجمالي: ${fmtMoney(o.total)}</span>
-              </div>
+              </td>
+            </tr>`;
+        })
+        .join('');
 
-              <div class="no-print flex flex-col sm:flex-row gap-2 items-stretch sm:items-center pt-2 border-t border-stone-100">
-                <input type="text" data-note-input="${esc(o.id)}" value="${esc(o.millNotes || '')}" placeholder="اكتب تحديثاً أو ملاحظة من المطحنة تظهر مباشرة للعميل في صفحة المتابعة..." class="flex-1 h-10 px-3 text-xs bg-[#faf7f2] border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]" />
-                <button type="button" data-save-note="${esc(o.id)}" class="h-10 px-4 bg-[#1c120c] hover:bg-[#3d2417] text-[#f6ede3] font-bold text-xs rounded-xl whitespace-nowrap">حفظ الملاحظة</button>
+      container.innerHTML = `
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[1040px] border-collapse text-right">
+            <thead>
+              <tr class="border-b border-stone-200 bg-[#faf7f2]/50 text-[11px] font-bold text-stone-500">
+                <th class="px-4 py-3.5 whitespace-nowrap">رقم الطلب والمصدر</th>
+                <th class="px-4 py-3.5 whitespace-nowrap">العميل</th>
+                <th class="px-4 py-3.5 whitespace-nowrap">نوع الشراء والدفع</th>
+                <th class="px-4 py-3.5 whitespace-nowrap">أصناف البن والمواصفات</th>
+                <th class="px-4 py-3.5 whitespace-nowrap">الإجمالي</th>
+                <th class="px-4 py-3.5 text-center whitespace-nowrap">مرحلة التحميص</th>
+                <th class="no-print px-4 py-3.5 text-center whitespace-nowrap">أمر التشغيل والإجراءات</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-100 bg-white">
+              ${rowsHtml}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    function openMillDetailsModal(order) {
+      if (!order) return;
+      document.getElementById('mill-details-subtitle').textContent = `رقم الطلب: ${order.id} · ${formatDate(order.createdAt)}`;
+      const editBtn = document.getElementById('mill-details-edit-btn');
+      editBtn.onclick = () => {
+        closeMillDetailsModal();
+        openMillEditModal(order);
+      };
+
+      const detailsHtml = window.AbuKayanAddressPicker
+        ? window.AbuKayanAddressPicker.renderOrderDetailsHTML(order, { clickablePhone: true })
+        : `<div class="bg-[#faf7f2] border border-stone-200 rounded-2xl p-4 text-xs">${esc(order.customerName)} — ${esc(order.customerPhone)} — ${esc(order.customerAddress)}</div>`;
+
+      const itemsRows = (order.items || [])
+        .map(
+          (i) => `
+          <tr>
+            <td class="py-2.5 font-bold text-stone-900">
+              <div class="flex items-center gap-2">
+                ${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.name)}" class="w-9 h-9 rounded-lg object-cover border border-stone-200 shrink-0" />` : ''}
+                <span>${esc(i.name)}</span>
               </div>
-            </div>
-          </article>`
+            </td>
+            <td class="py-2.5">${esc(i.roast)}</td>
+            <td class="py-2.5">${fmtWeight(i.weight)}</td>
+            <td class="py-2.5">${esc(i.grind)}</td>
+            <td class="py-2.5 text-center font-mono font-bold">${Number(i.qty) || 1}</td>
+            <td class="py-2.5 text-left font-mono font-bold">${fmtMoney((Number(i.unitPrice) || 0) * (Number(i.qty) || 1))}</td>
+          </tr>`
         )
         .join('');
+
+      document.getElementById('mill-details-body').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold px-3 py-1 rounded-lg border ${statusBadgeClass(order.status)}">${esc(order.status)}</span>
+            <span class="text-xs font-bold text-[#8f5c3e]">${esc(order.purchaseType === 'شراء' ? 'شراء شخصي / منزلي' : (order.purchaseType || 'شراء شخصي / منزلي'))}</span>
+          </div>
+          <span class="font-mono text-base font-extrabold text-[#593624] tabular-nums">${fmtMoney(order.total)}</span>
+        </div>
+
+        ${detailsHtml}
+
+        <div class="border border-stone-200 rounded-2xl p-4 space-y-3">
+          <h4 class="text-xs font-extrabold text-stone-800">تفاصيل أصناف البن والمواصفات</h4>
+          <div class="overflow-x-auto">
+            <table class="w-full text-right text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-stone-200 text-stone-500 font-bold">
+                  <th class="py-2">صنف البن</th>
+                  <th class="py-2">التحميص</th>
+                  <th class="py-2">الوزن</th>
+                  <th class="py-2">الطحن</th>
+                  <th class="py-2 text-center">الكمية</th>
+                  <th class="py-2 text-left">الإجمالي</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-stone-100">${itemsRows}</tbody>
+            </table>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-stone-100 text-[11px] text-stone-500">
+            <div class="flex flex-wrap items-center gap-3">
+              <span>المجموع الفرعي: <strong class="font-mono text-stone-800">${fmtMoney(order.subtotal || order.total)}</strong></span>
+              ${Number(order.discount) > 0 ? `<span class="text-emerald-700 font-bold">خصم الجملة: <span class="font-mono">-${fmtMoney(order.discount)}</span></span>` : ''}
+              ${order.giftWrap ? `<span>تغليف الهدايا: <strong class="font-mono text-stone-800">${Number(order.giftFee) > 0 ? fmtMoney(order.giftFee) : 'مجاني'}</strong></span>` : ''}
+            </div>
+            <span class="font-mono text-sm font-extrabold text-[#593624] tabular-nums">الإجمالي: ${fmtMoney(order.total)}</span>
+          </div>
+        </div>
+
+        <div class="bg-[#faf7f2] border border-[#d8b590] rounded-2xl p-4 space-y-2">
+          <label for="mill-details-note-input" class="block text-xs font-bold text-[#593624]">ملاحظة إدارة المطحنة (تظهر مباشرة للعميل في صفحة المتابعة)</label>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="mill-details-note-input" type="text" value="${esc(order.millNotes || '')}" placeholder="اكتب تحديثاً أو ملاحظة للعميل..." class="flex-1 h-10 px-3 text-xs bg-white border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]" />
+            <button id="mill-details-save-note" type="button" class="h-10 px-4 bg-[#1c120c] hover:bg-[#3d2417] text-[#f6ede3] font-bold text-xs rounded-xl whitespace-nowrap">حفظ الملاحظة</button>
+          </div>
+        </div>
+      `;
+
+      const saveNoteBtn = document.getElementById('mill-details-save-note');
+      saveNoteBtn.onclick = async () => {
+        const val = document.getElementById('mill-details-note-input').value.trim();
+        try {
+          await AbuKayanFirebase.updateOwnerOrder(order.id, { millNotes: val });
+          order.millNotes = val;
+          showToast(`تم إرسال ملاحظة المطحنة للطلب ${order.id} ✓`);
+        } catch (err) {
+          showToast(err.message || 'تعذر حفظ الملاحظة', true);
+        }
+      };
+
+      document.getElementById('mill-details-modal').classList.remove('hidden');
     }
+
+    function closeMillDetailsModal() {
+      document.getElementById('mill-details-modal').classList.add('hidden');
+    }
+
+    document.getElementById('mill-details-close-btn').addEventListener('click', closeMillDetailsModal);
+    document.getElementById('mill-details-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'mill-details-modal') closeMillDetailsModal();
+    });
 
     function stopOrdersListener() {
       if (typeof unsubscribeOrders === 'function') {
         unsubscribeOrders();
         unsubscribeOrders = null;
       }
+      if (typeof unsubscribeEditReqs === 'function') {
+        unsubscribeEditReqs();
+        unsubscribeEditReqs = null;
+      }
+      pendingEditRequests = [];
+      processingReqIds.clear();
       initialLoadDone = false;
       knownOrderIds = new Set();
+    }
+
+    async function processPendingEditRequests() {
+      if (!initialLoadDone || !pendingEditRequests.length) return;
+      const snapshot = [...pendingEditRequests];
+      for (const req of snapshot) {
+        const reqId = req.requestId;
+        if (!reqId || processingReqIds.has(reqId)) continue;
+        processingReqIds.add(reqId);
+        try {
+          const order = orders.find((o) => String(o.id || '').toUpperCase() === String(req.orderId || '').toUpperCase());
+          if (!order) {
+            await AbuKayanFirebase.deleteEditRequest(reqId);
+            continue;
+          }
+          const editable = order.status === 'جديد في الانتظار' || order.status === 'جاري التحميص والطحن';
+          const phoneOk = AbuKayanFirebase.phonesMatch(order.customerPhone, req.verifyPhone);
+          if (!editable || !phoneOk) {
+            await AbuKayanFirebase.deleteEditRequest(reqId);
+            showToast(`تم رفض طلب تعديل للطلب ${req.orderId} (${!phoneOk ? 'رقم الهاتف غير مطابق' : 'الطلب دخل مرحلة التعبئة'})`, true);
+            continue;
+          }
+          const patch = {
+            items: req.items,
+            purchaseType: req.purchaseType || order.purchaseType,
+            giftWrap: req.giftWrap !== undefined ? Boolean(req.giftWrap) : Boolean(order.giftWrap),
+            _existing: order,
+          };
+          if (req.customerName && String(req.customerName).trim().length >= 2) patch.customerName = req.customerName;
+          if (req.customerPhone && String(req.customerPhone).trim().length >= 8) patch.customerPhone = req.customerPhone;
+          if (req.deliveryType) patch.deliveryType = req.deliveryType;
+          if (req.customerAddress !== undefined) patch.customerAddress = req.customerAddress;
+          if (req.addressDetails && typeof req.addressDetails === 'object') patch.addressDetails = req.addressDetails;
+          if (req.paymentMethod) patch.paymentMethod = req.paymentMethod;
+          if (req.packagingPreference !== undefined) patch.packagingPreference = req.packagingPreference;
+          if (req.notes !== undefined) patch.notes = req.notes;
+
+          await AbuKayanFirebase.updateOwnerOrder(order.id, patch);
+          await AbuKayanFirebase.deleteEditRequest(reqId);
+          showToast(`تم تطبيق تعديل العميل تلقائياً على الطلب ${order.id} ✓`);
+        } catch (err) {
+          console.warn('Auto-apply customer edit warning:', err?.message || err);
+        } finally {
+          processingReqIds.delete(reqId);
+        }
+      }
     }
 
     async function startOrdersListener() {
@@ -739,11 +954,23 @@
             initialLoadDone = true;
             orders = liveOrders;
             render();
+            processPendingEditRequests();
           },
           () => {
             showToast('تعذر تحميل الطلبات من Firebase. تأكد من صلاحيات الحساب.', true);
           }
         );
+        if (typeof AbuKayanFirebase.subscribePendingEditRequests === 'function') {
+          unsubscribeEditReqs = await AbuKayanFirebase.subscribePendingEditRequests(
+            (reqs) => {
+              pendingEditRequests = Array.isArray(reqs) ? reqs : [];
+              processPendingEditRequests();
+            },
+            () => {
+              // silent retry handled by Firestore SDK
+            }
+          );
+        }
       } catch (err) {
         showToast(err.message || 'تعذر الاتصال بـ Firebase', true);
       }
@@ -927,6 +1154,13 @@
         } catch (err) {
           showToast(err.message || 'تعذر حفظ الملاحظة', true);
         }
+        return;
+      }
+      const detailsBtn = e.target.closest('[data-details-id]');
+      if (detailsBtn) {
+        const id = detailsBtn.dataset.detailsId;
+        const found = orders.find((o) => o.id === id);
+        if (found) openMillDetailsModal(found);
         return;
       }
       const editBtn = e.target.closest('[data-edit-id]');

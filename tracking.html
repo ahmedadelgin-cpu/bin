@@ -45,6 +45,9 @@
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
+        <a href="shopping.html" class="hidden sm:inline-flex items-center justify-center min-h-[40px] px-4 py-2 bg-[#f6ede3] hover:bg-white text-[#1c120c] font-bold text-xs sm:text-sm rounded-xl whitespace-nowrap shrink-0 transition-colors">
+          متابعة التسوق
+        </a>
         <button type="button" data-open-cart="true" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#b67d46] hover:bg-[#9c6737] text-[#1c120c] font-bold text-xs sm:text-sm rounded-xl whitespace-nowrap shrink-0">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
           <span>السلة (<span data-cart-badge class="font-mono">0</span>)</span>
@@ -115,6 +118,7 @@
             <p class="text-xs text-stone-500">رقم الطلب</p>
             <h2 id="res-id" class="font-mono text-2xl font-bold text-stone-900 mt-0.5 tabular-nums">AK-000000</h2>
             <p id="res-date" class="font-mono text-xs text-stone-500 mt-1 tabular-nums">—</p>
+            <p id="res-live-sync-note" class="no-print hidden text-[11px] font-bold text-emerald-700 mt-1.5">تم تحديث حالة الطلب تلقائياً ✓</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5">
             <div class="text-right sm:text-left ml-2">
@@ -253,10 +257,8 @@
           </div>
         </div>
 
-        <div class="bg-[#f6ede3] border border-[#d8b590] rounded-xl p-4 space-y-2">
-          <label for="cust-edit-verify-phone" class="block text-xs font-bold text-[#28170f]">تأكيد رقم الهاتف المسجل في الطلب لحفظ التعديلات *</label>
-          <input id="cust-edit-verify-phone" type="tel" required inputmode="numeric" dir="ltr" placeholder="01012345678" class="w-full h-10 px-3 text-sm font-mono bg-white border border-[#bd8b5e] rounded-lg text-left focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]" />
-          <p class="text-[11px] text-[#593624]">لحماية طلبك، أدخل نفس رقم الهاتف المسجل عند إنشاء الطلب.</p>
+        <div class="bg-[#f6ede3]/75 border border-[#d8b590] rounded-xl p-4">
+          <div id="cust-edit-phone-verify-mount"></div>
         </div>
 
         <div id="cust-edit-error" role="alert" class="hidden text-xs font-bold text-rose-800 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></div>
@@ -302,6 +304,9 @@
       let draftItems = [];
       let activeCatalogCat = 'all';
       let custPicker = null;
+      let phoneVerify = null;
+      let unsubLiveOrder = null;
+      let liveOrderId = null;
 
       function ensureCustPicker() {
         if (!custPicker && window.AbuKayanAddressPicker) {
@@ -314,6 +319,51 @@
         return custPicker;
       }
 
+      function ensurePhoneVerify() {
+        if (!phoneVerify && window.AbuKayanAddressPicker && typeof window.AbuKayanAddressPicker.mountPhoneVerify === 'function') {
+          phoneVerify = window.AbuKayanAddressPicker.mountPhoneVerify(
+            document.getElementById('cust-edit-phone-verify-mount'),
+            { prefix: 'trackpv', label: 'تأكيد رقم الهاتف المسجل في الطلب (مصري أو دولي) *' }
+          );
+        }
+        return phoneVerify;
+      }
+
+      function stopLiveOrder() {
+        if (typeof unsubLiveOrder === 'function') {
+          unsubLiveOrder();
+          unsubLiveOrder = null;
+        }
+        liveOrderId = null;
+      }
+
+      function startLiveOrder(orderId) {
+        if (!orderId || liveOrderId === orderId || !API || typeof API.subscribeOrderLive !== 'function') return;
+        stopLiveOrder();
+        liveOrderId = orderId;
+        unsubLiveOrder = API.subscribeOrderLive(orderId, (updated, source) => {
+          if (!currentOrder || String(currentOrder.id).toUpperCase() !== String(updated.id).toUpperCase()) return;
+          const prevSig = JSON.stringify([
+            currentOrder.status, currentOrder.millNotes, currentOrder.total,
+            currentOrder.itemCount, currentOrder.updatedAt, (currentOrder.items || []).length
+          ]);
+          const nextSig = JSON.stringify([
+            updated.status, updated.millNotes, updated.total,
+            updated.itemCount, updated.updatedAt, (updated.items || []).length
+          ]);
+          if (prevSig === nextSig) return;
+          renderOrder(updated, true);
+          const noteEl = document.getElementById('res-live-sync-note');
+          if (noteEl) {
+            noteEl.textContent = source === 'cloud'
+              ? 'تم تحديث حالة الطلب تلقائياً من مطحنة أبو كيان ✓'
+              : 'تمت مزامنة تعديل الطلب تلقائياً من الصفحة الرئيسية ✓';
+            noteEl.classList.remove('hidden');
+            setTimeout(() => noteEl.classList.add('hidden'), 4500);
+          }
+        });
+      }
+
       function formatDate(iso) {
         try {
           return new Date(iso).toLocaleString('ar-EG', {
@@ -324,10 +374,11 @@
         }
       }
 
-      function renderOrder(order) {
+      function renderOrder(order, fromLive) {
         currentOrder = order;
         document.getElementById('track-empty').classList.add('hidden');
         document.getElementById('track-result').classList.remove('hidden');
+        if (!fromLive) startLiveOrder(order.id);
 
         const editable = !order.statusOnly && API.isCustomerEditable(order.status);
         document.getElementById('open-customer-edit-btn').classList.toggle('hidden', !editable);
@@ -413,6 +464,7 @@
         const emptyEl = document.getElementById('track-empty');
         const resultEl = document.getElementById('track-result');
         if (!q) {
+          stopLiveOrder();
           currentOrder = null;
           resultEl.classList.add('hidden');
           document.getElementById('track-empty-title').textContent = 'أدخل رقم الطلب أو الهاتف للمتابعة';
@@ -528,7 +580,8 @@
         draftItems = (currentOrder.items || []).map((i) => ({ ...i }));
         const picker = ensureCustPicker();
         if (picker) picker.setOrder(currentOrder);
-        document.getElementById('cust-edit-verify-phone').value = lastVerifiedPhone || '';
+        const pv = ensurePhoneVerify();
+        if (pv) pv.setPhone(lastVerifiedPhone || '');
         renderEditItems();
         renderCatalogPicker();
         document.getElementById('customer-edit-modal').classList.remove('hidden');
@@ -637,7 +690,8 @@
         const errBox = document.getElementById('cust-edit-error');
         const saveBtn = document.getElementById('cust-edit-save-btn');
         errBox.classList.add('hidden');
-        const verifyPhone = document.getElementById('cust-edit-verify-phone').value.trim();
+        const pv = ensurePhoneVerify();
+        const verifyPhone = pv ? pv.getPhone() : '';
         if (!verifyPhone) {
           errBox.textContent = 'يرجى إدخال رقم الهاتف المسجل في الطلب.';
           errBox.classList.remove('hidden');
@@ -665,7 +719,7 @@
           closeModal();
           renderOrder(updated);
           document.getElementById('edit-success-text').textContent =
-            `تم تحديث الطلب رقم ${updated.id} بإجمالي ${fmtMoney(updated.total)} وإرساله مباشرة لمطحنة أبو كيان ✓`;
+            `تم تحديث الطلب رقم ${updated.id} بإجمالي ${fmtMoney(updated.total)} وتتم مزامنته تلقائياً مع الصفحة الرئيسية ومطحنة أبو كيان ✓`;
           document.getElementById('edit-success-banner').classList.remove('hidden');
         } catch (err) {
           errBox.textContent = err.message || 'تعذر حفظ التعديلات.';

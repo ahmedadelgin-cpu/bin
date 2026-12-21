@@ -218,6 +218,104 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "OrderEditRequest": {
+      "title": "OrderEditRequest",
+      "description": "Write-only pending customer order edit request verified and auto-applied by the mill owner dashboard.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "minLength": 9,
+          "maxLength": 9,
+          "pattern": "^AK-[0-9]{6}$"
+        },
+        "verifyPhone": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 30
+        },
+        "customerName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "customerPhone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "deliveryType": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "customerAddress": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "addressDetails": {
+          "type": "object"
+        },
+        "purchaseType": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "paymentMethod": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "packagingPreference": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "giftWrap": {
+          "type": "boolean"
+        },
+        "items": {
+          "type": "array"
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "totalGrams": {
+          "type": "number"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "giftFee": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "applied", "rejected"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "verifyPhone",
+        "items",
+        "itemCount",
+        "totalGrams",
+        "subtotal",
+        "discount",
+        "giftFee",
+        "total",
+        "status",
+        "createdAt"
+      ]
     }
   },
   "firestore": {
@@ -232,6 +330,12 @@
         "$ref": "#/entities/OrderStatus"
       },
       "description": "PII-free tracking mirror created atomically with each order. Public get by exact order ID only (no public list); only the verified mill owner can list, update, or delete."
+    },
+    "/order_edit_requests/{requestId}": {
+      "schema": {
+        "$ref": "#/entities/OrderEditRequest"
+      },
+      "description": "Write-only queue for customer edit requests. Customers can only create validated pending requests for existing orders; only the verified mill owner can read, list, update, or delete."
     }
   }
 }
