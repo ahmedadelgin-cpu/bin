@@ -703,12 +703,56 @@ export async function updateOwnerOrder(orderId, changes = {}) {
     statusPatch.total = total;
   }
 
+  const orderRef = doc(db, 'orders', id);
+  const statusRef = doc(db, 'order_status', id);
+
   try {
     const batch = writeBatch(db);
-    batch.update(doc(db, 'orders', id), orderPatch);
-    batch.update(doc(db, 'order_status', id), statusPatch);
+    batch.update(orderRef, orderPatch);
+    batch.update(statusRef, statusPatch);
     await batch.commit();
   } catch (err) {
+    // Recover gracefully if an older order is missing its order_status mirror doc
+    if (err && err.code === 'not-found') {
+      try {
+        const orderSnap = await getDoc(orderRef);
+        if (!orderSnap.exists()) {
+          throw new Error('لم يتم العثور على الطلب في قاعدة البيانات.');
+        }
+        const cur = orderSnap.data();
+        const mergedItems = Array.isArray(orderPatch.items)
+          ? orderPatch.items
+          : sanitizeItemsForFirestore(cur.items);
+        const fullStatusData = {
+          orderId: id,
+          status: statusPatch.status || cur.status || 'جديد في الانتظار',
+          millNotes: statusPatch.millNotes !== undefined ? statusPatch.millNotes : cleanStr(cur.millNotes || '', 500),
+          deliveryType: statusPatch.deliveryType || cleanStr(cur.deliveryType || 'استلام من مطحنة أبو كيان', 80),
+          purchaseType: statusPatch.purchaseType || cleanStr(cur.purchaseType || 'شراء شخصي / منزلي', 80),
+          customerFirstName: statusPatch.customerFirstName || firstNameOf(cur.customerName),
+          paymentMethod: statusPatch.paymentMethod || cleanStr(cur.paymentMethod || 'الدفع عند الاستلام', 80),
+          packagingPreference: statusPatch.packagingPreference !== undefined ? statusPatch.packagingPreference : cleanStr(cur.packagingPreference || '', 120),
+          sourcePage: cleanStr(cur.sourcePage || 'المتجر', 80),
+          giftWrap: statusPatch.giftWrap !== undefined ? Boolean(statusPatch.giftWrap) : Boolean(cur.giftWrap),
+          items: mergedItems,
+          itemCount: statusPatch.itemCount !== undefined ? statusPatch.itemCount : (Number(cur.itemCount) || mergedItems.reduce((s, i) => s + i.qty, 0)),
+          totalGrams: statusPatch.totalGrams !== undefined ? statusPatch.totalGrams : (Number(cur.totalGrams) || mergedItems.reduce((s, i) => s + i.weight * i.qty, 0)),
+          subtotal: statusPatch.subtotal !== undefined ? statusPatch.subtotal : (Number(cur.subtotal) || Number(cur.total) || 0),
+          discount: statusPatch.discount !== undefined ? statusPatch.discount : (Number(cur.discount) || 0),
+          giftFee: statusPatch.giftFee !== undefined ? statusPatch.giftFee : (Number(cur.giftFee) || 0),
+          total: statusPatch.total !== undefined ? statusPatch.total : (Number(cur.total) || 0),
+          createdAt: cur.createdAt || serverTimestamp(),
+          updatedAt: serverTimestamp(),
+        };
+        const recoveryBatch = writeBatch(db);
+        recoveryBatch.update(orderRef, orderPatch);
+        recoveryBatch.set(statusRef, fullStatusData);
+        await recoveryBatch.commit();
+        return;
+      } catch (recoveryErr) {
+        handleFirestoreError(recoveryErr, OperationType.UPDATE, `order_status/${id}`);
+      }
+    }
     handleFirestoreError(err, OperationType.UPDATE, `orders/${id}`);
   }
 }

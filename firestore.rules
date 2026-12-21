@@ -150,6 +150,52 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidOrderUpdate(data, orderId) {
+      return data.orderId is string && data.orderId == orderId
+        && (!('customerName' in data) || (data.customerName is string && data.customerName.size() >= 2 && data.customerName.size() <= 120))
+        && (!('customerPhone' in data) || (data.customerPhone is string && data.customerPhone.size() >= 8 && data.customerPhone.size() <= 30))
+        && (!('deliveryType' in data) || (data.deliveryType is string && data.deliveryType.size() <= 80))
+        && isValidOptionalString(data, 'customerAddress', 400)
+        && (!('addressDetails' in data) || isValidAddressDetails(data.addressDetails))
+        && (!('purchaseType' in data) || (data.purchaseType is string && data.purchaseType.size() <= 80))
+        && (!('paymentMethod' in data) || (data.paymentMethod is string && data.paymentMethod.size() <= 80))
+        && isValidOptionalString(data, 'packagingPreference', 120)
+        && isValidOptionalString(data, 'notes', 500)
+        && isValidOptionalString(data, 'millNotes', 500)
+        && isValidOptionalString(data, 'sourcePage', 80)
+        && (!('status' in data) || (data.status is string && isAllowedStatus(data.status)))
+        && (!('giftWrap' in data) || data.giftWrap is bool)
+        && (!('items' in data) || (data.items is list && data.items.size() >= 1 && data.items.size() <= 40 && isValidOrderItem(data.items[0])))
+        && (!('itemCount' in data) || (data.itemCount is number && data.itemCount >= 1 && data.itemCount <= 400))
+        && (!('totalGrams' in data) || (data.totalGrams is number && data.totalGrams >= 100 && data.totalGrams <= 400000))
+        && (!('subtotal' in data) || (data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 500000))
+        && (!('discount' in data) || (data.discount is number && data.discount >= 0 && data.discount <= 500000))
+        && (!('giftFee' in data) || (data.giftFee is number && data.giftFee >= 0 && data.giftFee <= 500))
+        && (!('total' in data) || (data.total is number && data.total >= 0 && data.total <= 500000))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrderStatusUpdate(data, orderId) {
+      return data.orderId is string && data.orderId == orderId
+        && (!('status' in data) || (data.status is string && isAllowedStatus(data.status)))
+        && isValidOptionalString(data, 'millNotes', 500)
+        && isValidOptionalString(data, 'deliveryType', 80)
+        && isValidOptionalString(data, 'purchaseType', 80)
+        && isValidOptionalString(data, 'customerFirstName', 60)
+        && isValidOptionalString(data, 'paymentMethod', 80)
+        && isValidOptionalString(data, 'packagingPreference', 120)
+        && isValidOptionalString(data, 'sourcePage', 80)
+        && (!('giftWrap' in data) || data.giftWrap is bool)
+        && (!('items' in data) || (data.items is list && data.items.size() <= 40 && (data.items.size() == 0 || isValidOrderItem(data.items[0]))))
+        && (!('itemCount' in data) || (data.itemCount is number && data.itemCount >= 1 && data.itemCount <= 400))
+        && (!('totalGrams' in data) || (data.totalGrams is number && data.totalGrams >= 100 && data.totalGrams <= 400000))
+        && (!('subtotal' in data) || (data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 500000))
+        && (!('discount' in data) || (data.discount is number && data.discount >= 0 && data.discount <= 500000))
+        && (!('giftFee' in data) || (data.giftFee is number && data.giftFee >= 0 && data.giftFee <= 500))
+        && (!('total' in data) || (data.total is number && data.total >= 0 && data.total <= 500000))
+        && data.updatedAt is timestamp;
+    }
+
     // --- Collection 1: Full Private Coffee Orders (Owner-Only Read/List/Update/Delete) ---
     match /orders/{orderId} {
       // Strictly owner-only read and list (PII isolated to Ahmed.adelgin@gmail.com)
@@ -168,15 +214,16 @@ service cloud.firestore {
       // Owner-only full order edits (customer info, address, fulfillment, items, totals, status, millNotes)
       allow update: if isOwnerAdmin()
         && isValidOrderId(orderId)
-        && isValidOrder(incoming(), orderId)
+        && isValidOrderUpdate(incoming(), orderId)
         && incoming().orderId == existing().orderId
-        && incoming().createdAt == existing().createdAt
+        && (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt)
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly([
           'customerName', 'customerPhone', 'deliveryType', 'customerAddress',
           'addressDetails', 'purchaseType', 'paymentMethod', 'packagingPreference',
-          'notes', 'millNotes', 'status', 'giftWrap', 'items', 'itemCount',
-          'totalGrams', 'subtotal', 'discount', 'giftFee', 'total', 'updatedAt'
+          'notes', 'millNotes', 'sourcePage', 'status', 'giftWrap', 'items',
+          'itemCount', 'totalGrams', 'subtotal', 'discount', 'giftFee', 'total',
+          'updatedAt'
         ]);
 
       allow delete: if isOwnerAdmin() && isValidOrderId(orderId);
@@ -189,18 +236,28 @@ service cloud.firestore {
       allow list: if isOwnerAdmin();
 
       allow create: if isValidOrderId(orderId)
-        && isValidOrderStatus(incoming(), orderId)
-        && incoming().status == 'جديد في الانتظار'
-        && incoming().millNotes == ''
-        && incoming().createdAt == request.time
-        && incoming().updatedAt == request.time
-        && existsAfter(/databases/$(database)/documents/orders/$(orderId));
+        && (
+          (
+            isValidOrderStatus(incoming(), orderId)
+            && incoming().status == 'جديد في الانتظار'
+            && incoming().millNotes == ''
+            && incoming().createdAt == request.time
+            && incoming().updatedAt == request.time
+            && existsAfter(/databases/$(database)/documents/orders/$(orderId))
+          )
+          || (
+            isOwnerAdmin()
+            && isValidOrderStatus(incoming(), orderId)
+            && incoming().updatedAt == request.time
+            && exists(/databases/$(database)/documents/orders/$(orderId))
+          )
+        );
 
       allow update: if isOwnerAdmin()
         && isValidOrderId(orderId)
-        && isValidOrderStatus(incoming(), orderId)
+        && isValidOrderStatusUpdate(incoming(), orderId)
         && incoming().orderId == existing().orderId
-        && incoming().createdAt == existing().createdAt
+        && (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt)
         && incoming().updatedAt == request.time
         && incoming().diff(existing()).affectedKeys().hasOnly([
           'status', 'millNotes', 'deliveryType', 'purchaseType',
