@@ -631,6 +631,8 @@ const pages = {
   '/track': 'tracking.html',
   '/mill.html': 'mill.html',
   '/mill': 'mill.html',
+  '/orders.html': 'mill.html',
+  '/orders': 'mill.html',
 };
 
 for (const [route, file] of Object.entries(pages)) {
