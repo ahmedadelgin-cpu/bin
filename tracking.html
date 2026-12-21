@@ -342,12 +342,14 @@
         unsubLiveOrder = API.subscribeOrderLive(orderId, (updated, source) => {
           if (!currentOrder || String(currentOrder.id).toUpperCase() !== String(updated.id).toUpperCase()) return;
           const prevSig = JSON.stringify([
-            currentOrder.status, currentOrder.millNotes, currentOrder.total,
-            currentOrder.itemCount, currentOrder.updatedAt, (currentOrder.items || []).length
+            currentOrder.status, currentOrder.millNotes, currentOrder.total, currentOrder.subtotal,
+            currentOrder.itemCount, currentOrder.customerName, currentOrder.paymentMethod,
+            currentOrder.updatedAt, (currentOrder.items || []).length
           ]);
           const nextSig = JSON.stringify([
-            updated.status, updated.millNotes, updated.total,
-            updated.itemCount, updated.updatedAt, (updated.items || []).length
+            updated.status, updated.millNotes, updated.total, updated.subtotal,
+            updated.itemCount, updated.customerName, updated.paymentMethod,
+            updated.updatedAt, (updated.items || []).length
           ]);
           if (prevSig === nextSig) return;
           renderOrder(updated, true);
@@ -378,11 +380,11 @@
         document.getElementById('track-result').classList.remove('hidden');
         if (!fromLive) startLiveOrder(order.id);
 
-        const editable = !order.statusOnly && API.isCustomerEditable(order.status);
+        const editable = API.isCustomerEditable(order.status);
         document.getElementById('open-customer-edit-btn').classList.toggle('hidden', !editable);
         document.getElementById('items-section-edit-btn').classList.toggle('hidden', !editable);
         document.getElementById('just-ordered-edit-btn').classList.toggle('hidden', !editable);
-        document.getElementById('edit-locked-note').classList.toggle('hidden', editable || order.statusOnly);
+        document.getElementById('edit-locked-note').classList.toggle('hidden', editable);
         document.getElementById('hero-edit-hint').classList.add('hidden');
 
         document.getElementById('res-id').textContent = order.id;
@@ -453,7 +455,7 @@
             <td class="py-3.5 font-mono text-stone-600 tabular-nums whitespace-nowrap">${fmtMoney(i.unitPrice)}</td>
             <td class="py-3.5 text-left font-mono font-extrabold text-[#1c120c] tabular-nums whitespace-nowrap">${fmtMoney((Number(i.unitPrice) || 0) * (Number(i.qty) || 1))}</td>
           </tr>`).join('')
-          : `<tr><td colspan="5" class="py-6 text-center text-xs text-stone-500">يتم عرض حالة الطلب المباشرة (${order.itemCount || 0} عبوة) مع إخفاء البيانات الشخصية لحماية الخصوصية.</td></tr>`;
+          : `<tr><td colspan="5" class="py-6 text-center text-xs text-stone-500">عدد العبوات في الطلب: <strong class="font-mono text-stone-800">${order.itemCount || 0} عبوة</strong> — يمكنك الضغط على «تعديل الطلب / إضافة بن» لتعديل الأصناف أو تحديثها مباشرة.</td></tr>`;
 
         document.getElementById('res-subtotal').textContent = fmtMoney(order.subtotal);
         const discRow = document.getElementById('res-discount-row');
@@ -709,7 +711,7 @@
         }
         const picker = ensureCustPicker();
         if (picker) {
-          const check = picker.validate({ requireAddress: false });
+          const check = picker.validate({ requireAddress: false, requireIdentity: !currentOrder.statusOnly });
           if (!check.ok) {
             errBox.textContent = check.error;
             errBox.classList.remove('hidden');
@@ -717,6 +719,11 @@
           }
         }
         const vals = picker ? picker.getValues() : {};
+        if (!draftItems.length) {
+          errBox.textContent = 'يجب إضافة صنف بن واحد على الأقل من القائمة أعلاه قبل حفظ التعديلات.';
+          errBox.classList.remove('hidden');
+          return;
+        }
         saveBtn.disabled = true;
         saveBtn.textContent = 'جاري حفظ التعديلات...';
         try {

@@ -127,6 +127,12 @@ function cleanStr(val, maxLen) {
   return String(val ?? '').replace(/\s+/g, ' ').trim().slice(0, maxLen);
 }
 
+function firstNameOf(fullName) {
+  const cleaned = cleanStr(fullName, 120);
+  if (!cleaned) return '';
+  return cleaned.split(' ')[0].slice(0, 60);
+}
+
 function toAscii(str) {
   return String(str ?? '')
     .replace(/[٠-٩]/g, (d) => String(d.charCodeAt(0) - 0x0660))
@@ -300,8 +306,17 @@ export async function createOrderInFirestore(payload) {
     millNotes: '',
     deliveryType,
     purchaseType,
+    customerFirstName: firstNameOf(customerName),
+    paymentMethod,
+    packagingPreference,
+    sourcePage,
+    giftWrap: isGift,
+    items,
     itemCount,
     totalGrams,
+    subtotal,
+    discount,
+    giftFee,
     total,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
@@ -324,6 +339,30 @@ export async function createOrderInFirestore(payload) {
   });
 }
 
+function normalizeOrderStatusDoc(fullId, d) {
+  return {
+    orderId: d.orderId || fullId,
+    status: d.status || 'جديد في الانتظار',
+    millNotes: d.millNotes || '',
+    deliveryType: d.deliveryType || '',
+    purchaseType: d.purchaseType || '',
+    customerFirstName: d.customerFirstName || '',
+    paymentMethod: d.paymentMethod || '',
+    packagingPreference: d.packagingPreference || '',
+    sourcePage: d.sourcePage || '',
+    giftWrap: Boolean(d.giftWrap),
+    items: Array.isArray(d.items) ? d.items : [],
+    itemCount: Number(d.itemCount) || 0,
+    totalGrams: Number(d.totalGrams) || 0,
+    subtotal: d.subtotal !== undefined ? Number(d.subtotal) || 0 : (Number(d.total) || 0),
+    discount: Number(d.discount) || 0,
+    giftFee: Number(d.giftFee) || 0,
+    total: Number(d.total) || 0,
+    createdAt: serializeTimestamp(d.createdAt),
+    updatedAt: serializeTimestamp(d.updatedAt),
+  };
+}
+
 export async function getOrderStatusFromFirestore(orderId) {
   const normalized = toAscii(orderId).trim().toUpperCase().replace(/^#/, '');
   const fullId = normalized.startsWith('AK-') ? normalized : 'AK-' + normalized;
@@ -333,19 +372,7 @@ export async function getOrderStatusFromFirestore(orderId) {
   try {
     const snap = await getDoc(doc(db, 'order_status', fullId));
     if (!snap.exists()) return null;
-    const d = snap.data();
-    return {
-      orderId: d.orderId || fullId,
-      status: d.status || 'جديد في الانتظار',
-      millNotes: d.millNotes || '',
-      deliveryType: d.deliveryType || '',
-      purchaseType: d.purchaseType || '',
-      itemCount: Number(d.itemCount) || 0,
-      totalGrams: Number(d.totalGrams) || 0,
-      total: Number(d.total) || 0,
-      createdAt: serializeTimestamp(d.createdAt),
-      updatedAt: serializeTimestamp(d.updatedAt),
-    };
+    return normalizeOrderStatusDoc(fullId, snap.data());
   } catch (err) {
     handleFirestoreError(err, OperationType.GET, path);
   }
@@ -361,19 +388,7 @@ export async function subscribeOrderStatus(orderId, onData, onError) {
     doc(db, 'order_status', fullId),
     (snap) => {
       if (!snap.exists()) return;
-      const d = snap.data();
-      onData({
-        orderId: d.orderId || fullId,
-        status: d.status || 'جديد في الانتظار',
-        millNotes: d.millNotes || '',
-        deliveryType: d.deliveryType || '',
-        purchaseType: d.purchaseType || '',
-        itemCount: Number(d.itemCount) || 0,
-        totalGrams: Number(d.totalGrams) || 0,
-        total: Number(d.total) || 0,
-        createdAt: serializeTimestamp(d.createdAt),
-        updatedAt: serializeTimestamp(d.updatedAt),
-      });
+      onData(normalizeOrderStatusDoc(fullId, snap.data()));
     },
     (err) => {
       if (onError) onError(err);
@@ -578,6 +593,7 @@ export async function updateOwnerOrder(orderId, changes = {}) {
     const name = cleanStr(changes.customerName, 120);
     if (name.length < 2) throw new Error('يرجى إدخال اسم العميل بشكل صحيح (حرفان على الأقل).');
     orderPatch.customerName = name;
+    statusPatch.customerFirstName = firstNameOf(name);
   }
   if (changes.customerPhone !== undefined) {
     const phone = cleanStr(toAscii(changes.customerPhone), 30);
@@ -607,9 +623,12 @@ export async function updateOwnerOrder(orderId, changes = {}) {
     const pm = cleanStr(changes.paymentMethod, 80);
     if (pm.length < 2) throw new Error('يرجى اختيار طريقة الدفع.');
     orderPatch.paymentMethod = pm;
+    statusPatch.paymentMethod = pm;
   }
   if (changes.packagingPreference !== undefined) {
-    orderPatch.packagingPreference = cleanStr(changes.packagingPreference, 120);
+    const pk = cleanStr(changes.packagingPreference, 120);
+    orderPatch.packagingPreference = pk;
+    statusPatch.packagingPreference = pk;
   }
   if (changes.notes !== undefined) {
     orderPatch.notes = cleanStr(changes.notes, 500);
@@ -674,8 +693,13 @@ export async function updateOwnerOrder(orderId, changes = {}) {
     orderPatch.giftFee = giftFee;
     orderPatch.total = total;
 
+    statusPatch.giftWrap = isGift;
+    statusPatch.items = itemsToUse;
     statusPatch.itemCount = itemCount;
     statusPatch.totalGrams = totalGrams;
+    statusPatch.subtotal = subtotal;
+    statusPatch.discount = discount;
+    statusPatch.giftFee = giftFee;
     statusPatch.total = total;
   }
 
@@ -839,6 +863,52 @@ export async function seedSampleOrdersToFirestore() {
   return created;
 }
 
+export async function backfillOrderStatusMirrors(ordersList) {
+  const { auth, db } = await ensureFirebase();
+  if (!isOwnerUser(auth.currentUser)) return 0;
+  const list = (Array.isArray(ordersList) ? ordersList : []).filter((o) => /^AK-[0-9]{6}$/.test(String(o?.id || '')));
+  if (!list.length) return 0;
+  let synced = 0;
+  for (const o of list) {
+    try {
+      const ref = doc(db, 'order_status', o.id);
+      const snap = await getDoc(ref);
+      if (!snap.exists()) continue;
+      const cur = snap.data();
+      const needsSync =
+        !Array.isArray(cur.items) ||
+        cur.items.length === 0 ||
+        cur.subtotal === undefined ||
+        !cur.customerFirstName ||
+        !cur.paymentMethod;
+      if (!needsSync) continue;
+      const cleanItems = sanitizeItemsForFirestore(o.items);
+      const patch = {
+        customerFirstName: firstNameOf(o.customerName),
+        paymentMethod: cleanStr(o.paymentMethod || 'الدفع عند الاستلام', 80),
+        packagingPreference: cleanStr(o.packagingPreference || '', 120),
+        sourcePage: cleanStr(o.sourcePage || 'المتجر', 80),
+        giftWrap: Boolean(o.giftWrap),
+        items: cleanItems,
+        subtotal: Number(o.subtotal) || Number(o.total) || 0,
+        discount: Number(o.discount) || 0,
+        giftFee: Number(o.giftFee) || 0,
+        itemCount: Number(o.itemCount) || cleanItems.reduce((s, i) => s + i.qty, 0),
+        totalGrams: Number(o.totalGrams) || cleanItems.reduce((s, i) => s + i.weight * i.qty, 0),
+        total: Number(o.total) || 0,
+        updatedAt: serverTimestamp(),
+      };
+      const batch = writeBatch(db);
+      batch.update(ref, patch);
+      await batch.commit();
+      synced++;
+    } catch (err) {
+      console.warn('Order status mirror backfill skipped for', o.id, err?.message || err);
+    }
+  }
+  return synced;
+}
+
 export const AbuKayanFirebase = {
   OWNER_EMAIL,
   ensureFirebase,
@@ -860,6 +930,7 @@ export const AbuKayanFirebase = {
   deleteOwnerOrder,
   clearAllOwnerOrders,
   seedSampleOrdersToFirestore,
+  backfillOrderStatusMirrors,
   getConfig: () => configRef,
 };
 

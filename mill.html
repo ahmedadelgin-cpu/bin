@@ -423,6 +423,7 @@
     let unsubscribeEditReqs = null;
     let pendingEditRequests = [];
     const processingReqIds = new Set();
+    let mirrorBackfillDone = false;
     let initialLoadDone = false;
     let knownOrderIds = new Set();
     let newestOrderId = null;
@@ -916,14 +917,18 @@
             giftWrap: req.giftWrap !== undefined ? Boolean(req.giftWrap) : Boolean(order.giftWrap),
             _existing: order,
           };
-          if (req.customerName && String(req.customerName).trim().length >= 2) patch.customerName = req.customerName;
-          if (req.customerPhone && String(req.customerPhone).trim().length >= 8) patch.customerPhone = req.customerPhone;
+          if (req.customerName && !String(req.customerName).includes('عميل بن أبو كيان') && String(req.customerName).trim().length >= 2) patch.customerName = req.customerName;
+          if (req.customerPhone && !String(req.customerPhone).includes('محمي') && String(req.customerPhone).trim().length >= 8) patch.customerPhone = req.customerPhone;
           if (req.deliveryType) patch.deliveryType = req.deliveryType;
-          if (req.customerAddress !== undefined) patch.customerAddress = req.customerAddress;
-          if (req.addressDetails && typeof req.addressDetails === 'object') patch.addressDetails = req.addressDetails;
+          const ad = req.addressDetails;
+          const hasRealAddr = ad && typeof ad === 'object' && Boolean(ad.governorate || ad.city || ad.center || ad.street || ad.street2 || ad.landmark);
+          if (hasRealAddr) {
+            patch.addressDetails = ad;
+            if (req.customerAddress) patch.customerAddress = req.customerAddress;
+          }
           if (req.paymentMethod) patch.paymentMethod = req.paymentMethod;
           if (req.packagingPreference !== undefined) patch.packagingPreference = req.packagingPreference;
-          if (req.notes !== undefined) patch.notes = req.notes;
+          if (req.notes !== undefined && String(req.notes).trim() !== '') patch.notes = req.notes;
 
           await AbuKayanFirebase.updateOwnerOrder(order.id, patch);
           await AbuKayanFirebase.deleteEditRequest(reqId);
@@ -955,6 +960,12 @@
             orders = liveOrders;
             render();
             processPendingEditRequests();
+            if (!mirrorBackfillDone && typeof AbuKayanFirebase.backfillOrderStatusMirrors === 'function') {
+              mirrorBackfillDone = true;
+              AbuKayanFirebase.backfillOrderStatusMirrors(liveOrders).then((count) => {
+                if (count > 0) showToast(`تمت مزامنة تفاصيل ${count} طلب لصفحة متابعة الطلبات ✓`);
+              }).catch(() => {});
+            }
           },
           () => {
             showToast('تعذر تحميل الطلبات من Firebase. تأكد من صلاحيات الحساب.', true);

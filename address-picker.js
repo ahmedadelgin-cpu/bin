@@ -1034,7 +1034,7 @@
 
     function validate(opts = {}) {
       const v = getValues();
-      if (showCustomerIdentity) {
+      if (showCustomerIdentity && opts.requireIdentity !== false) {
         if (!v.customerName || v.customerName.length < 2) {
           return { ok: false, error: 'يرجى إدخال اسم العميل بشكل صحيح (حرفان على الأقل).' };
         }

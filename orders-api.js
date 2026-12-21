@@ -100,12 +100,55 @@
         }
       }
 
+      function buildOrderFromCloudStatus(cs) {
+        return {
+          id: cs.orderId,
+          orderId: cs.orderId,
+          customerName: cs.customerFirstName || 'عميل بن أبو كيان',
+          customerPhone: 'محمي للخصوصية',
+          deliveryType: cs.deliveryType || '—',
+          customerAddress: 'محفوظ لدى المطحنة',
+          purchaseType: cs.purchaseType || 'شراء',
+          paymentMethod: cs.paymentMethod || 'مسجل بالطلب',
+          packagingPreference: cs.packagingPreference || '',
+          sourcePage: cs.sourcePage || 'متجر بن أبو كيان',
+          status: cs.status,
+          millNotes: cs.millNotes || '',
+          notes: '',
+          giftWrap: Boolean(cs.giftWrap),
+          items: Array.isArray(cs.items) ? cs.items : [],
+          itemCount: cs.itemCount || 0,
+          totalGrams: cs.totalGrams || 0,
+          subtotal: cs.subtotal !== undefined ? cs.subtotal : (cs.total || 0),
+          discount: cs.discount || 0,
+          giftFee: cs.giftFee || 0,
+          total: cs.total || 0,
+          createdAt: cs.createdAt,
+          updatedAt: cs.updatedAt,
+          liveCloudSynced: true,
+          statusOnly: true,
+        };
+      }
+
       if (localMatch && cloudStatus) {
+        const hasCloudItems = Array.isArray(cloudStatus.items) && cloudStatus.items.length > 0;
         return [
           {
             ...localMatch,
             status: cloudStatus.status || localMatch.status,
             millNotes: cloudStatus.millNotes ?? localMatch.millNotes ?? '',
+            deliveryType: cloudStatus.deliveryType || localMatch.deliveryType,
+            purchaseType: cloudStatus.purchaseType || localMatch.purchaseType,
+            paymentMethod: cloudStatus.paymentMethod || localMatch.paymentMethod,
+            packagingPreference: cloudStatus.packagingPreference ?? localMatch.packagingPreference ?? '',
+            giftWrap: cloudStatus.giftWrap !== undefined ? Boolean(cloudStatus.giftWrap) : Boolean(localMatch.giftWrap),
+            items: hasCloudItems ? cloudStatus.items : (localMatch.items || []),
+            itemCount: cloudStatus.itemCount || localMatch.itemCount,
+            totalGrams: cloudStatus.totalGrams || localMatch.totalGrams,
+            subtotal: cloudStatus.subtotal !== undefined ? cloudStatus.subtotal : localMatch.subtotal,
+            discount: cloudStatus.discount !== undefined ? cloudStatus.discount : localMatch.discount,
+            giftFee: cloudStatus.giftFee !== undefined ? cloudStatus.giftFee : localMatch.giftFee,
+            total: cloudStatus.total || localMatch.total,
             updatedAt: cloudStatus.updatedAt || localMatch.updatedAt,
             liveCloudSynced: true,
           },
@@ -117,35 +160,7 @@
       }
 
       if (cloudStatus) {
-        // Safe PII-free view from any device using exact Order ID
-        return [
-          {
-            id: cloudStatus.orderId,
-            orderId: cloudStatus.orderId,
-            customerName: 'عميل بن أبو كيان',
-            customerPhone: 'محمي للخصوصية',
-            deliveryType: cloudStatus.deliveryType || '—',
-            customerAddress: 'يُعرض العنوان الكامل على الجهاز الذي تم منه الطلب أو لدى المطحنة',
-            purchaseType: cloudStatus.purchaseType || 'شراء',
-            paymentMethod: '—',
-            sourcePage: 'متجر بن أبو كيان',
-            status: cloudStatus.status,
-            millNotes: cloudStatus.millNotes || '',
-            notes: '',
-            giftWrap: false,
-            items: [],
-            itemCount: cloudStatus.itemCount || 0,
-            totalGrams: cloudStatus.totalGrams || 0,
-            subtotal: cloudStatus.total || 0,
-            discount: 0,
-            giftFee: 0,
-            total: cloudStatus.total || 0,
-            createdAt: cloudStatus.createdAt,
-            updatedAt: cloudStatus.updatedAt,
-            liveCloudSynced: true,
-            statusOnly: true,
-          },
-        ];
+        return [buildOrderFromCloudStatus(cloudStatus)];
       }
 
       // 3) Legacy fallback to Express API if present
@@ -211,17 +226,32 @@
       const giftFee = isGift && subtotal > 0 && subtotal < 1000 ? 50 : 0;
       const total = Math.max(0, subtotal - discount + giftFee);
 
+      const cleanPayload = { ...payload, items: cleanItems, purchaseType, giftWrap: isGift };
+      // Never overwrite stored PII with placeholder or blank values during remote edits
+      if (!cleanPayload.customerName || String(cleanPayload.customerName).includes('عميل بن أبو كيان') || String(cleanPayload.customerName).trim().length < 2) {
+        delete cleanPayload.customerName;
+      }
+      if (!cleanPayload.customerPhone || String(cleanPayload.customerPhone).includes('محمي') || toAscii(cleanPayload.customerPhone).replace(/\D/g, '').length < 8) {
+        delete cleanPayload.customerPhone;
+      }
+      const ad = cleanPayload.addressDetails;
+      const hasRealAddress = ad && typeof ad === 'object' && Boolean(ad.governorate || ad.city || ad.center || ad.street || ad.street2 || ad.landmark);
+      if (!hasRealAddress) {
+        delete cleanPayload.addressDetails;
+        delete cleanPayload.customerAddress;
+      }
+
       let updatedOrder = {
         ...(existingLocal || { id: fullId, orderId: fullId, status: 'جديد في الانتظار', createdAt: new Date().toISOString() }),
-        ...(payload.customerName ? { customerName: payload.customerName } : {}),
-        ...(payload.customerPhone ? { customerPhone: payload.customerPhone } : {}),
-        ...(payload.deliveryType ? { deliveryType: payload.deliveryType } : {}),
-        ...(payload.customerAddress !== undefined ? { customerAddress: payload.customerAddress } : {}),
-        ...(payload.addressDetails ? { addressDetails: payload.addressDetails } : {}),
+        ...(cleanPayload.customerName ? { customerName: cleanPayload.customerName } : {}),
+        ...(cleanPayload.customerPhone ? { customerPhone: cleanPayload.customerPhone } : {}),
+        ...(cleanPayload.deliveryType ? { deliveryType: cleanPayload.deliveryType } : {}),
+        ...(cleanPayload.customerAddress !== undefined ? { customerAddress: cleanPayload.customerAddress } : {}),
+        ...(cleanPayload.addressDetails ? { addressDetails: cleanPayload.addressDetails } : {}),
         purchaseType,
-        ...(payload.paymentMethod ? { paymentMethod: payload.paymentMethod } : {}),
-        ...(payload.packagingPreference !== undefined ? { packagingPreference: payload.packagingPreference } : {}),
-        ...(payload.notes !== undefined ? { notes: payload.notes } : {}),
+        ...(cleanPayload.paymentMethod ? { paymentMethod: cleanPayload.paymentMethod } : {}),
+        ...(cleanPayload.packagingPreference !== undefined ? { packagingPreference: cleanPayload.packagingPreference } : {}),
+        ...(cleanPayload.notes !== undefined ? { notes: cleanPayload.notes } : {}),
         giftWrap: isGift,
         items: cleanItems,
         itemCount,
@@ -231,7 +261,7 @@
         giftFee,
         total,
         updatedAt: new Date().toISOString(),
-        statusOnly: false,
+        statusOnly: !existingLocal,
       };
 
       // 1) Push real-time edit request to Firestore (auto-applied in mill.html!)
@@ -239,7 +269,7 @@
       try {
         const fb = await ensureFirebaseClient();
         if (fb && typeof fb.submitCustomerEditRequest === 'function') {
-          await fb.submitCustomerEditRequest(fullId, { ...payload, items: cleanItems, purchaseType, giftWrap: isGift });
+          await fb.submitCustomerEditRequest(fullId, cleanPayload);
           syncedToCloud = true;
         }
       } catch (err) {
@@ -253,7 +283,7 @@
           `${API_BASE}/${encodeURIComponent(fullId)}/customer-update`,
           {
             method: 'PUT',
-            body: JSON.stringify({ ...payload, items: cleanItems, purchaseType, giftWrap: isGift }),
+            body: JSON.stringify(cleanPayload),
           }
         );
         if (data.order) {
@@ -301,6 +331,7 @@
           if (!active) return;
           const receipts = readLocalReceipts();
           const localMatch = receipts.find((r) => String(r.id || '').toUpperCase() === fullId);
+          const hasCloudItems = Array.isArray(cloudStatus.items) && cloudStatus.items.length > 0;
           if (localMatch) {
             const merged = {
               ...localMatch,
@@ -308,8 +339,15 @@
               millNotes: cloudStatus.millNotes ?? localMatch.millNotes ?? '',
               deliveryType: cloudStatus.deliveryType || localMatch.deliveryType,
               purchaseType: cloudStatus.purchaseType || localMatch.purchaseType,
+              paymentMethod: cloudStatus.paymentMethod || localMatch.paymentMethod,
+              packagingPreference: cloudStatus.packagingPreference ?? localMatch.packagingPreference ?? '',
+              giftWrap: cloudStatus.giftWrap !== undefined ? Boolean(cloudStatus.giftWrap) : Boolean(localMatch.giftWrap),
+              items: hasCloudItems ? cloudStatus.items : (localMatch.items || []),
               itemCount: cloudStatus.itemCount || localMatch.itemCount,
               totalGrams: cloudStatus.totalGrams || localMatch.totalGrams,
+              subtotal: cloudStatus.subtotal !== undefined ? cloudStatus.subtotal : localMatch.subtotal,
+              discount: cloudStatus.discount !== undefined ? cloudStatus.discount : localMatch.discount,
+              giftFee: cloudStatus.giftFee !== undefined ? cloudStatus.giftFee : localMatch.giftFee,
               total: cloudStatus.total || localMatch.total,
               updatedAt: cloudStatus.updatedAt || localMatch.updatedAt,
               liveCloudSynced: true,
@@ -320,23 +358,24 @@
               {
                 id: cloudStatus.orderId,
                 orderId: cloudStatus.orderId,
-                customerName: 'عميل بن أبو كيان',
+                customerName: cloudStatus.customerFirstName || 'عميل بن أبو كيان',
                 customerPhone: 'محمي للخصوصية',
                 deliveryType: cloudStatus.deliveryType || '—',
                 customerAddress: 'محفوظ لدى المطحنة',
                 purchaseType: cloudStatus.purchaseType || 'شراء',
-                paymentMethod: 'مسجل بالطلب',
-                sourcePage: 'متجر بن أبو كيان',
+                paymentMethod: cloudStatus.paymentMethod || 'مسجل بالطلب',
+                packagingPreference: cloudStatus.packagingPreference || '',
+                sourcePage: cloudStatus.sourcePage || 'متجر بن أبو كيان',
                 status: cloudStatus.status,
                 millNotes: cloudStatus.millNotes || '',
                 notes: '',
-                giftWrap: false,
-                items: [],
+                giftWrap: Boolean(cloudStatus.giftWrap),
+                items: hasCloudItems ? cloudStatus.items : [],
                 itemCount: cloudStatus.itemCount || 0,
                 totalGrams: cloudStatus.totalGrams || 0,
-                subtotal: cloudStatus.total || 0,
-                discount: 0,
-                giftFee: 0,
+                subtotal: cloudStatus.subtotal !== undefined ? cloudStatus.subtotal : (cloudStatus.total || 0),
+                discount: cloudStatus.discount || 0,
+                giftFee: cloudStatus.giftFee || 0,
                 total: cloudStatus.total || 0,
                 createdAt: cloudStatus.createdAt,
                 updatedAt: cloudStatus.updatedAt,

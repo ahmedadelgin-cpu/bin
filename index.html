@@ -473,12 +473,14 @@
         unsubLiveOrder = API.subscribeOrderLive(orderId, (updated, source) => {
           if (!currentOrder || String(currentOrder.id).toUpperCase() !== String(updated.id).toUpperCase()) return;
           const prevSig = JSON.stringify([
-            currentOrder.status, currentOrder.millNotes, currentOrder.total,
-            currentOrder.itemCount, currentOrder.updatedAt, (currentOrder.items || []).length
+            currentOrder.status, currentOrder.millNotes, currentOrder.total, currentOrder.subtotal,
+            currentOrder.itemCount, currentOrder.customerName, currentOrder.paymentMethod,
+            currentOrder.updatedAt, (currentOrder.items || []).length
           ]);
           const nextSig = JSON.stringify([
-            updated.status, updated.millNotes, updated.total,
-            updated.itemCount, updated.updatedAt, (updated.items || []).length
+            updated.status, updated.millNotes, updated.total, updated.subtotal,
+            updated.itemCount, updated.customerName, updated.paymentMethod,
+            updated.updatedAt, (updated.items || []).length
           ]);
           if (prevSig === nextSig) return;
           renderOrder(updated, true);
@@ -500,10 +502,10 @@
         document.getElementById('ht-hero-edit-hint').classList.add('hidden');
         if (!fromLive) startLiveOrder(order.id);
 
-        const editable = !order.statusOnly && API.isCustomerEditable(order.status);
+        const editable = API.isCustomerEditable(order.status);
         document.getElementById('ht-open-edit-btn').classList.toggle('hidden', !editable);
         document.getElementById('ht-items-edit-btn').classList.toggle('hidden', !editable);
-        document.getElementById('ht-edit-locked-note').classList.toggle('hidden', editable || order.statusOnly);
+        document.getElementById('ht-edit-locked-note').classList.toggle('hidden', editable);
         document.getElementById('ht-full-link').href = `tracking.html?order=${encodeURIComponent(order.id)}`;
 
         document.getElementById('ht-id').textContent = order.id;
@@ -574,7 +576,7 @@
             <td class="py-3.5 font-mono text-stone-600 tabular-nums whitespace-nowrap">${fmtMoney(i.unitPrice)}</td>
             <td class="py-3.5 text-left font-mono font-extrabold text-[#1c120c] tabular-nums whitespace-nowrap">${fmtMoney((Number(i.unitPrice) || 0) * (Number(i.qty) || 1))}</td>
           </tr>`).join('')
-          : `<tr><td colspan="5" class="py-6 text-center text-xs text-stone-500">يتم عرض حالة الطلب المباشرة (${order.itemCount || 0} عبوة) مع إخفاء البيانات الشخصية لحماية الخصوصية.</td></tr>`;
+          : `<tr><td colspan="5" class="py-6 text-center text-xs text-stone-500">عدد العبوات في الطلب: <strong class="font-mono text-stone-800">${order.itemCount || 0} عبوة</strong> — يمكنك الضغط على «تعديل الطلب / إضافة بن» لتعديل الأصناف أو تحديثها مباشرة.</td></tr>`;
 
         document.getElementById('ht-subtotal').textContent = fmtMoney(order.subtotal);
         const discRow = document.getElementById('ht-discount-row');
@@ -705,7 +707,7 @@
       }
 
       function openEditModal() {
-        if (!currentOrder || currentOrder.statusOnly || !API.isCustomerEditable(currentOrder.status)) return;
+        if (!currentOrder || !API.isCustomerEditable(currentOrder.status)) return;
         document.getElementById('he-error').classList.add('hidden');
         document.getElementById('he-subtitle').textContent = `رقم الطلب: ${currentOrder.id}`;
         draftItems = (currentOrder.items || []).map((i) => ({ ...i }));
@@ -727,15 +729,13 @@
       });
 
       document.getElementById('ht-hero-edit-btn').addEventListener('click', () => {
-        if (currentOrder && !currentOrder.statusOnly && API.isCustomerEditable(currentOrder.status)) {
+        if (currentOrder && API.isCustomerEditable(currentOrder.status)) {
           openEditModal();
           return;
         }
         const hint = document.getElementById('ht-hero-edit-hint');
         hint.textContent = currentOrder
-          ? (currentOrder.statusOnly
-            ? 'للتعديل الكامل، يرجى فتح الطلب من الجهاز الذي تم منه الإنشاء.'
-            : 'هذا الطلب دخل مرحلة التعبئة أو التسليم، لذلك تم إغلاق التعديل الإلكتروني.')
+          ? 'هذا الطلب دخل مرحلة التعبئة أو التسليم، لذلك تم إغلاق التعديل الإلكتروني.'
           : 'أدخل رقم الطلب أو رقم الهاتف في خانة البحث أعلاه ثم اضغط «متابعة الطلب» لفتح نافذة تعديل الطلب وإضافة أصناف جديدة.';
         hint.classList.remove('hidden');
         document.getElementById('home-track-input').focus();
@@ -834,7 +834,7 @@
         }
         const picker = ensureHomePicker();
         if (picker) {
-          const check = picker.validate({ requireAddress: false });
+          const check = picker.validate({ requireAddress: false, requireIdentity: !currentOrder.statusOnly });
           if (!check.ok) {
             errBox.textContent = check.error;
             errBox.classList.remove('hidden');
@@ -842,6 +842,11 @@
           }
         }
         const vals = picker ? picker.getValues() : {};
+        if (!draftItems.length) {
+          errBox.textContent = 'يجب إضافة صنف بن واحد على الأقل من القائمة أعلاه قبل حفظ التعديلات.';
+          errBox.classList.remove('hidden');
+          return;
+        }
         saveBtn.disabled = true;
         saveBtn.textContent = 'جاري حفظ ومزامنة التعديلات...';
         try {

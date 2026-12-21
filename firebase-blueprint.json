@@ -195,6 +195,46 @@
           "type": "number",
           "description": "Final order total in EGP."
         },
+        "customerFirstName": {
+          "type": "string",
+          "description": "Customer first name only (no phone or street address).",
+          "maxLength": 60
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Payment method label.",
+          "maxLength": 80
+        },
+        "packagingPreference": {
+          "type": "string",
+          "description": "Packaging preference label.",
+          "maxLength": 120
+        },
+        "sourcePage": {
+          "type": "string",
+          "description": "Storefront page where order started.",
+          "maxLength": 80
+        },
+        "giftWrap": {
+          "type": "boolean",
+          "description": "Whether gift wrapping is enabled."
+        },
+        "items": {
+          "type": "array",
+          "description": "Non-PII coffee line items mirrored for full order tracking."
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "Items subtotal in EGP."
+        },
+        "discount": {
+          "type": "number",
+          "description": "Wholesale discount in EGP."
+        },
+        "giftFee": {
+          "type": "number",
+          "description": "Gift wrap fee in EGP."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time",
