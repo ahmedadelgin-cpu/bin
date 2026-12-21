@@ -41,15 +41,17 @@
 
       <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-6 text-sm font-medium text-[#d8b590]">
         <a href="index.html" aria-current="page" class="text-white font-bold underline underline-offset-8 decoration-2 decoration-[#b67d46] whitespace-nowrap shrink-0">الرئيسية</a>
-        <a href="shopping.html" class="hover:text-white transition-colors whitespace-nowrap shrink-0">قائمة الشراء</a>
+        <a href="shopping.html" class="hover:text-white transition-colors whitespace-nowrap shrink-0">قائمة الشراء الموحدة</a>
         <a href="tracking.html" class="hover:text-white transition-colors whitespace-nowrap shrink-0">متابعة الطلب</a>
+        <a href="#best-sellers" class="hover:text-white transition-colors whitespace-nowrap shrink-0">الأكثر مبيعاً</a>
       </nav>
 
       <div class="flex items-center gap-3 shrink-0">
-        <button type="button" data-open-cart="true" aria-label="فتح السلة" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#b67d46] hover:bg-[#9c6737] text-[#1c120c] font-bold text-sm rounded-lg transition-colors whitespace-nowrap shrink-0">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-          <span>السلة</span>
-          <span data-cart-badge class="font-mono text-xs font-bold bg-[#1c120c] text-[#f6ede3] min-w-[20px] h-5 px-1.5 rounded-md inline-flex items-center justify-center">0</span>
+        <button type="button" data-open-cart="true" aria-label="فتح السلة" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#b67d46] hover:bg-[#9c6737] text-[#1c120c] font-bold text-xs sm:text-sm rounded-xl transition-colors whitespace-nowrap shrink-0 shadow-sm">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span>السلة (<span data-cart-badge class="font-mono">0</span>)</span>
+          <span class="opacity-50 hidden sm:inline">|</span>
+          <span data-cart-total class="font-mono text-xs font-extrabold hidden sm:inline">0 ج.م</span>
         </button>
       </div>
     </div>
@@ -78,57 +80,75 @@
         </div>
       </div>
 
-      <!-- 4 Coffee Showcase Images -->
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5">
-        <a href="turkish.html" class="group block overflow-hidden rounded-2xl border border-white/10 bg-[#28170f]">
-          <div class="aspect-square overflow-hidden">
-            <img src="/src/assets/images/coffee_turkish_blend_1797691373560.jpg" alt="بن تركي ومحوج أبو كيان" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-          </div>
-          <div class="p-3 text-center">
-            <p class="text-xs sm:text-sm font-bold text-[#f6ede3]">بن تركي ومحوج</p>
-            <p class="text-[11px] text-[#d8b590] mt-0.5">21 صنفاً</p>
-          </div>
-        </a>
-        <a href="specialty.html" class="group block overflow-hidden rounded-2xl border border-white/10 bg-[#28170f]">
-          <div class="aspect-square overflow-hidden">
-            <img src="/src/assets/images/coffee_specialty_pourover_1797691376824.jpg" alt="بن عالمي ومختص" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-          </div>
-          <div class="p-3 text-center">
-            <p class="text-xs sm:text-sm font-bold text-[#f6ede3]">عالمي ومختص</p>
-            <p class="text-[11px] text-[#d8b590] mt-0.5">21 صنفاً</p>
+      <!-- 4 White-Framed Coffee Showcase Tiles -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-5 max-w-5xl mx-auto">
+        <a href="turkish.html" class="group block rounded-2xl bg-white p-2 shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="aspect-square overflow-hidden rounded-xl bg-stone-100 relative">
+            <img src="/src/assets/images/coffee_turkish_cardamom_1797695258090.jpg" alt="بن تركي ومحوج أبو كيان" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 py-2 text-center">
+              <p class="text-xs sm:text-sm font-bold text-white">بن تركي ومحوج</p>
+              <p class="text-[10px] text-[#f3d4aa]">21 صنفاً</p>
+            </div>
           </div>
         </a>
-        <a href="espresso.html" class="group block overflow-hidden rounded-2xl border border-white/10 bg-[#28170f]">
-          <div class="aspect-square overflow-hidden">
+        <a href="specialty.html" class="group block rounded-2xl bg-white p-2 shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="aspect-square overflow-hidden rounded-xl bg-stone-100 relative">
+            <img src="/src/assets/images/coffee_chemex_filter_1797695260028.jpg" alt="بن عالمي ومختص" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 py-2 text-center">
+              <p class="text-xs sm:text-sm font-bold text-white">عالمي ومختص</p>
+              <p class="text-[10px] text-[#f3d4aa]">21 صنفاً</p>
+            </div>
+          </div>
+        </a>
+        <a href="espresso.html" class="group block rounded-2xl bg-white p-2 shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="aspect-square overflow-hidden rounded-xl bg-stone-100 relative">
             <img src="/src/assets/images/coffee_espresso_crema_1797691376974.jpg" alt="بن إسبريسو إيطالي" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-          </div>
-          <div class="p-3 text-center">
-            <p class="text-xs sm:text-sm font-bold text-[#f6ede3]">إسبريسو</p>
-            <p class="text-[11px] text-[#d8b590] mt-0.5">21 صنفاً</p>
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 py-2 text-center">
+              <p class="text-xs sm:text-sm font-bold text-white">إسبريسو</p>
+              <p class="text-[10px] text-[#f3d4aa]">21 صنفاً</p>
+            </div>
           </div>
         </a>
-        <a href="flavored.html" class="group block overflow-hidden rounded-2xl border border-white/10 bg-[#28170f]">
-          <div class="aspect-square overflow-hidden">
-            <img src="/src/assets/images/coffee_arabic_dallah_1797691378227.jpg" alt="بن فرنساوي وقهوة عربية" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
-          </div>
-          <div class="p-3 text-center">
-            <p class="text-xs sm:text-sm font-bold text-[#f6ede3]">فرنساوي وعربي</p>
-            <p class="text-[11px] text-[#d8b590] mt-0.5">21 صنفاً</p>
+        <a href="flavored.html" class="group block rounded-2xl bg-white p-2 shadow-xl hover:-translate-y-1 transition-all duration-300">
+          <div class="aspect-square overflow-hidden rounded-xl bg-stone-100 relative">
+            <img src="/src/assets/images/coffee_saudi_blonde_1797695321458.jpg" alt="بن فرنساوي وقهوة عربية" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+            <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 py-2 text-center">
+              <p class="text-xs sm:text-sm font-bold text-white">فرنساوي وعربي</p>
+              <p class="text-[10px] text-[#f3d4aa]">21 صنفاً</p>
+            </div>
           </div>
         </a>
       </div>
     </div>
   </section>
 
-  <!-- Quick Category Strip -->
-  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 -mt-6 relative z-30">
-    <div class="bg-white rounded-2xl shadow-md border border-stone-200 p-2 flex flex-wrap gap-2 items-center">
-      <a href="turkish.html" class="flex-1 min-w-[130px] text-center px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-800 hover:bg-[#f6ede3] transition-colors whitespace-nowrap">التركي والمحوج (21)</a>
-      <a href="specialty.html" class="flex-1 min-w-[130px] text-center px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-800 hover:bg-[#f6ede3] transition-colors whitespace-nowrap">عالمي ومختص (21)</a>
-      <a href="espresso.html" class="flex-1 min-w-[130px] text-center px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-800 hover:bg-[#f6ede3] transition-colors whitespace-nowrap">إسبريسو (21)</a>
-      <a href="flavored.html" class="flex-1 min-w-[130px] text-center px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-stone-800 hover:bg-[#f6ede3] transition-colors whitespace-nowrap">فرنساوي وعربي (21)</a>
-      <a href="#best-sellers" class="flex-1 min-w-[130px] text-center px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#28170f] text-[#f6ede3] transition-colors whitespace-nowrap">الأكثر مبيعاً</a>
-      <a href="#track-order" class="flex-1 min-w-[130px] text-center px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-[#593624] hover:bg-[#f6ede3] transition-colors whitespace-nowrap">متابعة طلبك</a>
+  <!-- Floating Category Icon Pill Bar (Matches Screenshot Structure) -->
+  <div class="max-w-7xl w-full mx-auto px-4 sm:px-6 -mt-7 relative z-30">
+    <div class="bg-white rounded-3xl shadow-lg border border-stone-200 p-2.5 flex flex-wrap gap-2 items-center justify-center">
+      <a href="turkish.html" class="flex-1 min-w-[138px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-stone-800 hover:bg-[#f6ede3] transition-colors whitespace-nowrap">
+        <svg class="w-4 h-4 text-[#8f5c3e] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8h1a4 4 0 110 8h-1M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8zM6 2v3M10 2v3M14 2v3"/></svg>
+        <span>التركي والمحوج (21)</span>
+      </a>
+      <a href="specialty.html" class="flex-1 min-w-[138px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-stone-800 hover:bg-[#f6ede3] transition-colors whitespace-nowrap">
+        <svg class="w-4 h-4 text-[#2e5a44] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M3 12h18M12 3a15 15 0 010 18M12 3a15 15 0 000 18"/></svg>
+        <span>عالمي ومختص (21)</span>
+      </a>
+      <a href="espresso.html" class="flex-1 min-w-[125px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-stone-800 hover:bg-[#f6ede3] transition-colors whitespace-nowrap">
+        <svg class="w-4 h-4 text-[#b67d46] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h7l-1 8 10-12h-7l1-8z"/></svg>
+        <span>إسبريسو (21)</span>
+      </a>
+      <a href="flavored.html" class="flex-1 min-w-[138px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-stone-800 hover:bg-[#f6ede3] transition-colors whitespace-nowrap">
+        <svg class="w-4 h-4 text-[#9b6b28] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.8h6.1l-4.9 3.6 1.9 5.8-5-3.6-5 3.6 1.9-5.8-4.9-3.6h6.1L12 3z"/></svg>
+        <span>فرنساوي وعربي (21)</span>
+      </a>
+      <a href="#best-sellers" class="flex-1 min-w-[132px] inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold bg-[#28170f] text-[#f6ede3] shadow-sm hover:bg-[#3d2417] transition-colors whitespace-nowrap">
+        <svg class="w-4 h-4 text-[#f59e0b] shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2c.5 3.2-1.5 5.2-1.5 8a3.5 3.5 0 007 0c0-1.5-.6-2.9-1.5-4.1 2.7 1.3 4.5 4.2 4.5 7.4A8.5 8.5 0 0112 22a8.5 8.5 0 01-8.5-8.7C3.5 8.6 6.8 4.4 12 2z"/></svg>
+        <span>الأكثر مبيعاً</span>
+      </a>
+      <a href="#track-order" class="flex-1 min-w-[128px] inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-2xl text-xs sm:text-sm font-bold text-[#593624] hover:bg-[#f6ede3] transition-colors whitespace-nowrap">
+        <svg class="w-4 h-4 text-[#593624] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        <span>متابعة طلبك</span>
+      </a>
     </div>
   </div>
 
@@ -254,6 +274,8 @@
   </footer>
 
   <script src="catalog-data.js"></script>
+  <script src="countries-data.js"></script>
+  <script src="locations-data.js"></script>
   <script src="orders-api.js"></script>
   <script src="cart-store.js"></script>
   <script>
@@ -272,16 +294,22 @@
       function renderCard(p) {
         const sel = selections[p.id];
         const price = window.abukayanCalcPrice(p.pricePerKg, sel.weight);
+        const badge = p.tag || 'إصدار خاص';
         return `
-          <article data-pid="${p.id}" class="bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
-            <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
-              <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover" />
+          <article data-pid="${p.id}" class="bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col hover:shadow-lg transition-all duration-300 group">
+            <div class="aspect-[4/3] bg-stone-100 overflow-hidden relative cursor-zoom-in" data-lightbox-id="${p.id}">
+              <span class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-lg bg-[#1c120c]/85 backdrop-blur-sm text-[#f6ede3] text-[10px] font-bold shadow-sm">${esc(badge)}</span>
+              <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-3 py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-1.5 text-[11px] font-bold text-white">
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+                <span>قف بالماوس أو اضغط لعرض الصورة بوضوح</span>
+              </div>
             </div>
             <div class="p-5 flex-1 flex flex-col gap-3">
               <div class="space-y-1">
-                <p class="text-[11px] text-[#8f5c3e] font-medium">${esc(p.origin)} · ${p.pricePerKg} ج.م/كجم</p>
+                <p class="text-[11px] text-[#8f5c3e] font-bold">${esc(p.origin)} · ${p.pricePerKg} ج.م/كجم</p>
                 <h3 class="font-display text-base font-bold text-stone-900">${esc(p.name)}</h3>
-                <p class="text-xs text-stone-600 leading-relaxed">${esc(p.desc)}</p>
+                <p class="text-xs text-stone-500 font-medium">لأصحاب الذوق الرفيع والتميز — ${esc(p.desc)}</p>
               </div>
               <div class="grid grid-cols-2 gap-2 pt-1">
                 <select aria-label="درجة التحميص" data-sel-roast="${p.id}" class="h-9 px-2.5 text-xs font-bold bg-[#faf7f2] border border-stone-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]">

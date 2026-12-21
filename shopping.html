@@ -41,10 +41,11 @@
         <a href="tracking.html" class="hover:text-white transition-colors whitespace-nowrap shrink-0">متابعة الطلب</a>
       </nav>
 
-      <button type="button" data-open-cart="true" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#b67d46] hover:bg-[#9c6737] text-[#1c120c] font-bold text-sm rounded-lg transition-colors whitespace-nowrap shrink-0">
-        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-        <span>السلة</span>
-        <span data-cart-badge class="font-mono text-xs font-bold bg-[#1c120c] text-[#f6ede3] min-w-[20px] h-5 px-1.5 rounded-md inline-flex items-center justify-center">0</span>
+      <button type="button" data-open-cart="true" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#b67d46] hover:bg-[#9c6737] text-[#1c120c] font-bold text-xs sm:text-sm rounded-xl transition-colors whitespace-nowrap shrink-0">
+        <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span>السلة (<span data-cart-badge class="font-mono">0</span>)</span>
+        <span class="opacity-50 hidden sm:inline">|</span>
+        <span data-cart-total class="font-mono text-xs font-extrabold hidden sm:inline">0 ج.م</span>
       </button>
     </div>
   </header>
@@ -91,6 +92,8 @@
   </footer>
 
   <script src="catalog-data.js"></script>
+  <script src="countries-data.js"></script>
+  <script src="locations-data.js"></script>
   <script src="orders-api.js"></script>
   <script src="cart-store.js"></script>
   <script>
@@ -108,16 +111,22 @@
       function cardHTML(p) {
         const sel = selections[p.id];
         const price = window.abukayanCalcPrice(p.pricePerKg, sel.weight);
+        const badge = p.tag || 'إصدار خاص';
         return `
-          <article data-pid="${p.id}" class="bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col hover:shadow-md transition-shadow">
-            <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
-              <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover" />
+          <article data-pid="${p.id}" class="bg-white rounded-2xl border border-stone-200 overflow-hidden flex flex-col hover:shadow-lg transition-all duration-300 group">
+            <div class="aspect-[4/3] bg-stone-100 overflow-hidden relative cursor-zoom-in" data-lightbox-id="${p.id}">
+              <span class="absolute top-2.5 right-2.5 z-10 px-2 py-0.5 rounded-md bg-[#1c120c]/85 backdrop-blur-sm text-[#f6ede3] text-[10px] font-bold shadow-sm">${esc(badge)}</span>
+              <img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-2.5 py-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center gap-1 text-[10px] font-bold text-white">
+                <svg class="w-3 h-3 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="M21 21l-4.35-4.35M11 8v6M8 11h6"/></svg>
+                <span>قف بالماوس أو اضغط لعرض الصورة بوضوح</span>
+              </div>
             </div>
             <div class="p-4 flex-1 flex flex-col gap-2.5">
               <div>
-                <p class="text-[11px] text-[#8f5c3e] font-medium">${esc(p.origin)} · ${p.pricePerKg} ج.م/كجم</p>
+                <p class="text-[11px] text-[#8f5c3e] font-bold">${esc(p.origin)} · ${p.pricePerKg} ج.م/كجم</p>
                 <h3 class="font-display text-sm sm:text-base font-bold text-stone-900 mt-0.5">${esc(p.name)}</h3>
-                <p class="text-xs text-stone-600 mt-1 leading-relaxed">${esc(p.desc)}</p>
+                <p class="text-xs text-stone-500 mt-1 leading-relaxed">لأصحاب الذوق الرفيع والتميز — ${esc(p.desc)}</p>
               </div>
               <div class="grid grid-cols-2 gap-1.5">
                 <select aria-label="درجة التحميص" data-field="roast" data-id="${p.id}" class="h-8 px-2 text-[11px] font-bold bg-[#faf7f2] border border-stone-200 rounded-lg focus:outline-none">

@@ -45,9 +45,11 @@
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" data-open-cart="true" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#b67d46] hover:bg-[#9c6737] text-[#1c120c] font-bold text-xs sm:text-sm rounded-lg whitespace-nowrap shrink-0">
-          <span>السلة</span>
-          <span data-cart-badge class="font-mono text-xs font-bold bg-[#1c120c] text-[#f6ede3] min-w-[20px] h-5 px-1.5 rounded-md inline-flex items-center justify-center">0</span>
+        <button type="button" data-open-cart="true" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#b67d46] hover:bg-[#9c6737] text-[#1c120c] font-bold text-xs sm:text-sm rounded-xl whitespace-nowrap shrink-0">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span>السلة (<span data-cart-badge class="font-mono">0</span>)</span>
+          <span class="opacity-50 hidden sm:inline">|</span>
+          <span data-cart-total class="font-mono text-xs font-extrabold hidden sm:inline">0 ج.م</span>
         </button>
       </div>
     </div>
@@ -333,6 +335,8 @@
   </footer>
 
   <script src="catalog-data.js"></script>
+  <script src="countries-data.js"></script>
+  <script src="locations-data.js"></script>
   <script src="orders-api.js"></script>
   <script src="cart-store.js"></script>
   <script>
@@ -403,7 +407,22 @@
         }
 
         document.getElementById('res-cust-name').textContent = order.customerName;
-        document.getElementById('res-cust-phone').textContent = order.customerPhone;
+        const phoneEl = document.getElementById('res-cust-phone');
+        const cObj =
+          (order.addressDetails?.countryCode && window.abukayanFindCountryByIso
+            ? window.abukayanFindCountryByIso(order.addressDetails.countryCode)
+            : null) ||
+          (order.customerPhone && window.abukayanFindCountryByPhone
+            ? window.abukayanFindCountryByPhone(order.customerPhone)?.country
+            : null) ||
+          (order.addressDetails?.country && window.abukayanMatchCountryByName
+            ? window.abukayanMatchCountryByName(order.addressDetails.country)
+            : null);
+        if (cObj && window.abukayanFlagImgHtml) {
+          phoneEl.innerHTML = `<span class="inline-flex items-center gap-1.5" dir="ltr">${window.abukayanFlagImgHtml(cObj, 'w-4 h-3')}<span>${esc(order.customerPhone || '—')}</span></span>`;
+        } else {
+          phoneEl.textContent = order.customerPhone || '—';
+        }
         document.getElementById('res-cust-addr').textContent = order.customerAddress || 'استلام من المطحنة';
         document.getElementById('res-delivery').textContent = order.deliveryType || '—';
         document.getElementById('res-payment').textContent = `الدفع: ${order.paymentMethod || 'الدفع عند الاستلام'}`;

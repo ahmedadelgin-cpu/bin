@@ -589,9 +589,12 @@ app.post('/api/orders/seed', requireMillAuth, (_req, res) => {
 
 // --- Safe Static Assets (strict allowlist; never exposes server.js/package.json) ---
 app.use('/src/assets/images', express.static(path.join(__dirname, 'src/assets/images')));
+app.use('/src/assets/flags', express.static(path.join(__dirname, 'src/assets/flags')));
 
 const publicScripts = [
   '/catalog-data.js',
+  '/countries-data.js',
+  '/locations-data.js',
   '/orders-api.js',
   '/cart-store.js',
   '/firebase-service.js',
