@@ -33,26 +33,24 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased">
 
-  <!-- 3-Zone Top Bar -->
-  <header class="no-print bg-[#1c120c] text-[#f6ede3] sticky top-0 z-40 border-b border-[#3d2417]">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
-      <a href="index.html" class="font-display text-lg sm:text-xl font-bold whitespace-nowrap shrink-0">بن أبو كيان</a>
+  <!-- Clean White Sticky Top Bar (Matches Screenshots 1–3) -->
+  <header class="no-print bg-white text-stone-900 sticky top-0 z-40 border-b border-stone-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-6">
+      <a href="index.html" class="font-display text-lg sm:text-xl font-extrabold text-[#1c120c] tracking-tight whitespace-nowrap shrink-0">بن أبو كيان</a>
 
-      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-[#d8b590]">
-        <a href="index.html" class="hover:text-white whitespace-nowrap shrink-0">الرئيسية</a>
-        <a href="shopping.html" class="hover:text-white whitespace-nowrap shrink-0">قائمة الشراء</a>
-        <a href="tracking.html" aria-current="page" class="text-white font-bold underline underline-offset-8 decoration-2 decoration-[#b67d46] whitespace-nowrap shrink-0">متابعة الطلب</a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-500">
+        <a href="index.html" class="hover:text-[#1c120c] transition-colors whitespace-nowrap shrink-0">الرئيسية</a>
+        <a href="shopping.html" class="hover:text-[#1c120c] transition-colors whitespace-nowrap shrink-0">قائمة الشراء الموحدة</a>
+        <a href="tracking.html" aria-current="page" class="text-[#1c120c] font-extrabold underline underline-offset-[10px] decoration-2 decoration-[#8f5c3e] whitespace-nowrap shrink-0">متابعة الطلب</a>
       </nav>
 
       <div class="flex items-center gap-2 shrink-0">
-        <a href="shopping.html" class="hidden sm:inline-flex items-center justify-center min-h-[40px] px-4 py-2 bg-[#f6ede3] hover:bg-white text-[#1c120c] font-bold text-xs sm:text-sm rounded-xl whitespace-nowrap shrink-0 transition-colors">
+        <a href="shopping.html" class="inline-flex items-center justify-center min-h-[38px] px-4 py-1.5 bg-[#8f5c3e] hover:bg-[#70462e] text-white font-bold text-xs sm:text-sm rounded-xl whitespace-nowrap shrink-0 transition-colors shadow-sm">
           متابعة التسوق
         </a>
-        <button type="button" data-open-cart="true" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#b67d46] hover:bg-[#9c6737] text-[#1c120c] font-bold text-xs sm:text-sm rounded-xl whitespace-nowrap shrink-0">
+        <button type="button" data-open-cart="true" class="hidden sm:inline-flex items-center gap-1.5 min-h-[38px] px-3.5 py-1.5 bg-[#f6ede3] hover:bg-[#ead8c3] text-[#1c120c] border border-[#d8b590] font-bold text-xs rounded-xl whitespace-nowrap shrink-0 transition-colors">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-          <span>السلة (<span data-cart-badge class="font-mono">0</span>)</span>
-          <span class="opacity-50 hidden sm:inline">|</span>
-          <span data-cart-total class="font-mono text-xs font-extrabold hidden sm:inline">0 ج.م</span>
+          <span>(<span data-cart-badge class="font-mono">0</span>)</span>
         </button>
       </div>
     </div>
@@ -71,27 +69,27 @@
       </button>
     </div>
 
-    <!-- Search Card -->
-    <section class="no-print bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 space-y-4">
+    <!-- Search Card (Matches Screenshot 1) -->
+    <section class="no-print bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
       <div class="max-w-2xl space-y-1.5">
-        <p class="text-xs font-bold text-[#8f5c3e]">خدمة عملاء مطحنة أبو كيان</p>
-        <h1 class="font-display text-2xl sm:text-3xl font-bold text-stone-900">تتبع حالة طلبك أو عدّل عليه وأضف أصناف بن جديدة</h1>
-        <p class="text-sm text-stone-600">
-          أدخل رقم الطلب (مثال: <span class="font-mono font-bold">AK-202701</span>) أو رقم الهاتف المسجل عند الشراء لمتابعة مرحلة التحميص والطحن أو تعديل الطلب على نفس الرقم.
+        <p class="text-xs font-bold text-[#8f5c3e]">خدمة عملاء بن أبو كيان</p>
+        <h1 class="font-display text-2xl sm:text-3xl font-extrabold text-[#1c120c] leading-snug">تتبع حالة طلبك أو عدّل عليه وأضف أصناف بن جديدة</h1>
+        <p class="text-sm text-stone-500 leading-relaxed">
+          أدخل رقم الطلب (مثال: <span class="font-mono font-bold text-stone-700">AK-202701</span>) أو رقم الهاتف المسجل عند الشراء لمتابعة مرحلة التحميص والطحن أو تعديل الطلب وإضافة أصناف بن أخرى على نفس رقم الطلب.
         </p>
       </div>
 
-      <form id="track-search-form" class="flex flex-col sm:flex-row gap-3 max-w-3xl">
+      <form id="track-search-form" class="flex flex-col sm:flex-row gap-3">
         <label for="track-input" class="sr-only">رقم الطلب أو رقم الهاتف</label>
-        <input id="track-input" type="text" placeholder="أدخل رقم الطلب أو رقم الهاتف..." class="flex-1 h-12 px-4 text-sm font-mono bg-[#faf7f2] border border-stone-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8f5c3e]" />
-        <button type="submit" class="h-12 px-6 bg-[#28170f] hover:bg-[#3d2417] text-[#f6ede3] text-sm font-bold rounded-xl whitespace-nowrap shrink-0 transition-colors">
+        <input id="track-input" type="text" placeholder="أدخل رقم الطلب أو رقم الهاتف..." class="flex-1 h-12 px-4 text-sm font-mono bg-[#faf7f2] border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#8f5c3e] focus:bg-white transition-colors" />
+        <button type="submit" class="h-12 px-7 bg-[#1c120c] hover:bg-[#3d2417] text-white text-sm font-bold rounded-xl whitespace-nowrap shrink-0 transition-colors">
           بحث عن الطلب
         </button>
-        <button id="hero-edit-order-btn" type="button" class="h-12 px-5 bg-[#8f5c3e] hover:bg-[#70462e] text-white text-sm font-bold rounded-xl whitespace-nowrap shrink-0 transition-colors">
+        <button id="hero-edit-order-btn" type="button" class="h-12 px-6 bg-[#8f5c3e] hover:bg-[#70462e] text-white text-sm font-bold rounded-xl whitespace-nowrap shrink-0 transition-colors">
           تعديل الطلب / إضافة بن
         </button>
       </form>
-      <p id="hero-edit-hint" class="hidden text-xs font-bold text-[#593624] bg-[#f6ede3] border border-[#d8b590] rounded-xl px-4 py-2.5 max-w-3xl"></p>
+      <p id="hero-edit-hint" class="hidden text-xs font-bold text-[#593624] bg-[#f6ede3] border border-[#d8b590] rounded-xl px-4 py-2.5"></p>
     </section>
 
     <!-- Not Found / Empty -->
@@ -110,24 +108,24 @@
       <button id="dismiss-edit-success-btn" type="button" class="px-3 py-1.5 text-xs font-bold text-emerald-900 bg-white border border-emerald-200 rounded-lg">إغلاق</button>
     </div>
 
-    <!-- Tracked Order Result -->
+    <!-- Tracked Order Result (Matches Screenshots 1–3) -->
     <section id="track-result" class="hidden space-y-6">
-      <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 space-y-6">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-5">
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-100 pb-5">
           <div>
-            <p class="text-xs text-stone-500">رقم الطلب</p>
-            <h2 id="res-id" class="font-mono text-2xl font-bold text-stone-900 mt-0.5 tabular-nums">AK-000000</h2>
-            <p id="res-date" class="font-mono text-xs text-stone-500 mt-1 tabular-nums">—</p>
+            <p class="text-xs text-stone-400 font-medium">رقم الطلب</p>
+            <h2 id="res-id" class="font-mono text-2xl sm:text-[26px] font-extrabold text-[#1c120c] mt-0.5 tabular-nums tracking-tight">AK-000000</h2>
+            <p id="res-date" class="font-mono text-[11px] text-stone-400 mt-1 tabular-nums">—</p>
             <p id="res-live-sync-note" class="no-print hidden text-[11px] font-bold text-emerald-700 mt-1.5">تم تحديث حالة الطلب تلقائياً ✓</p>
           </div>
           <div class="flex flex-wrap items-center gap-2.5">
             <div class="text-right sm:text-left ml-2">
-              <p class="text-xs text-stone-500">الحالة الحالية بالمطحنة</p>
-              <p id="res-status-badge" class="text-sm font-bold text-[#593624] mt-0.5">—</p>
+              <p class="text-[11px] text-stone-400">الحالة الحالية بالمطحنة</p>
+              <p id="res-status-badge" class="text-sm font-extrabold text-[#8f5c3e] mt-0.5">—</p>
             </div>
-            <button id="open-customer-edit-btn" type="button" class="no-print h-10 px-4 text-xs font-bold bg-[#8f5c3e] hover:bg-[#70462e] text-white rounded-lg transition-colors">تعديل الطلب / إضافة بن</button>
-            <button id="refresh-status-btn" type="button" class="no-print h-10 px-4 text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-lg transition-colors">تحديث الحالة</button>
-            <button id="print-receipt-btn" type="button" class="no-print h-10 px-4 text-xs font-bold bg-[#28170f] hover:bg-[#3d2417] text-white rounded-lg transition-colors">طباعة الملخص</button>
+            <button id="open-customer-edit-btn" type="button" class="no-print h-10 px-4 text-xs font-bold bg-[#8f5c3e] hover:bg-[#70462e] text-white rounded-xl transition-colors whitespace-nowrap">تعديل الطلب / إضافة بن</button>
+            <button id="refresh-status-btn" type="button" class="no-print h-10 px-4 text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-800 rounded-xl transition-colors whitespace-nowrap">تحديث الحالة</button>
+            <button id="print-receipt-btn" type="button" class="no-print h-10 px-4 text-xs font-bold bg-[#1c120c] hover:bg-[#3d2417] text-white rounded-xl transition-colors whitespace-nowrap">طباعة الملخص</button>
           </div>
         </div>
 
@@ -136,7 +134,7 @@
         </p>
 
         <div>
-          <p class="text-xs font-bold text-stone-500 mb-3">مراحل تجهيز وتحميص الطلب</p>
+          <p class="text-xs font-bold text-stone-500 mb-3.5">مراحل تجهيز وتحميص الطلب</p>
           <div id="stages-stepper" class="grid grid-cols-1 sm:grid-cols-5 gap-3"></div>
         </div>
 
@@ -146,47 +144,47 @@
         </div>
       </div>
 
-      <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 space-y-6">
+      <div class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-6">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <h3 class="font-display text-lg font-bold text-stone-900">تفاصيل الطلب ومواصفات البن</h3>
-          <button id="items-section-edit-btn" type="button" class="no-print h-9 px-4 text-xs font-bold bg-[#f6ede3] hover:bg-[#ead8c3] text-[#28170f] border border-[#d8b590] rounded-lg transition-colors self-start sm:self-auto">
+          <h3 class="font-display text-lg sm:text-xl font-extrabold text-[#1c120c]">تفاصيل الطلب ومواصفات البن</h3>
+          <button id="items-section-edit-btn" type="button" class="no-print h-9 px-4 text-xs font-bold bg-[#f6ede3] hover:bg-[#ead8c3] text-[#593624] border border-[#d8b590] rounded-xl transition-colors self-start sm:self-auto whitespace-nowrap">
             + إضافة صنف آخر / تعديل الطلب
           </button>
         </div>
 
-        <div id="res-details-card" class="space-y-3"></div>
+        <div id="res-details-card"></div>
 
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto pt-1">
           <table class="w-full text-right border-collapse text-sm">
             <thead>
-              <tr class="border-b border-stone-200 text-xs font-bold text-stone-500">
-                <th class="py-3">صنف البن</th>
-                <th class="py-3">المواصفات (التحميص / الوزن / الطحن)</th>
-                <th class="py-3 text-center">الكمية</th>
-                <th class="py-3">السعر</th>
-                <th class="py-3 text-left">الإجمالي</th>
+              <tr class="border-b border-stone-100 text-xs font-bold text-stone-400">
+                <th class="py-3 font-semibold">صنف البن</th>
+                <th class="py-3 font-semibold">القسم</th>
+                <th class="py-3 text-center font-semibold">الكمية</th>
+                <th class="py-3 font-semibold">السعر</th>
+                <th class="py-3 text-left font-semibold">الإجمالي</th>
               </tr>
             </thead>
             <tbody id="res-items-tbody" class="divide-y divide-stone-100"></tbody>
           </table>
         </div>
 
-        <div class="border-t border-stone-200 pt-4 space-y-1.5 text-sm">
-          <div class="flex justify-between text-stone-600">
+        <div class="border-t border-stone-100 pt-5 space-y-2 text-sm">
+          <div class="flex justify-between text-stone-500">
             <span>المجموع الفرعي</span>
-            <span id="res-subtotal" class="font-mono tabular-nums">0 ج.م</span>
+            <span id="res-subtotal" class="font-mono font-semibold text-stone-700 tabular-nums">0 ج.م</span>
           </div>
           <div id="res-discount-row" class="hidden flex justify-between text-emerald-700 font-bold">
             <span>خصم الجملة (8%)</span>
             <span id="res-discount" class="font-mono tabular-nums">-0 ج.م</span>
           </div>
-          <div class="flex justify-between text-stone-600">
+          <div class="flex justify-between text-stone-500">
             <span>التغليف</span>
-            <span id="res-gift-fee" class="font-mono tabular-nums">0 ج.م</span>
+            <span id="res-gift-fee" class="font-mono font-semibold text-stone-700 tabular-nums">0 ج.م</span>
           </div>
-          <div class="flex justify-between items-baseline border-t border-stone-200 pt-3 text-base font-bold text-stone-900">
-            <span>الإجمالي النهائي</span>
-            <span id="res-total" class="font-mono text-xl text-[#593624] tabular-nums">0 ج.م</span>
+          <div class="flex justify-between items-baseline border-t border-stone-100 pt-4 text-base sm:text-lg font-extrabold text-[#1c120c]">
+            <span>الإجمالي</span>
+            <span id="res-total" class="font-mono text-2xl font-extrabold text-[#1c120c] tabular-nums">0 ج.م</span>
           </div>
         </div>
       </div>
@@ -271,16 +269,16 @@
     </form>
   </div>
 
-  <footer class="no-print bg-[#1c120c] text-[#d8b590] py-8 mt-10 border-t border-[#3d2417]">
+  <footer class="no-print bg-white text-stone-500 py-7 mt-12 border-t border-stone-200">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-      <span>بن أبو كيان · متابعة وتعديل الطلبات © 2027</span>
+      <span class="font-semibold text-stone-600">بن أبو كيان · متابعة الطلبات © 2027</span>
       <div class="flex flex-wrap gap-5 font-medium">
-        <a href="index.html" class="hover:text-white">الرئيسية</a>
-        <a href="shopping.html" class="hover:text-white">قائمة الشراء</a>
-        <a href="turkish.html" class="hover:text-white">التركي والمحوج</a>
-        <a href="specialty.html" class="hover:text-white">عالمي ومختص</a>
-        <a href="espresso.html" class="hover:text-white">إسبريسو</a>
-        <a href="flavored.html" class="hover:text-white">فرنساوي وعربي</a>
+        <a href="index.html" class="hover:text-[#1c120c] transition-colors">الرئيسية</a>
+        <a href="shopping.html" class="hover:text-[#1c120c] transition-colors">قائمة الشراء</a>
+        <a href="turkish.html" class="hover:text-[#1c120c] transition-colors">التركي والمحوج</a>
+        <a href="specialty.html" class="hover:text-[#1c120c] transition-colors">عالمي ومختص</a>
+        <a href="espresso.html" class="hover:text-[#1c120c] transition-colors">إسبريسو</a>
+        <a href="flavored.html" class="hover:text-[#1c120c] transition-colors">فرنساوي وعربي</a>
       </div>
     </div>
   </footer>
@@ -396,17 +394,17 @@
           const isDone = idx < currentIdx || (idx === currentIdx && order.status === 'تم التسليم');
           const isCurrent = idx === currentIdx && order.status !== 'تم التسليم';
           const cls = isDone
-            ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+            ? 'border-emerald-200 bg-emerald-50/90 text-emerald-900'
             : isCurrent
-            ? 'border-[#b67d46] bg-[#f6ede3] text-[#28170f] ring-1 ring-[#b67d46]'
-            : 'border-stone-200 bg-stone-50 text-stone-400';
+            ? 'border-2 border-[#b67d46] bg-[#f6ede3]/65 text-[#1c120c] shadow-sm'
+            : 'border-stone-200 bg-white text-stone-400';
           return `
-            <div class="border rounded-xl p-3.5 space-y-1 ${cls}">
+            <div class="border rounded-2xl p-4 space-y-1 transition-all ${cls}">
               <div class="flex items-center justify-between text-[11px] font-bold">
                 <span class="font-mono">0${idx + 1}</span>
                 <span>${isDone ? 'مكتمل ✓' : isCurrent ? 'المرحلة الحالية' : 'قادم'}</span>
               </div>
-              <p class="text-sm font-bold">${stage.title}</p>
+              <p class="text-sm font-extrabold">${stage.title}</p>
               <p class="text-[11px] opacity-80">${stage.desc}</p>
             </div>`;
         }).join('');
@@ -420,7 +418,11 @@
         }
 
         const detailsCard = document.getElementById('res-details-card');
-        if (window.AbuKayanAddressPicker) {
+        if (window.AbuKayanAddressPicker && typeof window.AbuKayanAddressPicker.renderTrackingSummaryHTML === 'function') {
+          detailsCard.innerHTML = window.AbuKayanAddressPicker.renderTrackingSummaryHTML(order, {
+            clickablePhone: !order.statusOnly,
+          });
+        } else if (window.AbuKayanAddressPicker) {
           detailsCard.innerHTML = window.AbuKayanAddressPicker.renderOrderDetailsHTML(order, {
             clickablePhone: !order.statusOnly,
           });
@@ -428,22 +430,30 @@
           detailsCard.innerHTML = `<div class="bg-[#faf7f2] border border-stone-200 rounded-xl p-4 text-xs">${esc(order.customerName)} — ${esc(order.customerPhone)} — ${esc(order.customerAddress)}</div>`;
         }
 
+        const catLabel = (cat) =>
+          window.AbuKayanAddressPicker && typeof window.AbuKayanAddressPicker.categoryLabel === 'function'
+            ? window.AbuKayanAddressPicker.categoryLabel(cat, order.sourcePage)
+            : (order.sourcePage || 'الرئيسية');
+
         const items = Array.isArray(order.items) ? order.items : [];
         document.getElementById('res-items-tbody').innerHTML = items.length
           ? items.map((i) => `
           <tr>
-            <td class="py-3 font-bold text-stone-900">
-              <div class="flex items-center gap-2.5">
-                ${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.name)}" class="w-10 h-10 rounded-lg object-cover border border-stone-200 shrink-0" />` : ''}
-                <span>${esc(i.name)}</span>
+            <td class="py-3.5">
+              <div class="flex items-center gap-3">
+                ${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.name)}" class="w-11 h-11 rounded-lg object-cover border border-stone-200 shrink-0" />` : ''}
+                <div class="min-w-0">
+                  <p class="font-bold text-[#1c120c] text-sm">${esc(i.name)}</p>
+                  <p class="text-[11px] text-stone-400 mt-0.5">تحميص ${esc(i.roast)} · ${fmtWeight(i.weight)} · ${esc(i.grind)}</p>
+                </div>
               </div>
             </td>
-            <td class="py-3 text-xs text-stone-600">تحميص ${esc(i.roast)} · ${fmtWeight(i.weight)} · ${esc(i.grind)}</td>
-            <td class="py-3 text-center font-mono font-bold tabular-nums">${Number(i.qty) || 1}</td>
-            <td class="py-3 font-mono text-stone-600 tabular-nums">${fmtMoney(i.unitPrice)}</td>
-            <td class="py-3 text-left font-mono font-bold text-stone-900 tabular-nums">${fmtMoney((Number(i.unitPrice) || 0) * (Number(i.qty) || 1))}</td>
+            <td class="py-3.5 text-xs text-stone-500 whitespace-nowrap">${esc(catLabel(i.category))}</td>
+            <td class="py-3.5 text-center font-mono font-bold text-stone-900 tabular-nums">${Number(i.qty) || 1}</td>
+            <td class="py-3.5 font-mono text-stone-600 tabular-nums whitespace-nowrap">${fmtMoney(i.unitPrice)}</td>
+            <td class="py-3.5 text-left font-mono font-extrabold text-[#1c120c] tabular-nums whitespace-nowrap">${fmtMoney((Number(i.unitPrice) || 0) * (Number(i.qty) || 1))}</td>
           </tr>`).join('')
-          : `<tr><td colspan="5" class="py-5 text-center text-xs text-stone-500">يتم عرض حالة الطلب المباشرة (${order.itemCount || 0} عبوة) مع إخفاء البيانات الشخصية لحماية الخصوصية.</td></tr>`;
+          : `<tr><td colspan="5" class="py-6 text-center text-xs text-stone-500">يتم عرض حالة الطلب المباشرة (${order.itemCount || 0} عبوة) مع إخفاء البيانات الشخصية لحماية الخصوصية.</td></tr>`;
 
         document.getElementById('res-subtotal').textContent = fmtMoney(order.subtotal);
         const discRow = document.getElementById('res-discount-row');

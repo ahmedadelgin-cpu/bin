@@ -1170,6 +1170,99 @@
     };
   }
 
+  const CATEGORY_LABELS = {
+    turkish: 'تركي ومحوج',
+    specialty: 'عالمي ومختص',
+    espresso: 'إسبريسو',
+    flavored: 'فرنساوي وعربي',
+  };
+
+  function categoryLabel(cat, fallbackSource) {
+    const k = String(cat || '').trim().toLowerCase();
+    if (CATEGORY_LABELS[k]) return CATEGORY_LABELS[k];
+    return fallbackSource || 'الرئيسية';
+  }
+
+  function renderTrackingSummaryHTML(order, opts = {}) {
+    const o = order || {};
+    const d = o.addressDetails && typeof o.addressDetails === 'object' ? o.addressDetails : {};
+    const cObj = resolveOrderCountry(o);
+    const flagHtml = cObj ? getFlagHtml(cObj, 'w-4 h-3') : '';
+    const phoneRaw = o.customerPhone || '—';
+    const isProtected = Boolean(o.statusOnly) || String(phoneRaw).includes('محمي');
+    const phoneLine = isProtected
+      ? `<p class="text-[11px] text-stone-500 mt-1">محمي للخصوصية</p>`
+      : `<p class="mt-1 inline-flex items-center gap-1.5 flex-wrap text-xs" dir="ltr">${flagHtml}${opts.clickablePhone ? `<a href="tel:${esc(phoneRaw)}" class="font-mono font-bold text-[#593624] hover:underline">${esc(phoneRaw)}</a>` : `<span class="font-mono font-bold text-stone-700">${esc(phoneRaw)}</span>`}</p>`;
+
+    const shortAddrParts = [d.governorate, d.city, d.center].filter(Boolean);
+    const addrSub = isProtected
+      ? 'محفوظ لدى المطحنة'
+      : (shortAddrParts.length ? shortAddrParts.join(' — ') : (o.customerAddress || 'محفوظ لدى المطحنة'));
+
+    const ptLabel = o.purchaseType === 'شراء' ? 'شراء' : (o.purchaseType || 'شراء شخصي / منزلي');
+    const payLine = isProtected ? 'الدفع: مسجل بالطلب' : `الدفع: ${o.paymentMethod || 'الدفع عند الاستلام'}`;
+    const srcLine = `المصدر: ${o.sourcePage || 'متجر بن أبو كيان'}`;
+
+    const totalGrams = Number(o.totalGrams) || (o.items || []).reduce((s, i) => s + (Number(i.weight) || 250) * (Number(i.qty) || 1), 0);
+    const weightText = totalGrams >= 1000
+      ? `${(totalGrams / 1000).toFixed(totalGrams % 1000 === 0 ? 0 : 2)} كجم`
+      : `${totalGrams} جم`;
+    const packLine = `التغليف: ${o.giftWrap ? 'هدايا فاخرة' : 'قياسي'}`;
+    const bagLine = o.packagingPreference ? o.packagingPreference : (o.deliveryType || 'استلام / توصيل');
+
+    const hasFullDetails = !isProtected && (
+      Object.keys(d).length > 0 ||
+      Boolean(o.customerAddress) ||
+      Boolean(o.notes)
+    );
+
+    const detailsToggle = hasFullDetails
+      ? `
+        <details class="group mt-3 border border-stone-200 rounded-2xl bg-white overflow-hidden">
+          <summary class="cursor-pointer select-none px-4 py-3 flex items-center justify-between gap-2 text-xs font-bold text-[#593624] hover:bg-[#faf7f2] transition-colors list-none">
+            <span class="inline-flex items-center gap-2">
+              ${ICONS.pin}
+              <span>عرض تفاصيل العنوان الكاملة والأيقونات</span>
+              ${cObj ? `<span class="inline-flex items-center gap-1 text-[10px] font-bold text-stone-500">${flagHtml}<span>${esc(cObj.short)}</span></span>` : ''}
+            </span>
+            <span class="text-[10px] text-stone-400 transition-transform group-open:rotate-180">▼</span>
+          </summary>
+          <div class="p-4 pt-2 border-t border-stone-100 space-y-3">
+            ${renderOrderDetailsHTML(o, opts)}
+          </div>
+        </details>`
+      : '';
+
+    return `
+      <div class="bg-[#faf7f2] border border-stone-200 rounded-2xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 items-start">
+        <!-- 1. Recipient Info -->
+        <div class="space-y-1 text-right">
+          <p class="text-[11px] font-bold text-stone-500">بيانات المستلم</p>
+          <p class="text-sm sm:text-[15px] font-extrabold text-stone-900">${esc(o.customerName || 'عميل بن أبو كيان')}</p>
+          ${phoneLine}
+          <p class="text-[11px] text-stone-500 leading-relaxed pt-0.5">${esc(addrSub)}</p>
+        </div>
+
+        <!-- 2. Purchase Type & Payment -->
+        <div class="space-y-1 text-right md:border-r md:border-stone-200/80 md:pr-6">
+          <p class="text-[11px] font-bold text-stone-500">نوع الشراء والدفع</p>
+          <p class="text-sm sm:text-[15px] font-extrabold text-stone-900">${esc(ptLabel)}</p>
+          <p class="text-[11px] text-stone-600">${esc(payLine)}</p>
+          <p class="text-[11px] text-stone-500">${esc(srcLine)}</p>
+        </div>
+
+        <!-- 3. Requested Specs -->
+        <div class="space-y-1 text-right md:border-r md:border-stone-200/80 md:pr-6">
+          <p class="text-[11px] font-bold text-stone-500">المواصفات المطلوبة</p>
+          <p class="text-sm sm:text-[15px] font-extrabold text-stone-900">${totalGrams > 0 ? `الوزن الكلي: ${esc(weightText)}` : esc(bagLine)}</p>
+          <p class="text-[11px] text-stone-600">${esc(packLine)}</p>
+          ${totalGrams > 0 ? `<p class="text-[11px] text-stone-500">${esc(bagLine)}</p>` : ''}
+        </div>
+      </div>
+      ${detailsToggle}
+    `;
+  }
+
   window.AbuKayanAddressPicker = {
     ICONS,
     STATUSES,
@@ -1178,7 +1271,9 @@
     DELIVERY_TYPES,
     PACKAGING_OPTIONS,
     resolveOrderCountry,
+    categoryLabel,
     renderOrderDetailsHTML,
+    renderTrackingSummaryHTML,
     mount,
     mountPhoneVerify,
   };

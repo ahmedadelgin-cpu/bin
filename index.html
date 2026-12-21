@@ -235,39 +235,39 @@
           </button>
         </div>
 
-        <div id="ht-details-card" class="space-y-3"></div>
+        <div id="ht-details-card"></div>
 
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto pt-1">
           <table class="w-full text-right border-collapse text-sm">
             <thead>
-              <tr class="border-b border-stone-200 text-xs font-bold text-stone-500">
-                <th class="py-3">صنف البن</th>
-                <th class="py-3">المواصفات (التحميص / الوزن / الطحن)</th>
-                <th class="py-3 text-center">الكمية</th>
-                <th class="py-3">السعر</th>
-                <th class="py-3 text-left">الإجمالي</th>
+              <tr class="border-b border-stone-100 text-xs font-bold text-stone-400">
+                <th class="py-3 font-semibold">صنف البن</th>
+                <th class="py-3 font-semibold">القسم</th>
+                <th class="py-3 text-center font-semibold">الكمية</th>
+                <th class="py-3 font-semibold">السعر</th>
+                <th class="py-3 text-left font-semibold">الإجمالي</th>
               </tr>
             </thead>
             <tbody id="ht-items-tbody" class="divide-y divide-stone-100"></tbody>
           </table>
         </div>
 
-        <div class="border-t border-stone-200 pt-4 space-y-1.5 text-sm">
-          <div class="flex justify-between text-stone-600">
+        <div class="border-t border-stone-100 pt-5 space-y-2 text-sm">
+          <div class="flex justify-between text-stone-500">
             <span>المجموع الفرعي</span>
-            <span id="ht-subtotal" class="font-mono tabular-nums">0 ج.م</span>
+            <span id="ht-subtotal" class="font-mono font-semibold text-stone-700 tabular-nums">0 ج.م</span>
           </div>
           <div id="ht-discount-row" class="hidden flex justify-between text-emerald-700 font-bold">
             <span>خصم الجملة (8%)</span>
             <span id="ht-discount" class="font-mono tabular-nums">-0 ج.م</span>
           </div>
-          <div class="flex justify-between text-stone-600">
+          <div class="flex justify-between text-stone-500">
             <span>التغليف</span>
-            <span id="ht-gift-fee" class="font-mono tabular-nums">0 ج.م</span>
+            <span id="ht-gift-fee" class="font-mono font-semibold text-stone-700 tabular-nums">0 ج.م</span>
           </div>
-          <div class="flex justify-between items-baseline border-t border-stone-200 pt-3 text-base font-bold text-stone-900">
-            <span>الإجمالي النهائي</span>
-            <span id="ht-total" class="font-mono text-xl text-[#593624] tabular-nums">0 ج.م</span>
+          <div class="flex justify-between items-baseline border-t border-stone-100 pt-4 text-base sm:text-lg font-extrabold text-[#1c120c]">
+            <span>الإجمالي</span>
+            <span id="ht-total" class="font-mono text-2xl font-extrabold text-[#1c120c] tabular-nums">0 ج.م</span>
           </div>
         </div>
       </div>
@@ -515,17 +515,17 @@
           const isDone = idx < currentIdx || (idx === currentIdx && order.status === 'تم التسليم');
           const isCurrent = idx === currentIdx && order.status !== 'تم التسليم';
           const cls = isDone
-            ? 'border-emerald-200 bg-emerald-50 text-emerald-900'
+            ? 'border-emerald-200 bg-emerald-50/90 text-emerald-900'
             : isCurrent
-            ? 'border-[#b67d46] bg-[#f6ede3] text-[#28170f] ring-1 ring-[#b67d46]'
-            : 'border-stone-200 bg-stone-50 text-stone-400';
+            ? 'border-2 border-[#b67d46] bg-[#f6ede3]/65 text-[#1c120c] shadow-sm'
+            : 'border-stone-200 bg-white text-stone-400';
           return `
-            <div class="border rounded-xl p-3.5 space-y-1 ${cls}">
+            <div class="border rounded-2xl p-4 space-y-1 transition-all ${cls}">
               <div class="flex items-center justify-between text-[11px] font-bold">
                 <span class="font-mono">0${idx + 1}</span>
                 <span>${isDone ? 'مكتمل ✓' : isCurrent ? 'المرحلة الحالية' : 'قادم'}</span>
               </div>
-              <p class="text-sm font-bold">${stage.title}</p>
+              <p class="text-sm font-extrabold">${stage.title}</p>
               <p class="text-[11px] opacity-80">${stage.desc}</p>
             </div>`;
         }).join('');
@@ -539,7 +539,11 @@
         }
 
         const detailsCard = document.getElementById('ht-details-card');
-        if (window.AbuKayanAddressPicker) {
+        if (window.AbuKayanAddressPicker && typeof window.AbuKayanAddressPicker.renderTrackingSummaryHTML === 'function') {
+          detailsCard.innerHTML = window.AbuKayanAddressPicker.renderTrackingSummaryHTML(order, {
+            clickablePhone: !order.statusOnly,
+          });
+        } else if (window.AbuKayanAddressPicker) {
           detailsCard.innerHTML = window.AbuKayanAddressPicker.renderOrderDetailsHTML(order, {
             clickablePhone: !order.statusOnly,
           });
@@ -547,22 +551,30 @@
           detailsCard.innerHTML = `<div class="bg-[#faf7f2] border border-stone-200 rounded-xl p-4 text-xs">${esc(order.customerName)} — ${esc(order.customerPhone)} — ${esc(order.customerAddress)}</div>`;
         }
 
+        const catLabel = (cat) =>
+          window.AbuKayanAddressPicker && typeof window.AbuKayanAddressPicker.categoryLabel === 'function'
+            ? window.AbuKayanAddressPicker.categoryLabel(cat, order.sourcePage)
+            : (order.sourcePage || 'الرئيسية');
+
         const items = Array.isArray(order.items) ? order.items : [];
         document.getElementById('ht-items-tbody').innerHTML = items.length
           ? items.map((i) => `
           <tr>
-            <td class="py-3 font-bold text-stone-900">
-              <div class="flex items-center gap-2.5">
-                ${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.name)}" class="w-10 h-10 rounded-lg object-cover border border-stone-200 shrink-0" />` : ''}
-                <span>${esc(i.name)}</span>
+            <td class="py-3.5">
+              <div class="flex items-center gap-3">
+                ${i.image ? `<img src="${esc(i.image)}" alt="${esc(i.name)}" class="w-11 h-11 rounded-lg object-cover border border-stone-200 shrink-0" />` : ''}
+                <div class="min-w-0">
+                  <p class="font-bold text-[#1c120c] text-sm">${esc(i.name)}</p>
+                  <p class="text-[11px] text-stone-400 mt-0.5">تحميص ${esc(i.roast)} · ${fmtWeight(i.weight)} · ${esc(i.grind)}</p>
+                </div>
               </div>
             </td>
-            <td class="py-3 text-xs text-stone-600">تحميص ${esc(i.roast)} · ${fmtWeight(i.weight)} · ${esc(i.grind)}</td>
-            <td class="py-3 text-center font-mono font-bold tabular-nums">${Number(i.qty) || 1}</td>
-            <td class="py-3 font-mono text-stone-600 tabular-nums">${fmtMoney(i.unitPrice)}</td>
-            <td class="py-3 text-left font-mono font-bold text-stone-900 tabular-nums">${fmtMoney((Number(i.unitPrice) || 0) * (Number(i.qty) || 1))}</td>
+            <td class="py-3.5 text-xs text-stone-500 whitespace-nowrap">${esc(catLabel(i.category))}</td>
+            <td class="py-3.5 text-center font-mono font-bold text-stone-900 tabular-nums">${Number(i.qty) || 1}</td>
+            <td class="py-3.5 font-mono text-stone-600 tabular-nums whitespace-nowrap">${fmtMoney(i.unitPrice)}</td>
+            <td class="py-3.5 text-left font-mono font-extrabold text-[#1c120c] tabular-nums whitespace-nowrap">${fmtMoney((Number(i.unitPrice) || 0) * (Number(i.qty) || 1))}</td>
           </tr>`).join('')
-          : `<tr><td colspan="5" class="py-5 text-center text-xs text-stone-500">يتم عرض حالة الطلب المباشرة (${order.itemCount || 0} عبوة) مع إخفاء البيانات الشخصية لحماية الخصوصية.</td></tr>`;
+          : `<tr><td colspan="5" class="py-6 text-center text-xs text-stone-500">يتم عرض حالة الطلب المباشرة (${order.itemCount || 0} عبوة) مع إخفاء البيانات الشخصية لحماية الخصوصية.</td></tr>`;
 
         document.getElementById('ht-subtotal').textContent = fmtMoney(order.subtotal);
         const discRow = document.getElementById('ht-discount-row');
