@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>بن أبو كيان | متجر ومطحنة القهوة المختصة</title>
-  <meta name="description" content="متجر بن أبو كيان لبيع جميع أنواع البن التركي والمحوج والعالمي والمختص والإسبريسو والفرنساوي والعربي مع متابعة وتعديل الطلبات مباشرة." />
+  <meta name="description" content="متجر بن أبو كيان لبيع جميع أنواع البن التركي والمحوج والعالمي والمختص والإسبريسو والفرنساوي والعربي مع متابعة الطلبات وإضافة أصناف بن جديدة مباشرة." />
   <meta property="og:title" content="بن أبو كيان | متجر ومطحنة القهوة المختصة" />
-  <meta property="og:description" content="284 صنف بن طازج تُحمّص وتُطحن حسب طلبك مع خدمة متابعة وتعديل الطلب." />
+  <meta property="og:description" content="284 صنف بن طازج تُحمّص وتُطحن حسب طلبك مع خدمة متابعة الطلب وإضافة أصناف جديدة." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -319,7 +319,7 @@
         <h4 class="font-bold text-white text-sm mb-3">روابط سريعة</h4>
         <ul class="space-y-2 text-xs font-medium">
           <li><a href="shopping.html" class="hover:text-white transition-colors">قائمة الشراء الموحدة (284 صنف)</a></li>
-          <li><a href="tracking.html" class="hover:text-white transition-colors">متابعة وتعديل الطلب</a></li>
+          <li><a href="tracking.html" class="hover:text-white transition-colors">متابعة الطلب وإضافة بن</a></li>
         </ul>
         <p class="text-[11px] text-[#8f5c3e] mt-4">جميع الحقوق محفوظة © 2027 بن أبو كيان</p>
       </div>
@@ -485,7 +485,7 @@
           if (noteEl) {
             noteEl.textContent = source === 'cloud'
               ? 'تم تحديث حالة الطلب تلقائياً من مطحنة أبو كيان ✓'
-              : 'تمت مزامنة تعديل الطلب تلقائياً من صفحة الطلبات ✓';
+              : 'تمت مزامنة إضافة الأصناف تلقائياً من صفحة الطلبات ✓';
             noteEl.classList.remove('hidden');
             setTimeout(() => noteEl.classList.add('hidden'), 4500);
           }
