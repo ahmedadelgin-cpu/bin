@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بن أبو كيان | عنوان وفروع المطحنة والخريطة</title>
+  <meta name="description" content="تعرف على عنوان مطحنة أبو كيان الرئيسية بالتفصيل، الفروع الأخرى، أرقام التواصل والواتساب، وموقع المطحنة على خرائط Google." />
+  <meta property="og:title" content="بن أبو كيان | عنوان وفروع المطحنة" />
+  <meta property="og:description" content="عناوين وأرقام وتفاصيل فروع مطحنة أبو كيان مع خريطة تفاعلية." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Readex+Pro:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Readex Pro', 'Tajawal', 'sans-serif'],
+            sans: ['Tajawal', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+
+    // Global quota & auth failure listener for Google Maps Platform (Case A — GHP Demo Key)
+    window.gm_authFailure = function () {
+      window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+    };
+    (function () {
+      const origError = console.error;
+      console.error = function () {
+        origError.apply(console, arguments);
+        const msg = Array.from(arguments).map(function (a) { return String(a); }).join(' ');
+        if (msg.indexOf('OverQuotaMapError') !== -1 || msg.indexOf('QuotaExceededError') !== -1) {
+          window.dispatchEvent(new CustomEvent('gmp-quota-exceeded'));
+        }
+      };
+    })();
+  </script>
+  <style>
+    body { font-family: 'Tajawal', sans-serif; background-color: #faf7f2; color: #1c120c; }
+    h1, h2, h3, .font-display { font-family: 'Readex Pro', 'Tajawal', sans-serif; text-wrap: balance; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased">
+
+  <!-- Quota Exceeded Top Notice Banner (hidden unless triggered) -->
+  <div id="gmp-quota-banner" role="alert" class="hidden bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-[60] shadow-sm">
+    <span>
+      Google Maps Platform quota reached. If you are the app owner, visit
+      <a
+        href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="underline font-semibold text-amber-950 hover:text-amber-800"
+      >maps developer site</a>
+      for instructions to update your account.
+    </span>
+  </div>
+
+  <!-- 3-Zone Top Bar -->
+  <header class="bg-[#1c120c] text-[#f6ede3] sticky top-0 z-50 border-b border-[#3d2417]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4 sm:gap-6">
+      <a href="index.html" class="font-display text-xl font-bold tracking-tight text-[#f6ede3] whitespace-nowrap shrink-0">
+        بن أبو كيان
+      </a>
+
+      <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-6 text-sm font-medium text-[#d8b590]">
+        <a href="index.html" class="hover:text-white transition-colors whitespace-nowrap shrink-0">الرئيسية</a>
+        <a href="shopping.html" class="hover:text-white transition-colors whitespace-nowrap shrink-0">قائمة الشراء الموحدة</a>
+        <a href="tracking.html" class="hover:text-white transition-colors whitespace-nowrap shrink-0">متابعة الطلب</a>
+        <a href="branches.html" aria-current="page" class="text-white font-bold underline underline-offset-8 decoration-2 decoration-[#b67d46] whitespace-nowrap shrink-0">العنوان والفروع</a>
+      </nav>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <button type="button" data-open-cart="true" aria-label="فتح السلة" class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 bg-[#b67d46] hover:bg-[#9c6737] text-[#1c120c] font-bold text-xs sm:text-sm rounded-xl transition-colors whitespace-nowrap shrink-0 shadow-sm">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          <span>السلة (<span data-cart-badge class="font-mono">0</span>)</span>
+          <span class="opacity-50 hidden sm:inline">|</span>
+          <span data-cart-total class="font-mono text-xs font-extrabold hidden sm:inline">0 ج.م</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="bg-[#1c120c] text-[#f6ede3] py-12 sm:py-16 border-b border-[#3d2417]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="space-y-3 max-w-2xl">
+        <p class="text-xs font-bold text-[#d8b590]">مواقعنا والتواصل المباشر</p>
+        <h1 class="font-display text-3xl sm:text-4xl font-bold leading-tight">
+          عنوان وفروع مطحنة أبو كيان
+        </h1>
+        <p class="text-sm sm:text-base text-[#ead8c3] leading-relaxed">
+          تعرّف على تفاصيل عنوان المطحنة الرئيسية وأي فروع أخرى، وأرقام الهاتف والواتساب ومواعيد العمل، مع موقع كل فرع على الخريطة التفاعلية ورابط الاتجاهات المباشرة.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-3 shrink-0">
+        <a href="#map-section" class="min-h-[42px] px-5 py-2 inline-flex items-center justify-center gap-2 bg-[#f6ede3] hover:bg-white text-[#1c120c] font-bold text-xs sm:text-sm rounded-xl transition-colors whitespace-nowrap">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+          عرض الخريطة
+        </a>
+        <a href="shopping.html" class="min-h-[42px] px-5 py-2 inline-flex items-center justify-center border border-[#8f5c3e] hover:border-[#d8b590] text-[#f6ede3] font-bold text-xs sm:text-sm rounded-xl transition-colors whitespace-nowrap">
+          تصفح أصناف البن
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content: Branch Directory + Interactive Google Map -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-10">
+
+    <!-- Quick Summary Strip -->
+    <div id="branches-summary-strip" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+      <div class="bg-white border border-stone-200 rounded-2xl p-5 flex items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-[#f6ede3] text-[#593624] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
+        </div>
+        <div>
+          <p class="text-xs text-stone-500 font-medium">عدد الفروع المسجلة</p>
+          <p id="stat-branches-count" class="font-display text-lg font-bold text-[#1c120c] mt-0.5">—</p>
+        </div>
+      </div>
+
+      <div class="bg-white border border-stone-200 rounded-2xl p-5 flex items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-[#f6ede3] text-[#593624] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+        </div>
+        <div>
+          <p class="text-xs text-stone-500 font-medium">أرقام المطحنة</p>
+          <p id="stat-phones-count" class="font-display text-lg font-bold text-[#1c120c] mt-0.5">—</p>
+        </div>
+      </div>
+
+      <div class="bg-white border border-stone-200 rounded-2xl p-5 flex items-center gap-4">
+        <div class="w-11 h-11 rounded-xl bg-[#f6ede3] text-[#593624] flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+        </div>
+        <div>
+          <p class="text-xs text-stone-500 font-medium">حالة بيانات الموقع</p>
+          <p id="stat-hours-summary" class="font-display text-sm sm:text-base font-bold text-[#1c120c] mt-0.5">—</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Branches & Map Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Branch Details Column -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="flex items-center justify-between border-b border-stone-200 pb-3">
+          <h2 class="font-display text-xl font-bold text-[#1c120c]">المطحنة الرئيسية والفروع</h2>
+          <span id="active-branch-note" class="text-xs font-bold text-[#8f5c3e]"></span>
+        </div>
+
+        <div id="branches-list" class="space-y-4"></div>
+      </div>
+
+      <!-- Interactive Google Map Column -->
+      <section id="map-section" class="lg:col-span-7 space-y-3 lg:sticky lg:top-20">
+        <div class="bg-white border border-stone-200 rounded-2xl overflow-hidden shadow-sm">
+          <!-- Map Header & Controls -->
+          <div class="px-5 py-4 border-b border-stone-200 flex flex-wrap items-center justify-between gap-3 bg-[#faf7f2]">
+            <div class="min-w-0">
+              <h2 class="font-display text-base sm:text-lg font-bold text-[#1c120c]">الموقع على الخريطة</h2>
+              <p id="map-subtitle" class="text-xs text-stone-500 mt-0.5">خريطة تفاعلية عبر خرائط Google</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button id="map-locate-btn" type="button" class="h-9 px-3 text-xs font-bold bg-white hover:bg-[#f6ede3] text-[#28170f] border border-stone-300 rounded-lg inline-flex items-center gap-1.5 transition-colors whitespace-nowrap">
+                <svg class="w-3.5 h-3.5 shrink-0 text-[#8f5c3e]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path stroke-linecap="round" d="M12 2v3m0 14v3m10-10h-3M5 12H2"/></svg>
+                موقعي الحالي
+              </button>
+              <button id="map-reset-btn" type="button" class="h-9 px-3 text-xs font-bold bg-[#28170f] hover:bg-[#3d2417] text-[#f6ede3] rounded-lg transition-colors whitespace-nowrap">
+                إعادة ضبط العرض
+              </button>
+              <a id="map-external-link" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" class="h-9 px-3 text-xs font-bold bg-[#f6ede3] hover:bg-[#ead8c3] text-[#593624] border border-[#d8b590] rounded-lg inline-flex items-center gap-1 transition-colors whitespace-nowrap">
+                فتح في خرائط Google
+              </a>
+            </div>
+          </div>
+
+          <!-- Status / Geolocation feedback -->
+          <div id="map-status-msg" class="hidden px-5 py-2.5 text-xs font-bold bg-amber-50 border-b border-amber-200 text-amber-900"></div>
+
+          <!-- Explicit-height Map Container (prevents 0x0 collapse) -->
+          <div class="relative w-full h-[440px] sm:h-[520px] bg-[#ede4d8]">
+            <div id="branches-map" class="w-full h-full"></div>
+
+            <!-- Fallback / Loading Overlay -->
+            <div id="map-overlay" class="absolute inset-0 flex items-center justify-center p-6 bg-[#f6ede3]/95 text-center">
+              <div class="max-w-sm space-y-2.5">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-[#28170f] text-[#f6ede3] flex items-center justify-center">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                </div>
+                <p id="map-overlay-title" class="text-sm font-bold text-[#1c120c]">جاري تحميل الخريطة التفاعلية...</p>
+                <p id="map-overlay-desc" class="text-xs text-stone-600 leading-relaxed">يتم تجهيز خريطة مطحنة أبو كيان الآن.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Branch Quick Switcher Footer (populated when branches exist) -->
+          <div id="map-branch-switcher" class="hidden px-5 py-3 bg-[#faf7f2] border-t border-stone-200 flex flex-wrap items-center gap-2"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Roastery Services Section -->
+    <section class="bg-white border border-stone-200 rounded-2xl p-6 sm:p-8 space-y-6">
+      <div class="space-y-1">
+        <p class="text-xs font-bold text-[#8f5c3e]">خدمات مطحنة أبو كيان</p>
+        <h2 class="font-display text-xl sm:text-2xl font-bold text-[#1c120c]">ما الذي تجده عند زيارتك للمطحنة؟</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-4 bg-[#faf7f2] border border-stone-200 rounded-xl space-y-2">
+          <div class="w-9 h-9 rounded-lg bg-[#28170f] text-[#d8b590] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c2 3 4 5 4 9a4 4 0 11-8 0c0-2 1-3.5 2-5 0 2 1.5 2.5 2 1 .5-1.5 0-3.5 0-5z"/></svg>
+          </div>
+          <h3 class="text-sm font-bold text-[#1c120c]">تحميص طازج يومي</h3>
+          <p class="text-xs text-stone-600 leading-relaxed">تحميص فاتح أو وسط أو غامق حسب ذوقك للحفاظ على نضارة البن ورائحته.</p>
+        </div>
+        <div class="p-4 bg-[#faf7f2] border border-stone-200 rounded-xl space-y-2">
+          <div class="w-9 h-9 rounded-lg bg-[#28170f] text-[#d8b590] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5M9 12h6M9 16h6"/></svg>
+          </div>
+          <h3 class="text-sm font-bold text-[#1c120c]">طحن حسب الأداة</h3>
+          <p class="text-xs text-stone-600 leading-relaxed">تركي ناعم، إسبريسو ناعم جداً، فلتر وموكا، فرنش بريس وعربي، أو حبوب كاملة.</p>
+        </div>
+        <div class="p-4 bg-[#faf7f2] border border-stone-200 rounded-xl space-y-2">
+          <div class="w-9 h-9 rounded-lg bg-[#28170f] text-[#d8b590] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+          </div>
+          <h3 class="text-sm font-bold text-[#1c120c]">استلام مباشر للطلبات</h3>
+          <p class="text-xs text-stone-600 leading-relaxed">اطلب من المتجر وحدد خيار الاستلام من المطحنة ليكون طلبك جاهزاً فور وصولك.</p>
+        </div>
+        <div class="p-4 bg-[#faf7f2] border border-stone-200 rounded-xl space-y-2">
+          <div class="w-9 h-9 rounded-lg bg-[#28170f] text-[#d8b590] flex items-center justify-center">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+          </div>
+          <h3 class="text-sm font-bold text-[#1c120c]">توصيل وشحن</h3>
+          <p class="text-xs text-stone-600 leading-relaxed">خدمة شحن وتوصيل لجميع الطلبات المنزلية وطلبات الهدايا والجملة.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Copy Feedback Toast -->
+  <div id="copy-toast" role="status" class="hidden fixed bottom-24 left-1/2 -translate-x-1/2 z-50 bg-[#1c120c] text-[#f6ede3] text-xs font-bold px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <!-- Footer -->
+  <footer class="bg-[#1c120c] text-[#d8b590] py-10 mt-auto border-t border-[#3d2417]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-5">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+        <span class="font-bold text-white text-sm">بن أبو كيان · العنوان والفروع © 2027</span>
+        <div class="flex flex-wrap justify-center gap-5 font-medium">
+          <a href="index.html" class="hover:text-white transition-colors">الرئيسية</a>
+          <a href="shopping.html" class="hover:text-white transition-colors">قائمة الشراء</a>
+          <a href="turkish.html" class="hover:text-white transition-colors">التركي والمحوج</a>
+          <a href="specialty.html" class="hover:text-white transition-colors">عالمي ومختص</a>
+          <a href="espresso.html" class="hover:text-white transition-colors">إسبريسو</a>
+          <a href="flavored.html" class="hover:text-white transition-colors">فرنساوي وعربي</a>
+          <a href="tracking.html" class="hover:text-white transition-colors">متابعة الطلب</a>
+        </div>
+      </div>
+      <p class="text-[11px] text-[#b99672] text-center sm:text-right border-t border-[#3d2417] pt-4 leading-relaxed">
+        تستخدم هذه الصفحة خرائط Google وتخضع لاستخدام
+        <a href="https://maps.google.com/help/terms_maps/?utm_campaign=gmp_mcp_codeassist_v1_aistudio" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">شروط المستخدم النهائي لخرائط Google</a>
+        و
+        <a href="https://policies.google.com/privacy?utm_campaign=gmp_mcp_codeassist_v1_aistudio" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">سياسة خصوصية Google</a>.
+      </p>
+    </div>
+  </footer>
+
+  <script src="catalog-data.js"></script>
+  <script src="branches-data.js"></script>
+  <script src="countries-data.js"></script>
+  <script src="locations-data.js"></script>
+  <script src="address-picker.js"></script>
+  <script src="orders-api.js"></script>
+  <script src="cart-store.js"></script>
+  <script>
+    (function () {
+      const esc = window.abukayanEscape || ((v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])));
+      const cfg = window.ABUKAYAN_BRANCHES_CONFIG || { defaultCenter: { lat: 30.0444, lng: 31.2357 }, defaultZoom: 11, branches: [] };
+      const branches = Array.isArray(cfg.branches) ? cfg.branches.filter((b) => b && (b.name || b.address)) : [];
+
+      let mapInstance = null;
+      let infoWindow = null;
+      let userMarker = null;
+      let branchMarkers = [];
+      let mapsReady = false;
+
+      window.addEventListener('gmp-quota-exceeded', () => {
+        const banner = document.getElementById('gmp-quota-banner');
+        if (banner) banner.classList.remove('hidden');
+      });
+
+      function showToast(msg) {
+        const el = document.getElementById('copy-toast');
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      }
+
+      function showMapStatus(msg, isErr) {
+        const el = document.getElementById('map-status-msg');
+        if (!el) return;
+        el.textContent = msg;
+        el.className = isErr
+          ? 'px-5 py-2.5 text-xs font-bold bg-rose-50 border-b border-rose-200 text-rose-800'
+          : 'px-5 py-2.5 text-xs font-bold bg-emerald-50 border-b border-emerald-200 text-emerald-900';
+        el.classList.remove('hidden');
+      }
+
+      function hasCoords(b) {
+        return Number.isFinite(Number(b.lat)) && Number.isFinite(Number(b.lng)) && !(Number(b.lat) === 0 && Number(b.lng) === 0);
+      }
+
+      function buildDirectionsUrl(b) {
+        if (b.mapsUrl && /^https?:\/\//i.test(b.mapsUrl)) return b.mapsUrl;
+        if (hasCoords(b)) {
+          return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(b.lat + ',' + b.lng)}`;
+        }
+        if (b.address) {
+          return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.address)}`;
+        }
+        return 'https://www.google.com/maps';
+      }
+
+      function cleanPhoneHref(p) {
+        return String(p || '').replace(/[^\d+]/g, '');
+      }
+
+      function renderSummaryAndDirectory() {
+        const totalPhones = branches.reduce((s, b) => s + (Array.isArray(b.phones) ? b.phones.filter(Boolean).length : 0), 0);
+        document.getElementById('stat-branches-count').textContent = branches.length
+          ? `${branches.length} ${branches.length === 1 ? 'فرع' : 'فروع'}`
+          : 'قيد الإضافة';
+        document.getElementById('stat-phones-count').textContent = totalPhones
+          ? `${totalPhones} ${totalPhones === 1 ? 'رقم' : 'أرقام'}`
+          : 'قيد الإضافة';
+        document.getElementById('stat-hours-summary').textContent = branches.length
+          ? 'بيانات موثقة ومحدثة'
+          : 'بانتظار تسجيل العنوان والهواتف';
+
+        const listEl = document.getElementById('branches-list');
+        const switcherEl = document.getElementById('map-branch-switcher');
+
+        if (!branches.length) {
+          document.getElementById('map-subtitle').textContent = 'عرض عام للمنطقة لحين إضافة إحداثيات المطحنة والفروع';
+          listEl.innerHTML = `
+            <article class="bg-white border-2 border-[#b67d46] rounded-2xl p-6 space-y-4 shadow-sm">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <span class="inline-block text-[11px] font-bold bg-[#f6ede3] text-[#593624] border border-[#d8b590] px-2.5 py-0.5 rounded-md mb-2">المقر الرئيسي</span>
+                  <h3 class="font-display text-lg font-bold text-[#1c120c]">المطحنة الرئيسية — بن أبو كيان</h3>
+                </div>
+                <div class="w-10 h-10 rounded-xl bg-[#1c120c] text-[#d8b590] flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                </div>
+              </div>
+
+              <div class="space-y-3 text-xs text-stone-700 border-t border-stone-100 pt-4">
+                <div class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-[#8f5c3e] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                  <div>
+                    <p class="font-bold text-stone-900">العنوان التفصيلي</p>
+                    <p class="text-stone-500 mt-0.5">لم يُسجَّل العنوان بعد — سيتم عرضه هنا فور تزويدنا بالعنوان الحقيقي للمطحنة.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-[#8f5c3e] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                  <div>
+                    <p class="font-bold text-stone-900">أرقام المطحنة والواتساب</p>
+                    <p class="text-stone-500 mt-0.5">لم تُسجَّل أرقام الهاتف بعد — تجنباً لعرض أي أرقام غير صحيحة للعملاء.</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-2.5">
+                  <svg class="w-4 h-4 text-[#8f5c3e] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+                  <div>
+                    <p class="font-bold text-stone-900">مواعيد العمل</p>
+                    <p class="text-stone-500 mt-0.5">لم تُحدد مواعيد العمل الرسمية بعد.</p>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article class="bg-white border border-stone-200 rounded-2xl p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <h3 class="font-display text-base font-bold text-[#1c120c]">الفروع الأخرى</h3>
+                <span class="text-[11px] font-bold text-stone-500 bg-stone-100 px-2.5 py-0.5 rounded-md">لا توجد فروع إضافية مسجلة</span>
+              </div>
+              <p class="text-xs text-stone-600 leading-relaxed">
+                بمجرد إرسال عناوين الفروع الأخرى وأرقامها ومواعيد عملها (أو رابط موقعها على خرائط Google)، ستظهر هنا مباشرة مع دبابيس مخصصة على الخريطة التفاعلية وأزرار الاتصال والاتجاهات.
+              </p>
+            </article>
+
+            <div class="bg-[#f6ede3] border border-[#d8b590] rounded-2xl p-5 space-y-2.5">
+              <p class="text-xs font-bold text-[#28170f]">البيانات المطلوبة لإظهار موقعك وفروعك بدقة:</p>
+              <ul class="text-xs text-[#593624] space-y-1 list-disc list-inside leading-relaxed">
+                <li>العنوان التفصيلي للمطحنة الرئيسية وأقرب معلم.</li>
+                <li>أرقام الهاتف و/أو رقم الواتساب ومواعيد العمل اليومية.</li>
+                <li>عناوين وأرقام أي فروع إضافية (إن وجدت).</li>
+                <li>رابط موقع Google Maps أو الإحداثيات لتثبيت الدبوس بدقة.</li>
+              </ul>
+            </div>`;
+          switcherEl.classList.add('hidden');
+          return;
+        }
+
+        const sorted = [...branches].sort((a, b) => (b.isMain ? 1 : 0) - (a.isMain ? 1 : 0));
+        document.getElementById('map-subtitle').textContent = `انقر على أي فرع لعرض موقعه وتفاصيله على الخريطة`;
+
+        listEl.innerHTML = sorted.map((b, idx) => {
+          const bKey = String(b.id || `branch-${idx}`);
+          const phones = Array.isArray(b.phones) ? b.phones.filter(Boolean) : [];
+          const services = Array.isArray(b.services) ? b.services.filter(Boolean) : [];
+          const dirUrl = buildDirectionsUrl(b);
+          const waDigits = String(b.whatsapp || '').replace(/\D/g, '');
+          return `
+            <article data-branch-card="${esc(bKey)}" class="bg-white ${b.isMain ? 'border-2 border-[#b67d46]' : 'border border-stone-200'} rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm transition-shadow hover:shadow-md">
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0">
+                  <span class="inline-block text-[11px] font-bold ${b.isMain ? 'bg-[#f6ede3] text-[#593624] border border-[#d8b590]' : 'bg-stone-100 text-stone-700 border border-stone-200'} px-2.5 py-0.5 rounded-md mb-1.5">
+                    ${b.isMain ? 'المطحنة الرئيسية' : 'فرع'}
+                  </span>
+                  <h3 class="font-display text-lg font-bold text-[#1c120c]">${esc(b.name)}</h3>
+                  ${b.governorate ? `<p class="text-[11px] font-bold text-[#8f5c3e] mt-0.5">${esc(b.governorate)}</p>` : ''}
+                </div>
+                <div class="w-10 h-10 rounded-xl ${b.isMain ? 'bg-[#1c120c] text-[#d8b590]' : 'bg-[#f6ede3] text-[#593624]'} flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                </div>
+              </div>
+
+              <div class="space-y-2.5 text-xs text-stone-700 border-t border-stone-100 pt-3.5">
+                ${b.address ? `
+                  <div class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-[#8f5c3e] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.33-6-10a6 6 0 1112 0c0 4.67-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                    <div>
+                      <p class="font-bold text-stone-900">العنوان التفصيلي</p>
+                      <p class="text-stone-700 mt-0.5 leading-relaxed">${esc(b.address)}</p>
+                      ${b.landmark ? `<p class="text-stone-500 mt-0.5">بجوار: ${esc(b.landmark)}</p>` : ''}
+                    </div>
+                  </div>` : ''}
+
+                ${phones.length ? `
+                  <div class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-[#8f5c3e] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                    <div class="space-y-1">
+                      <p class="font-bold text-stone-900">أرقام التواصل</p>
+                      <div class="flex flex-wrap gap-2">
+                        ${phones.map((p) => `<a href="tel:${esc(cleanPhoneHref(p))}" dir="ltr" class="font-mono font-bold text-[#593624] bg-[#faf7f2] hover:bg-[#f6ede3] border border-stone-200 px-2.5 py-1 rounded-lg transition-colors">${esc(p)}</a>`).join('')}
+                      </div>
+                    </div>
+                  </div>` : ''}
+
+                ${b.hours ? `
+                  <div class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 text-[#8f5c3e] shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 7v5l3 2"/></svg>
+                    <div>
+                      <p class="font-bold text-stone-900">مواعيد العمل</p>
+                      <p class="text-stone-700 mt-0.5">${esc(b.hours)}</p>
+                    </div>
+                  </div>` : ''}
+
+                ${services.length ? `
+                  <div class="flex flex-wrap gap-1.5 pt-1">
+                    ${services.map((s) => `<span class="text-[11px] font-bold bg-[#faf7f2] text-stone-700 border border-stone-200 px-2 py-0.5 rounded-md">${esc(s)}</span>`).join('')}
+                  </div>` : ''}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-stone-100">
+                ${hasCoords(b) ? `<button type="button" data-focus-branch="${esc(bKey)}" class="h-9 px-3.5 text-xs font-bold bg-[#28170f] hover:bg-[#3d2417] text-[#f6ede3] rounded-lg transition-colors">عرض على الخريطة</button>` : ''}
+                <a href="${esc(dirUrl)}" target="_blank" rel="noopener noreferrer" class="h-9 px-3.5 text-xs font-bold bg-[#8f5c3e] hover:bg-[#70462e] text-white rounded-lg inline-flex items-center justify-center transition-colors">الاتجاهات</a>
+                ${waDigits ? `<a href="https://wa.me/${esc(waDigits)}" target="_blank" rel="noopener noreferrer" class="h-9 px-3.5 text-xs font-bold bg-emerald-700 hover:bg-emerald-800 text-white rounded-lg inline-flex items-center justify-center transition-colors">واتساب</a>` : ''}
+                ${b.address ? `<button type="button" data-copy-address="${esc(b.address)}" class="h-9 px-3 text-xs font-bold bg-white hover:bg-stone-100 text-stone-700 border border-stone-300 rounded-lg transition-colors">نسخ العنوان</button>` : ''}
+              </div>
+            </article>`;
+        }).join('');
+
+        // Quick switcher below map
+        const withCoords = sorted.filter(hasCoords);
+        if (withCoords.length) {
+          switcherEl.innerHTML = `<span class="text-[11px] font-bold text-stone-500 ml-1">انتقال سريع:</span>` +
+            sorted.map((b, idx) => hasCoords(b)
+              ? `<button type="button" data-focus-branch="${esc(String(b.id || `branch-${idx}`))}" class="px-3 py-1 text-xs font-bold bg-white hover:bg-[#f6ede3] text-[#28170f] border border-stone-300 rounded-lg transition-colors">${esc(b.name)}</button>`
+              : '').join('');
+          switcherEl.classList.remove('hidden');
+        } else {
+          switcherEl.classList.add('hidden');
+        }
+
+        // Update top external map link to main branch
+        const firstWithLoc = sorted[0];
+        if (firstWithLoc) {
+          document.getElementById('map-external-link').href = buildDirectionsUrl(firstWithLoc);
+        }
+      }
+
+      function createCoffeePinElement(isMain, label) {
+        const wrap = document.createElement('div');
+        wrap.className = 'flex flex-col items-center cursor-pointer select-none';
+        const badge = document.createElement('div');
+        badge.style.cssText = `display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:10px;font-family:Tajawal,sans-serif;font-weight:700;font-size:12px;color:#f6ede3;background:${isMain ? '#1c120c' : '#8f5c3e'};border:2px solid ${isMain ? '#d8b590' : '#f6ede3'};box-shadow:0 4px 14px rgba(0,0,0,0.28);white-space:nowrap;`;
+        badge.textContent = label;
+        const tip = document.createElement('div');
+        tip.style.cssText = `width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-top:9px solid ${isMain ? '#1c120c' : '#8f5c3e'};margin-top:-1px;`;
+        wrap.appendChild(badge);
+        wrap.appendChild(tip);
+        return wrap;
+      }
+
+      function fitAllBranches() {
+        if (!mapInstance) return;
+        const pts = branchMarkers.map((m) => m.position).filter(Boolean);
+        if (pts.length === 1) {
+          mapInstance.setCenter(pts[0]);
+          mapInstance.setZoom(15);
+          return;
+        }
+        if (pts.length > 1) {
+          const bounds = new google.maps.LatLngBounds();
+          pts.forEach((p) => bounds.extend(p));
+          mapInstance.fitBounds(bounds, 64);
+          return;
+        }
+        mapInstance.setCenter(cfg.defaultCenter || { lat: 30.0444, lng: 31.2357 });
+        mapInstance.setZoom(cfg.defaultZoom || 11);
+      }
+
+      function focusBranchById(id) {
+        const entry = branchMarkers.find((m) => m.id === id);
+        if (!entry || !mapInstance) return;
+        mapInstance.panTo(entry.position);
+        mapInstance.setZoom(16);
+        if (infoWindow) {
+          infoWindow.setContent(entry.infoHtml);
+          infoWindow.open(mapInstance, entry.marker);
+        }
+        document.getElementById('map-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+
+      function loadMapsBootstrap(apiKey) {
+        return new Promise((resolve, reject) => {
+          if (window.google && window.google.maps && typeof window.google.maps.importLibrary === 'function') {
+            resolve();
+            return;
+          }
+          try {
+            // Dynamic library import bootstrap loader (language=ar, region=EG)
+            (g=>{var h,a,k,p="The Google Maps JavaScript API",c="google",l="importLibrary",q="__ib__",m=document,b=window;b=b[c]||(b[c]={});var d=b.maps||(b.maps={}),r=new Set,e=new URLSearchParams,u=()=>h||(h=new Promise(async(f,n)=>{await (a=m.createElement("script"));e.set("libraries",[...r]+"");for(k in g)e.set(k.replace(/[A-Z]/g,t=>"_"+t[0].toLowerCase()),g[k]);e.set("callback",c+".maps."+q);a.src=`https://maps.${c}apis.com/maps/api/js?`+e;d[q]=f;a.onerror=()=>h=n(Error(p+" could not load."));a.nonce=m.querySelector("script[nonce]")?.nonce||"";m.head.append(a)}));d[l]?console.warn(p+" only loads once. Ignoring:",g):d[l]=(f,...n)=>r.add(f)&&u().then(()=>d[l](f,...n))})({
+              key: apiKey,
+              v: 'weekly',
+              language: 'ar',
+              region: 'EG',
+            });
+            resolve();
+          } catch (err) {
+            reject(err);
+          }
+        });
+      }
+
+      async function initMap() {
+        const overlay = document.getElementById('map-overlay');
+        const overlayTitle = document.getElementById('map-overlay-title');
+        const overlayDesc = document.getElementById('map-overlay-desc');
+
+        let apiKey = '';
+        try {
+          const res = await fetch('/api/maps-config', { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            apiKey = typeof data.apiKey === 'string' ? data.apiKey.trim() : '';
+          }
+        } catch {
+          // handled below
+        }
+
+        if (!apiKey) {
+          overlayTitle.textContent = 'مفتاح خرائط Google غير مهيأ على هذا الخادم';
+          overlayDesc.textContent = 'أضف مفتاح خرائط Google في إعدادات البيئة ليتم تفعيل الخريطة التفاعلية هنا، ويمكنك حالياً استخدام زر «فتح في خرائط Google».';
+          return;
+        }
+
+        try {
+          await loadMapsBootstrap(apiKey);
+          const { Map, InfoWindow } = await google.maps.importLibrary('maps');
+          const { AdvancedMarkerElement } = await google.maps.importLibrary('marker');
+
+          const center = cfg.defaultCenter || { lat: 30.0444, lng: 31.2357 };
+          mapInstance = new Map(document.getElementById('branches-map'), {
+            center,
+            zoom: cfg.defaultZoom || 11,
+            mapId: 'DEMO_MAP_ID', // Required for AdvancedMarkerElement
+            gestureHandling: 'cooperative',
+            mapTypeControl: true,
+            streetViewControl: false,
+            fullscreenControl: true,
+            internalUsageAttributionIds: ['gmp_mcp_codeassist_v1_aistudio'],
+          });
+
+          infoWindow = new InfoWindow({ disableAutoPan: false });
+          const sorted = [...branches].sort((a, b) => (b.isMain ? 1 : 0) - (a.isMain ? 1 : 0));
+
+          branchMarkers = [];
+          sorted.forEach((b, idx) => {
+            if (!hasCoords(b)) return;
+            const bKey = String(b.id || `branch-${idx}`);
+            const pos = { lat: Number(b.lat), lng: Number(b.lng) };
+            const pinEl = createCoffeePinElement(Boolean(b.isMain), b.name || 'بن أبو كيان');
+            const marker = new AdvancedMarkerElement({
+              map: mapInstance,
+              position: pos,
+              title: b.name || 'بن أبو كيان',
+            });
+            marker.append(pinEl);
+
+            const phones = Array.isArray(b.phones) ? b.phones.filter(Boolean) : [];
+            const dirUrl = buildDirectionsUrl(b);
+            const infoHtml = `
+              <div dir="rtl" style="font-family:Tajawal,sans-serif;min-width:210px;max-width:270px;padding:4px 2px;color:#1c120c;text-align:right;">
+                <p style="font-weight:800;font-size:14px;margin:0 0 4px 0;">${esc(b.name)}</p>
+                ${b.address ? `<p style="font-size:12px;color:#44403c;margin:0 0 4px 0;line-height:1.5;">${esc(b.address)}</p>` : ''}
+                ${b.hours ? `<p style="font-size:11px;color:#78716c;margin:0 0 4px 0;">${esc(b.hours)}</p>` : ''}
+                ${phones.length ? `<p dir="ltr" style="font-family:JetBrains Mono,monospace;font-size:12px;font-weight:700;color:#593624;margin:4px 0 6px 0;text-align:right;">${esc(phones[0])}</p>` : ''}
+                <a href="${esc(dirUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:4px;padding:5px 10px;background:#8f5c3e;color:#fff;font-size:11px;font-weight:700;border-radius:6px;text-decoration:none;">الاتجاهات عبر خرائط Google</a>
+              </div>`;
+
+            marker.addListener('click', () => {
+              infoWindow.setContent(infoHtml);
+              infoWindow.open(mapInstance, marker);
+            });
+            branchMarkers.push({ id: bKey, marker, position: pos, infoHtml });
+          });
+
+          fitAllBranches();
+          mapsReady = true;
+          overlay.classList.add('hidden');
+        } catch (err) {
+          console.error('Maps initialization error:', err);
+          overlayTitle.textContent = 'تعذر تحميل الخريطة التفاعلية حالياً';
+          overlayDesc.textContent = 'تحقق من اتصال الإنترنت أو إعدادات مفتاح خرائط Google، أو افتح الموقع مباشرة عبر زر «فتح في خرائط Google».';
+        }
+      }
+
+      // Click handlers
+      document.addEventListener('click', async (e) => {
+        const focusBtn = e.target.closest('[data-focus-branch]');
+        if (focusBtn) {
+          const id = focusBtn.dataset.focusBranch || '';
+          if (mapsReady) focusBranchById(id);
+          return;
+        }
+        const copyBtn = e.target.closest('[data-copy-address]');
+        if (copyBtn) {
+          const addr = copyBtn.dataset.copyAddress || '';
+          try {
+            await navigator.clipboard.writeText(addr);
+            showToast('تم نسخ العنوان بنجاح ✓');
+          } catch {
+            showToast('تعذر النسخ التلقائي — يمكنك نسخ العنوان يدوياً.');
+          }
+        }
+      });
+
+      document.getElementById('map-reset-btn').addEventListener('click', () => {
+        if (!mapsReady) return;
+        if (infoWindow) infoWindow.close();
+        fitAllBranches();
+      });
+
+      document.getElementById('map-locate-btn').addEventListener('click', async () => {
+        if (!mapsReady || !mapInstance) {
+          showMapStatus('الخريطة قيد التحميل، حاول بعد لحظة.', true);
+          return;
+        }
+        if (!navigator.geolocation) {
+          showMapStatus('المتصفح لا يدعم خدمة تحديد الموقع.', true);
+          return;
+        }
+        showMapStatus('جاري تحديد موقعك الحالي...', false);
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            const myPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            const { AdvancedMarkerElement } = await google.maps.importLibrary('marker');
+            if (userMarker) userMarker.map = null;
+            const dot = document.createElement('div');
+            dot.style.cssText = 'width:16px;height:16px;border-radius:9999px;background:#2563eb;border:3px solid #fff;box-shadow:0 2px 10px rgba(37,99,235,0.55);';
+            userMarker = new AdvancedMarkerElement({
+              map: mapInstance,
+              position: myPos,
+              title: 'موقعك الحالي',
+            });
+            userMarker.append(dot);
+            mapInstance.panTo(myPos);
+            mapInstance.setZoom(14);
+            showMapStatus('تم تحديد موقعك الحالي على الخريطة بنجاح ✓', false);
+          },
+          () => {
+            showMapStatus('تعذر تحديد موقعك — تأكد من السماح بصلاحية الموقع في المتصفح.', true);
+          },
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+      });
+
+      renderSummaryAndDirectory();
+      initMap();
+    })();
+  </script>
+</body>
+</html>

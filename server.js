@@ -269,6 +269,13 @@ function generateOrderId() {
 
 // --- Mill Passcode Auth Routes ---
 
+app.get('/api/maps-config', (_req, res) => {
+  const apiKey = typeof process.env.VITE_GOOGLE_MAPS_API_KEY === 'string'
+    ? process.env.VITE_GOOGLE_MAPS_API_KEY.trim()
+    : '';
+  res.json({ apiKey, configured: Boolean(apiKey) });
+});
+
 app.get('/api/mill/auth-status', (_req, res) => {
   res.json(getPasscodeStatus());
 });
@@ -629,6 +636,7 @@ app.use('/src/assets/flags', express.static(path.join(__dirname, 'src/assets/fla
 
 const publicScripts = [
   '/catalog-data.js',
+  '/branches-data.js',
   '/countries-data.js',
   '/locations-data.js',
   '/address-picker.js',
@@ -666,6 +674,10 @@ const pages = {
   '/tracking': 'tracking.html',
   '/track.html': 'tracking.html',
   '/track': 'tracking.html',
+  '/branches.html': 'branches.html',
+  '/branches': 'branches.html',
+  '/locations.html': 'branches.html',
+  '/locations': 'branches.html',
   '/mill.html': 'mill.html',
   '/mill': 'mill.html',
   '/orders.html': 'mill.html',
